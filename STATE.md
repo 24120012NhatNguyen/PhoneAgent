@@ -12,7 +12,7 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 
 | Mã | Việc | Người viết | Người kiểm | Trạng thái |
 |---|---|---|---|---|
-| T-009 | Bộ nạp harness và gác cổng cho Dot | Claude (subagent) | Codex | viết lại từ đầu |
+| T-009 | Bộ nạp harness và gác cổng cho Dot | Claude (subagent) | Codex | viết lại xong, đang kiểm |
 
 ## Tiếp theo
 
