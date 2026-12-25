@@ -1,0 +1,38 @@
+# Build Android
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+captures/
+.cxx/
+.externalNativeBuild/
+.idea/
+*.iml
+.kotlin/
+# Rust, Python
+target/
+__pycache__/
+.venv/
+.pytest_cache/
+# Gói Dot, bằng chứng nặng, dữ liệu kín
+_trao-doi/
+_bang-chung/
+*.zip
+*.bundle
+# Model và dữ liệu nặng
+*.tflite
+*.litertlm
+*.task
+*.onnx
+*.gguf
+*.safetensors
+# Bí mật
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+.claude/handoff.md

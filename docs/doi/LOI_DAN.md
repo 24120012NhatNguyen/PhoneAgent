@@ -1,0 +1,39 @@
+# Lời dặn của chủ
+
+Điều ghi ở đây **thắng** đặc tả và mọi skill khi mâu thuẫn. Đã ghi rồi thì không hỏi lại. Ai nghe chủ dặn điều mới thì thêm một dòng, kèm ngày.
+
+## 26/12/2026
+
+| Việc | Chủ quyết |
+|---|---|
+| Máy thử | Hiện chỉ dùng **máy ảo**. Bản chạy ổn rồi chủ mới mua một máy Android cũ dưới 2,5 triệu đồng |
+| `Luom.html`, `Luom-preview.png` | Rác, bỏ. Vẽ thú mới theo mô tả trong đặc tả |
+| Nghiên cứu, bài báo | Không làm. "Nghiên cứu" ở dự án này nghĩa là **tìm cái có sẵn, tối ưu, sửa lại cho hợp** |
+| Hạn | Hai tuần, tức 09/01/2027. Hoàn thành đẹp nhất. **Không đề xuất cắt giảm** |
+| Nhịp | Đội lớn, code 24/7. Giao việc nặng liên tục, song song tối đa, chỉn chu và chi tiết |
+| Kaggle | 10 token là của nhân viên chủ, được phép đẩy song song. Bỏ qua `labq` |
+| Effort Codex | Việc thường: worker `medium`. Việc khó: `role: leader`, effort `high` |
+| Gom PR | Từng task kiểm chéo trên nhánh riêng, gom 3–5 task thành một PR. Ở PR gom, người kiểm chỉ chạy lại test và so danh sách file |
+| Người viết và người kiểm | Người viết được ưu tiên cao và có tiếng nói cho mã của mình. Kernel quá cứng ở điểm này thì được sửa kernel |
+| Dot 4 | Làm chung với Dot 1–3. Cần người xem "mù" thì mở chat Neon mới |
+| DeepSeek | Không cho viết mã. Để dành thử tính năng cloud của app ở mốc C |
+| Mốc | Duyệt luôn **A, B, C**. Việc tới đâu chỉn chu tới đó. Mốc D chưa duyệt |
+| Độ trễ | Hiện chưa quan tâm. Vẫn đo và ghi, không dùng làm lý do hạ chất lượng |
+| Giao diện | Đội giao diện **không được nghỉ khi chưa đẹp**. Tham khảo mạng xã hội để hiểu gu người dùng |
+| Bộ câu đo | Gemini Neon viết 60 câu tiếng Việt. Người chỉnh AI không được xem |
+| Kiến trúc | Tách phần lõi không dính Android |
+| Mã | Nhẹ và ổn định: Rust, Go, C, Python, Java… tùy việc |
+| Skill | Agent tự viết skill khi thấy cần, không phải hỏi |
+| MCP riêng cho dự án | Tự dựng, không phải hỏi |
+| Dot | Chạy được mọi thư viện, miễn không quá nặng so với máy của nó. Cần biết gì về máy Dot thì nhờ chủ hỏi |
+| Trước việc quan trọng | Phải cho Dot hoặc worker đi tìm xem ai làm chưa, đọc mã, fork hoặc viết lại, tối ưu hơn nhiều lần |
+| Bàn giao phiên Claude | Mặc định ở khoảng **800 nghìn token**, thay cho mức 100 nghìn trong file cũ |
+| Cách viết skill | Tham khảo cách các repo lớn trên GitHub tổ chức và viết skill |
+| CI | Lấy một bộ CI nguồn mở về chạy **trên PC**. Vẫn đẩy GitHub thường xuyên nhưng không gây quá tải, không rác. Lý do: tài khoản đã dùng 2.700/3.000 phút Actions, tới 01/01/2027 mới đặt lại, dùng quá là tính tiền |
+
+## Từ file cách làm việc, còn nguyên hiệu lực
+
+- Chủ hay dùng laptop, SSH vào PC. Đưa lệnh chạy được từ laptop, đừng bảo nhìn màn hình PC. Việc phải bấm trong ứng dụng thì nói trước.
+- Chỉ chủ dán được prompt cho Dot và Gemini chat. Agent soạn sẵn nguyên văn.
+- Không tắt chương trình mình không bật. Xem `nvidia-smi` trước khi chạy GPU.
+- Sửa mã kernel (`~/projects/betterapp`) thì làm ở phiên riêng.

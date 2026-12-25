@@ -1,0 +1,3 @@
+# Thứ Dot không được thấy. Mỗi dòng một đường dẫn hoặc mẫu tính từ gốc repo.
+# goi_dot.sh dừng nếu một dòng ở đây không khớp file nào, để tránh ghi sai mà tưởng là đã che.
+STATE.md
