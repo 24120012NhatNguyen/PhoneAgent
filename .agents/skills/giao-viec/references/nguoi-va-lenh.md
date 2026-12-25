@@ -8,7 +8,7 @@ Bảng ai hợp việc gì, ai kiểm ai và sức chứa nằm ở `docs/doi/NH
 |---|---|---|---|
 | Thuật toán, luật quyền, đọc giờ | Codex | `role: leader`, `effort: high` | Sonnet |
 | Mã theo mẫu có sẵn, thêm test | Codex | `role: worker`, `effort: medium` | Sonnet |
-| Android: cửa sổ nổi, dịch vụ, báo thức | Sonnet | `effort: high` | Codex `leader` |
+| Android: cửa sổ nổi, dịch vụ, báo thức | Sonnet | subagent, `effort: high` | Codex `leader` |
 | Màn hình Compose | Helium | `preset: verify-ui` nếu cần xem web | Codex |
 | Thiết kế hình, bảng gu, chấm giao diện | Neon | — | Người xem mù |
 | Dò lỗi khó, brainstorm | Neon | — | — |
@@ -26,7 +26,7 @@ Bảng ai hợp việc gì, ai kiểm ai và sức chứa nằm ở `docs/doi/NH
   "provider": "codex", "model": "gpt-6.3-astra", "profile": "gpt-04",
   "role": "leader", "effort": "high", "preset": "minimal",
   "write_set": ["core/src/main/kotlin/path/", "core/src/test/kotlin/path/", "tasks/ket-qua/T-023.md"],
-  "check": "./gradlew :core:test --tests '*Path*'",
+  "check": "make test LOC='*Path*'",
   "acceptance": "check thoát 0, 1.000 cấu hình ngẫu nhiên không có điểm nào ngoài vùng an toàn",
   "required_paths": ["tasks/T-023.md", "AGENTS.md"],
   "expected_head": "<SHA của nhánh gốc>",
@@ -35,27 +35,39 @@ Bảng ai hợp việc gì, ai kiểm ai và sức chứa nằm ở `docs/doi/NH
 ```
 
 - `expected_head` chặn việc worker xuất phát từ bản cũ. Lấy bằng `git rev-parse HEAD`.
+- `check` chỉ nhận lệnh kernel tin: `make check BAI=…` cho `ops/`, `make test LOC=…` cho `core/`, `cargo test`, `go test`. `./gradlew` và `python3 -m unittest` gọi thẳng sẽ bị từ chối. Việc cần build app thì ghi lệnh vào `acceptance`, người kiểm tự chạy.
 - `write_set` phải gồm file báo cáo, nếu không worker không ghi được.
+- `python`, `rg` không có trong máy của worker. Trong đề dùng `python3`, `grep`, `git grep`.
 - `max_minutes` mặc định 30, thường quá ngắn cho việc Android.
 - Task cần máy ảo hoặc GPU: `"resources": {"exclusive": ["may-ao-1"]}` hoặc `["gpu-pc"]`, để hai worker không giành nhau.
 
-## Người kiểm
+## Claude viết hoặc kiểm
 
-```json
-{
-  "title": "Kiểm T-023",
-  "prompt": "Bạn là người kiểm, họ claude. Đọc AGENTS.md, .agents/skills/kiem-bai/SKILL.md, tasks/T-023.md. Mã cần kiểm là commit <SHA>, so với <SHA gốc>. Ghi kết luận vào tasks/ket-qua/T-023.kiem.md. Không sửa mã.",
-  "provider": "claude", "model": "claude-sonnet-5-6", "effort": "high",
-  "write_set": ["tasks/ket-qua/T-023.kiem.md"],
-  "allow_overlap": true
-}
+Claude qua kernel không chạy được lệnh, nên dùng subagent của phiên chính, chạy nền:
+
+```text
+Agent(subagent_type: "general-purpose", model: "sonnet", effort: "high", run_in_background: true,
+  description: "Kiểm T-023",
+  prompt: "Bạn là người kiểm, họ claude, trong dự án /home/ad/projects/PhoneAgent. Đọc AGENTS.md, .agents/skills/kiem-bai/SKILL.md, tasks/T-023.md. Mã cần kiểm là commit <SHA>, so với <SHA nền>. Ghi kết luận vào /home/ad/projects/PhoneAgent/tasks/ket-qua/T-023.kiem.md. Không sửa file nào khác. Trả lời cuối: verdict, số điểm CHẶN, mỗi điểm một dòng.")
 ```
+
+Người viết thì thêm: "Làm trong worktree <đường dẫn>, không động vào thư mục gốc".
+
+Các subagent **dùng chung một thư mục tạm**. Luôn thêm câu: "Chỗ tạm thì tự tạo bằng `mktemp -d`, không dùng tên đoán được, không xóa thư mục mình không tạo".
+
+## Gemini hoặc Codex kiểm
+
+`dispatch_worker` với `write_set` chỉ gồm `tasks/ket-qua/T-023.kiem.md` và prompt như trên, đổi tên họ.
+
+**Lấy SHA để giao kiểm.** Worker xong nhưng chưa commit. Chạy `merge_check` với `task_id`: kernel chốt bài thành commit và báo có đụng độ không. Rồi `git rev-parse betterapp/worker-<task_id>`.
+
+**Bài bị trả về.** Task đã xong thì không nhắn tiếp được. Giao task mới với `allow_overlap: true`, prompt gồm: SHA bài cũ, đường dẫn bản kiểm, và câu "bạn là người viết, được phản bác theo `lam-task` mục 7". Giữ nguyên họ model cũ để người viết còn là người viết.
 
 ## Cả một đợt
 
-`tasks/` chứa sẵn front matter cho kernel. Kiểm rồi chạy:
+`tasks/` chứa sẵn front matter cho kernel. Chỉ đưa vào kế hoạch các task `provider: codex` và `antigravity`. Task `provider: claude` cần chạy lệnh thì giao bằng subagent như trên, task `provider: dot` thì dùng `goi-dot`. Kiểm rồi chạy:
 
-1. `validate_plan` với `tasks_path: "tasks"`, `task_ids: ["T-010", "T-011"]`, `mode: "dag"`, `compact: true`.
+1. `validate_plan` với `tasks_path: "tasks"`, `task_ids: ["T-016", "T-021"]`, `mode: "dag"`, `compact: true`.
 2. Hết `problems` thì `start_plan` cùng tham số.
 
 `mode: "swarm"` với `cross_check: true` chỉ dùng khi muốn nhiều model khác nhau cùng trả lời **một** câu hỏi, ví dụ chọn renderer.

@@ -35,7 +35,7 @@ Làm đúng thứ tự này. Việc gần xong đi trước, việc mới đi sa
 
 Trước khi chủ rời máy:
 
-1. Gom một kế hoạch 8–15 task có thứ tự, `write_set` không trùng, mỗi task có `check` và `max_minutes`. `validate_plan` hết lỗi rồi `start_plan`.
+1. Gom một kế hoạch 8–15 task có thứ tự, `write_set` không trùng, mỗi task có `check` và `max_minutes`. `validate_plan` hết lỗi rồi `start_plan`. Xem trước mục "Sức chứa" trong `NHAN_SU.md`: kế hoạch có trần số người viết, thấy bài nằm chờ vì `Plan writer limit` thì giao lẻ phần không phụ thuộc bằng `dispatch_worker`.
 2. Trong kế hoạch có sẵn các nút kiểm khác họ, để sáng ra không dồn đống.
 3. Chèn việc không phụ thuộc gì (tìm nguồn, thêm ca kiểm, trau chuốt) để một nhánh hỏng thì chỗ khác vẫn chạy.
 4. Giao mỗi Dot một hàng 2–3 việc nối tiếp, chủ chỉ dán một lần.

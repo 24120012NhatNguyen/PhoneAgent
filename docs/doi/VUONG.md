@@ -6,4 +6,12 @@ Vấp chỗ nào thì ghi một dòng. **Cùng một chỗ vấp lần thứ hai
 |---|---|---|---|---|
 | 26/12 | Kernel hạ effort `high` của worker Astra xuống `medium` | `dry_run` in cảnh báo `EFFORT` | Đặt `role: leader` | 1 |
 | 26/12 | `dry_run` của kernel không kiểm tên model | File cách làm việc, mục 7 | Chép tên từ `NHAN_SU.md` | 1 |
+| 26/12 | Kernel từ chối `check` là `python3 -m unittest` hay `./gradlew` | `validate_plan` báo `check is not trusted` | Đi qua `make check`, `make test` trong `Makefile` | 1 |
+| 26/12 | `start_plan` chỉ chạy 2 người viết cùng lúc, bài còn lại nằm chờ | `Plan writer limit (2) reached` | Giao lẻ bằng `dispatch_worker`. Đã nâng cấu hình lên 8, chờ kernel khởi động lại | 1 |
+| 26/12 | Claude qua kernel không chạy được `make check`, `adb` | Báo cáo T-003: "This command requires approval" | Dùng subagent `sonnet` hoặc phiên riêng | 1 |
+| 26/12 | Bài xanh `check` mà thiếu gần hết đề, vì test do chính người viết đặt ra | T-002: 2 bài test, 0,005 giây | Đếm số ca so với đề trước khi giao kiểm. Đề ghi rõ từng ca phải có test | 1 |
+| 26/12 | Phiên chính tự ghi tên công cụ vào lời commit, trái luật 7 | Hai lời commit trên nhánh `gom/nen` | Đã bật hook `ops/hooks`. Bản clone mới phải chạy `git config core.hooksPath ops/hooks` | 1 |
+| 26/12 | Một subagent xóa nhầm thư mục tạm của subagent khác | Hai bên cùng đặt tên `scratchpad/review` | Mỗi người tự `mktemp -d`. Câu dặn đã có trong mẫu giao việc | 1 |
+| 26/12 | Gradle trên Dot báo không tìm thấy plugin | Dot 2, bốn lần thử hỏng | Truyền proxy hiện hành cho Java, dùng kho chứng chỉ hệ thống, cache ngoài thư mục nhà | 1 |
+| 26/12 | Kiểm mãi không xong: mỗi vòng lại có điểm chặn mới, ngày càng hiếm gặp | T-004 vòng hai còn 8 điểm chặn | Luật mới trong `kiem-bai`: CHẶN phải gặp được khi dùng thật, từ vòng hai chỉ xét phần đổi, chặn hai lần thì viết lại đề | 1 |
 | 26/12 | `agy` gõ thẳng trong terminal báo chưa đăng nhập | `agy models` đòi đăng nhập | Gọi qua kernel | 1 |

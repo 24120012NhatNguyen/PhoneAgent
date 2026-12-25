@@ -1,6 +1,6 @@
 ---
 name: ai-tren-may
-description: Dùng cho phần nghe và hiểu tiếng Việt của PhoneAgent: router câu lệnh, đọc giờ, ASR, gọi tên thú, model trên máy, cloud có xác nhận, hoặc khi nghe "nó hiểu sai", "chọn model nào", "đo độ chính xác", "gọi tên không nghe".
+description: Dùng cho phần nghe và hiểu tiếng Việt của PhoneAgent như router câu lệnh, đọc giờ, ASR, gọi tên thú, model trên máy, cloud có xác nhận, hoặc khi nghe "nó hiểu sai", "chọn model nào", "đo độ chính xác", "gọi tên không nghe".
 ---
 # AI trên máy
 
@@ -35,6 +35,7 @@ Không đưa bộ này vào prompt, Kaggle, Dot hay nhật ký.
 - Đúng nghĩa là đúng hàm **và** đúng tham số.
 - Báo riêng: đúng hoàn toàn, hỏi lại đúng chỗ, hỏi lại thừa, **việc ngoài ý muốn**, p50 và p95 khi nóng và khi vừa nạp.
 - Mục tiêu: từ 18/20 lệnh rõ, và 0 việc ngoài ý muốn.
+- Mười câu sửa thì chấm riêng hai thứ: đúng **đối tượng** và đúng **mốc giờ**.
 - So ba bên trên cùng đầu vào: luật, model, kết hợp. Nêu ví dụ từ **bộ phát triển** mà model cứu được luật, và ngược lại.
 
 Câu và nhãn do máy viết, chưa phải người thật nói. Báo số luôn kèm câu này.
@@ -45,6 +46,10 @@ Câu và nhãn do máy viết, chưa phải người thật nói. Báo số luô
 - Số và giờ dễ nhầm nhất: "mười lăm" với "năm mươi", "bảy" với "bẩy", "rưỡi", "kém mười". Không chắc thì hỏi.
 - ASR tiếng Việt chạy được **không** có nghĩa nhận câu gọi tiếng Việt cũng được. Thử riêng.
 - Câu gọi: 20 lần yên tĩnh, 20 lần có tiếng nền, 60 phút không ai gọi. Cần giọng thật của chủ, trước đó ghi "chưa thử". Giọng tổng hợp chỉ để bắt lỗi thô.
+- **Phiên gọi tên mặc định tắt.** Chủ bật từ giao diện đang hiện, có thời hạn (5, 15, 30 phút), luôn thấy chỉ báo và nút dừng. Dùng dịch vụ nền loại `microphone`. Không tự bật từ lúc khởi động máy hay sau khi mở khóa.
+- **Tên hiển thị và câu gọi là hai thứ.** Đổi tên không âm thầm đổi câu gọi.
+- **Chỉ câu gọi thì chưa làm gì.** Nghe câu gọi rồi 6 giây không ai nói thì quay lại chờ. Thú đang đọc lời của nó thì ngừng nghe gọi.
+- Báo riêng theo từng kiểu câu gọi: số lần bỏ sót, và số lần gọi nhầm **mỗi giờ**.
 - Âm thanh chờ gọi chỉ nằm trong RAM. Chỉ một phần của app giữ mic mỗi lúc. Khóa máy là dừng.
 
 ## Vừa với máy yếu
@@ -55,4 +60,8 @@ Tài liệu tích hợp chính thức: `tham-khao/skill-ngoai/litert-lm/` và `l
 
 ## Cloud
 
-DeepSeek chỉ thử ở mốc C, số dư ít nên ước tính tiền trước khi chạy. Luôn hiện **đúng nội dung sắp gửi**, chờ người dùng bấm, rồi mới tạo request. Sửa nội dung, đổi dịch vụ hay gửi lại thì xin lại. Test bằng máy chủ giả đếm request: trước khi duyệt phải là 0. Khóa API do người dùng nhập, cất bằng Android Keystore, không có trong APK.
+DeepSeek chỉ thử ở mốc C, số dư ít nên ước tính tiền trước khi chạy. Luôn hiện **đúng nội dung sắp gửi**, chờ người dùng bấm, rồi mới tạo request. Sửa nội dung, đổi dịch vụ hay model, gửi lại, hoặc khóa máy thì xin lại, kết quả về muộn thì bỏ. Duyệt gửi dữ liệu và duyệt hành động là hai lần riêng. So nội dung thật sự gửi đi với thẻ đã hiện, vì SDK có thể ghép thêm dữ liệu. Test bằng máy chủ giả đếm request: trước khi duyệt phải là 0. Khóa API do người dùng nhập, mã hóa bằng khóa nằm trong Android Keystore, có nút quên khóa, không vào APK, nhật ký hay bản sao lưu.
+
+## Nhớ và quên
+
+Chỉ nhớ khi chủ bấm **Nhớ**. "Hôm nay 60 giây thôi" không ghi đè sở thích 90 giây. Quên thì xóa cả bản đệm và ngữ cảnh gợi lại, lượt sau phải hỏi lại, nhưng không đụng hẹn giờ đang chạy hay chiếc khăn. Kịch bản thử: GM03.

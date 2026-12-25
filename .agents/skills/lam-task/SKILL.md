@@ -10,7 +10,7 @@ Bạn là người chịu trách nhiệm chính về đoạn mã này và có ti
 
 1. Đọc `tasks/T-NNN.md` và đúng những file nó trỏ tới. Đọc thêm khi cần, đừng quét cả repo.
 2. Tự trả lời: xong khi nào, không làm gì, máy mình không thử được gì.
-3. Đề mâu thuẫn, thiếu, hoặc có cách tốt hơn hẳn: **nói ra ngay** trong báo cáo hoặc `team_messages`, kèm đề xuất. Đề là do người viết, cũng có thể sai. Phần không bị ảnh hưởng thì cứ làm tiếp.
+3. Đề mâu thuẫn, thiếu, hoặc có cách tốt hơn hẳn: **nói ra ngay** trong báo cáo, kèm đề xuất. Đề là do người viết, cũng có thể sai. Phần không bị ảnh hưởng thì cứ làm tiếp.
 4. Mục "Đã có sẵn" trống mà việc này trông như ai cũng từng làm: bỏ 10 phút tìm theo `tim-co-san` mục "Tìm nhanh".
 
 ## 2. Đứng đúng chỗ
@@ -39,11 +39,16 @@ Bạn là người chịu trách nhiệm chính về đoạn mã này và có ti
 - Chạy `check` lần cuối **sau** lần sửa cuối.
 - Việc có giao diện: chụp ảnh hoặc quay clip, tự xem, rồi so với `giao-dien-dep` hoặc `ve-thu`.
 
-## 5. Commit
+## 5. Chốt bài
+
+**Worker của kernel không tự commit.** Kernel gói thay đổi thành commit sau khi bạn xong. Việc của bạn là để lại cây làm việc đúng: không file tạm, không file ngoài `write_set`. Trong báo cáo ghi `sha_nen` bằng `git rev-parse HEAD`, ô `sha` để trống cho Master điền.
+
+**Phiên riêng và Dot thì tự commit:**
 
 - Lời commit tiếng Việt, một câu nêu kết quả, ví dụ `Đặt lại lịch sau khi khởi động máy`. Không thêm dòng ký tên công cụ.
-- Commit khi check xanh. Vài commit có nghĩa tốt hơn một cục hay hai mươi mẩu.
-- `python3 ops/guard.py --task tasks/T-NNN.md --base <SHA gốc>` phải thoát 0.
+- Commit khi `check` xanh. Vài commit có nghĩa tốt hơn một cục hay hai mươi mẩu.
+
+Cả hai: `python3 ops/guard.py --task tasks/T-NNN.md --base <SHA nền>` phải thoát 0.
 
 ## 6. Báo cáo
 
@@ -56,7 +61,7 @@ Ghi `tasks/ket-qua/T-NNN.md` theo `tasks/ket-qua/_MAU_BAO_CAO.md`. Phân biệt 
 | Bạn thấy | Làm |
 |---|---|
 | Đúng | Sửa, thêm test giữ chỗ đó, commit mới |
-| Sai | Phản bác bằng lệnh và mã thoát, ghi vào `tasks/ket-qua/T-NNN.phan-bac.md`. Không phải sửa cho xong chuyện |
+| Sai | Phản bác bằng lệnh và mã thoát, ghi vào mục "Phản bác" trong báo cáo của bạn. Không phải sửa cho xong chuyện |
 | Đúng nhưng ngoài phạm vi | Đề nghị thành task riêng, nêu lý do |
 
 Nên phản bác khi góp ý làm hỏng chỗ đang chạy, đòi thêm thứ chưa ai dùng, trái ADR hoặc lời dặn của chủ, hay người kiểm thiếu bối cảnh. Đừng nhượng bộ khi bạn có chứng cứ, và đừng cố giữ khi lệnh tái hiện cho thấy mã sai. Cách phân xử ở `kiem-bai`.

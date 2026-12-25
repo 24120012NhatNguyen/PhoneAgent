@@ -22,7 +22,7 @@ Test xanh chưa chắc màn hình nói đúng. Nghiệm thu là mở app thật,
 
 ## Làm một ID
 
-1. Đọc đúng dòng của ID đó: `rg -n '^\| UX03' docs/san-pham/proposal.md`.
+1. Đọc đúng dòng của ID đó: `grep -n '^| UX03' docs/san-pham/proposal.md`.
 2. Viết kịch bản vào `ops/kich-ban/<ID>.sh`, chạy lại được, thoát khác 0 khi hỏng. Bước cần mắt người thì quay clip và nêu rõ cần nhìn gì.
 3. Chạy trên bản cài mới **và** trên bản đã có dữ liệu.
 4. Chạy ở cấu hình khó: nền tối, chữ 1.5, điều hướng ba nút, giảm chuyển động.
@@ -31,10 +31,14 @@ Test xanh chưa chắc màn hình nói đúng. Nghiệm thu là mở app thật,
 
 Người chạy nghiệm thu không phải người viết tính năng đó.
 
+So ảnh, cây giao diện và clip theo thời gian ảo trên JVM: `tham-khao/skill-ngoai/roborazzi/`. Nó không thấy cửa sổ nổi thật, phần đó vẫn cần máy ảo. Với con thú 40 dp thì **cắt riêng vùng thú** rồi mới so: lỗi 4 điểm ảnh là 0,25% của vùng thú nhưng gần như bằng không trên cả màn hình.
+
 ## Đo cho đáng tin
 
 - Bản release, không phải debug. Ghi máy, API, ABI, RAM, tần số màn hình, SHA, gói model.
-- Lặp ít nhất 5 lần, bỏ lần đầu. Báo p50, p95 và khoảng dao động, không báo một con số đẹp nhất.
+- Lặp ít nhất 5 lần, bỏ lần đầu. **Trừ** bộ 60 câu để dành: mỗi cấu hình chỉ chấm một lần.
+- Đặc tả dòng 494–504 có cỡ mẫu riêng, theo đúng: 50 lượt chạm, 10 vòng chạy ở 60 Hz đo cả cửa sổ nổi, pin 30 phút cho mỗi cấu hình, RAM sau 5 phút bám mép, ảnh đúng trong 3 kết quả đầu.
+- Báo p50, p95 và khoảng dao động, không báo một con số đẹp nhất.
 - Giữ nguyên kịch bản giữa hai bản cần so. Đổi hai thứ cùng lúc thì không biết nhờ cái nào.
 - Chưa đạt mục tiêu thì báo số thật kèm hướng sửa. Không đổi mục tiêu cho vừa số.
 - Độ trễ hiện chưa phải lý do để giảm độ đẹp. Cứ đo và ghi lại.
@@ -43,8 +47,8 @@ Mục tiêu ban đầu nằm ở mục 10 của đặc tả, phần "Đo trên c
 
 ## Khi có điện thoại thật
 
-Chạy lại **toàn bộ** ID có chữ "Máy", bắt đầu từ UX02, UX03, OS01, OS02, FN02 vì đây là chỗ máy thật hay khác máy ảo nhất. Ghi tên máy, bản Android, ROM vào đầu bảng.
+Chạy lại **toàn bộ** dòng có chữ "Máy" ở cột "Loại kiểm" của `BANG.md`, bắt đầu từ UX02, UX03, OS01, OS02, FN02 vì đây là chỗ máy thật hay khác máy ảo nhất. Ghi tên máy, bản Android, ROM vào đầu bảng.
 
 ## Báo chủ
 
-Ba dòng: đạt mấy trên 20, lỗi nặng nhất đang là gì, clip 30 giây để xem. Đừng gửi bảng dài.
+Bản bàn giao cuối cần video 60–90 giây trên điện thoại, và nhật ký chủ dùng 7 ngày. Báo hằng ngày thì ba dòng: đạt mấy trên 20, lỗi nặng nhất đang là gì, clip 30 giây để xem. Đừng gửi bảng dài.

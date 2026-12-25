@@ -46,7 +46,7 @@ Chỗ hay có lỗi trong dự án này:
 1. Biến lệnh đỏ thành test ở lại trong repo.
 2. Sửa ở nơi sinh ra giá trị sai, không phải nơi nó làm sập.
 3. Lệnh ban đầu xanh, và toàn bộ `check` xanh.
-4. Tìm chỗ khác có cùng kiểu lỗi: `rg` theo mẫu vừa sửa.
+4. Tìm chỗ khác có cùng kiểu lỗi: `git grep` theo mẫu vừa sửa.
 5. Gỡ hết dòng in và đoạn thử tạm.
 
 **Đã sửa ba lần mà chưa hết:** dừng. Có thể thiết kế sai chứ không phải một dòng sai. Viết lại điều đã biết, nhờ một họ model khác nhìn, hoặc `tim-co-san` xem người khác tránh chỗ này thế nào.

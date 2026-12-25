@@ -24,11 +24,12 @@ Người viết và người kiểm bỏ qua phần còn lại của skill này.
 3. `STATE.md`: task nào đang chạy.
 4. Chỉ mở `docs/KE_HOACH.md` khi cần giao việc mới.
 
-Chưa đọc đặc tả. Cần mục nào thì `rg -n '^##' docs/san-pham/proposal.md` rồi `sed -n` đúng mục đó.
+Chưa đọc đặc tả. Cần mục nào thì `grep -n '^##' docs/san-pham/proposal.md` rồi `sed -n` đúng mục đó.
 
 ## 3. Kiểm chỗ đứng
 
 ```bash
+git config core.hooksPath ops/hooks
 git status --short | head; git log --oneline -5; python3 ops/wt.py gc
 ```
 
