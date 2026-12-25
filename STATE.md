@@ -3,26 +3,16 @@
 Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịch sử nằm trong git.
 
 - **Cập nhật:** 26/12/2026, 06:20
-- **Mốc đang mở:** Nền → A
+- **Mốc đang mở:** A. Đợt nền đã vào `main` ngày 26/12 (PR 1)
 - **Mốc đã duyệt:** A, B, C
-- **Nhánh gom đang mở:** `gom/nen`
+- **Nhánh gom đang mở:** `gom/A-01`
 - **Máy thử:** một máy ảo `Pixel6_API35`, bật chỉ đọc qua `ops/may_ao.sh`. Chưa có máy thật
 
 ## Đang làm
 
 | Mã | Việc | Người viết | Người kiểm | Trạng thái |
 |---|---|---|---|---|
-| T-001 | Quản worktree, chặn lộ khóa, kiểm skill | Codex | Claude | đạt, đã gom |
-| T-002 | Đóng gói và nhận bài Dot | Claude, kế thừa mã Codex | Neon | đạt, đã gom |
-| T-003 | Điều khiển máy ảo, một máy duy nhất | Codex, kế thừa mã Claude | Neon | đạt, đã gom |
-| T-004 | Đẩy job Kaggle song song | Codex, kế thừa mã Claude | Neon | đạt, đã gom |
-| T-005 | CI chạy trên PC | Codex | Claude | đạt, đã gom |
-| T-008 | Siết CI theo góp ý | Codex | Claude | đạt, đã gom |
-| T-009 | Bộ nạp harness và gác cổng cho Dot | đổi sang Claude (subagent) | Codex | viết lại từ đầu |
-| T-017 | Gộp và thử hai bản tìm nguồn | Codex | Neon | đạt, đã gom |
-| T-018 | CI dùng một máy ảo | Codex | Neon | đạt, đã gom |
-| T-006 | Kiểm bộ luật và skill | Claude (đã viết) | Codex | xong, đã sửa |
-| T-007 | Thử skill bằng mắt người mới | Claude (đã viết) | Neon | xong, đã sửa |
+| T-009 | Bộ nạp harness và gác cổng cho Dot | Claude (subagent) | Codex | viết lại từ đầu |
 
 ## Tiếp theo
 

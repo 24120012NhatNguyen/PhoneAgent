@@ -1,3 +1,5 @@
+> Bản thô lưu nguyên, liên kết nội bộ trỏ tới hồ sơ không nằm trong repo. Dùng `docs/co-san/nguon-2027.md`.
+
 # A. Bảng ứng viên xếp theo giá trị cho dự án
 
 **Chốt dữ liệu 26/12/2026 (UTC+7), sprint hai tuần.** 107 hồ sơ vòng 2 (22/17/15/16/17/20 theo sáu mảng); bổ sung 7 hồ sơ vòng 4 (2/1/0/0/4/0) thành 114 hồ sơ, trong đó hai nguồn trùng giữa mảng 2/4 và 3/4, tức 112 nguồn/họ hồ sơ upstream phân biệt theo repo hoặc artifact (hai fork jsfxr vẫn là hai repo). Không biến mọi nguồn đã mở thành đề xuất. Bảng này giữ **40 ứng viên** đúng phạm vi được cấp phép/không bắt tài khoản, xếp hạng theo gấp rút và lợi ích thực cho thú 40dp sống ở bốn cạnh, UI hẹn giờ đẹp, an toàn, offline. Ưu tiên phần nhỏ đã có phản chứng hoặc test, không tự chọn toàn bộ stack. Khi source HEAD chỉ cập nhật docs/deps hoặc release đã thử cũ hơn HEAD, ghi rõ ở cột rủi ro; ngày là ngày commit của SHA được xem, không phải lời bảo chứng code mới. 
