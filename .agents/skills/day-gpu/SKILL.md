@@ -1,6 +1,6 @@
 ---
 name: day-gpu
-description: Dùng khi PhoneAgent cần GPU: tinh chỉnh model nhỏ, luyện nhận câu gọi, chuyển đổi hay lượng tử hóa model, đo nhiều cấu hình cùng lúc, hoặc khi nghe "đẩy Kaggle", "dùng 10 token", "chạy Colab A100", "train".
+description: Dùng khi PhoneAgent cần GPU để tinh chỉnh model nhỏ, luyện nhận câu gọi, chuyển đổi hay lượng tử hóa model, đo nhiều cấu hình cùng lúc, hoặc khi nghe "đẩy Kaggle", "dùng 10 token", "chạy Colab A100", "train".
 ---
 # Chạy GPU
 
@@ -24,10 +24,14 @@ Token nằm ở `~/.kaggle/tokens/`, mỗi file một token, nạp qua biến `K
 
 ```bash
 python3 ops/kaggle_day.py thu  jobs/thu-router.json   # xem sẽ đẩy gì, không gửi
-python3 ops/kaggle_day.py day  jobs/thu-router.json   # chia job cho token còn rảnh
+python3 ops/kaggle_day.py day  jobs/thu-router.json   # chỉ đẩy MỘT job đầu để thử
+python3 ops/kaggle_day.py day  jobs/thu-router.json --tat-ca   # job thử tốt rồi thì đẩy hết, chia cho token còn rảnh
 python3 ops/kaggle_day.py xem                         # trạng thái mọi job
 python3 ops/kaggle_day.py lay  thu-router             # tải kết quả về _bang-chung/gpu/
+python3 ops/kaggle_day.py dung thu-router             # bỏ các job còn chờ. Job đang chạy thì Kaggle không cho dừng từ dòng lệnh
 ```
+
+File đợt (`jobs/<tên>.json`) tự tạo theo mẫu mà lệnh `thu` in ra khi thiếu.
 
 1. Một notebook, nhiều cấu hình. Mỗi job một dòng cấu hình, có hạt giống ngẫu nhiên cố định.
 2. Chạy thử **một** job nhỏ trước. Mười job sai giống nhau là phí mười phần hạn mức.

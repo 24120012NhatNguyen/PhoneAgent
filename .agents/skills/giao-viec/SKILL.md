@@ -54,7 +54,7 @@ Chép `tasks/_MAU.md` thành `tasks/T-NNN.md`, điền đủ. Ba mục hay bị 
 ## 6. Giao
 
 1. Commit đề và mọi file đề nhắc tới. Worker không thấy file chưa commit.
-2. Nhiều task có thứ tự: `validate_plan` với `tasks_path`, hết lỗi thì `start_plan`. Một task: `dispatch_worker`.
+2. Claude thì giao bằng subagent, vì qua kernel nó không chạy được lệnh. Codex và Gemini, nhiều task có thứ tự: `validate_plan` với `tasks_path`, hết lỗi thì `start_plan`. Một task: `dispatch_worker`.
 3. Ghi vào `STATE.md`: mã, người viết, người kiểm, trạng thái.
 4. Giao tiếp việc khác. Đừng ngồi chờ.
 

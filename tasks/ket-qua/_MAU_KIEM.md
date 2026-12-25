@@ -11,8 +11,8 @@ acceptance_exit: 0
 
 **Đã thử bác:** lệnh → kết quả.
 
-| Mức | File:dòng | Vấn đề | Lệnh tái hiện | Gợi ý |
-|---|---|---|---|---|
-| CHẶN / NÊN / Ý KIẾN | | | bắt buộc với CHẶN | |
+| Số | Mức | File:dòng | Vấn đề | Lệnh tái hiện | Gợi ý | Kết cục |
+|---|---|---|---|---|---|---|
+| 1 | CHẶN / NÊN / Ý KIẾN | | | bắt buộc với CHẶN | | mở / đã sửa / rút / người viết đúng |
 
 **Không kiểm được:** …

@@ -6,7 +6,8 @@
 
 | Việc | Chủ quyết |
 |---|---|
-| Máy thử | Hiện chỉ dùng **máy ảo**. Bản chạy ổn rồi chủ mới mua một máy Android cũ dưới 2,5 triệu đồng |
+| Máy thử | Hiện chỉ dùng **máy ảo**. Bản chạy ổn rồi chủ mới mua một máy Android cũ dưới 2,5 triệu đồng, cỡ **Xiaomi Redmi Note 12 Pro 6 GB/128 GB**. Làm cho vừa máy đó |
+| Máy ảo trên PC | **Chỉ một máy**, máy cũ của chủ: `Pixel6_API35`. Không tạo thêm. Máy nào không dùng thì xóa |
 | `Luom.html`, `Luom-preview.png` | Rác, bỏ. Vẽ thú mới theo mô tả trong đặc tả |
 | Nghiên cứu, bài báo | Không làm. "Nghiên cứu" ở dự án này nghĩa là **tìm cái có sẵn, tối ưu, sửa lại cho hợp** |
 | Hạn | Hai tuần, tức 09/01/2027. Hoàn thành đẹp nhất. **Không đề xuất cắt giảm** |
@@ -16,6 +17,7 @@
 | Gom PR | Từng task kiểm chéo trên nhánh riêng, gom 3–5 task thành một PR. Ở PR gom, người kiểm chỉ chạy lại test và so danh sách file |
 | Người viết và người kiểm | Người viết được ưu tiên cao và có tiếng nói cho mã của mình. Kernel quá cứng ở điểm này thì được sửa kernel |
 | Dot 4 | Làm chung với Dot 1–3. Cần người xem "mù" thì mở chat Neon mới |
+| Kernel | Được **vượt hoặc nới** giới hạn của `local_agent_kernel` khi nó cản dự án này |
 | DeepSeek | Không cho viết mã. Để dành thử tính năng cloud của app ở mốc C |
 | Mốc | Duyệt luôn **A, B, C**. Việc tới đâu chỉn chu tới đó. Mốc D chưa duyệt |
 | Độ trễ | Hiện chưa quan tâm. Vẫn đo và ghi, không dùng làm lý do hạ chất lượng |
@@ -23,9 +25,13 @@
 | Bộ câu đo | Gemini Neon viết 60 câu tiếng Việt. Người chỉnh AI không được xem |
 | Kiến trúc | Tách phần lõi không dính Android |
 | Mã | Nhẹ và ổn định: Rust, Go, C, Python, Java… tùy việc |
+| Nghiên cứu sâu | Giao cho Dot bằng **một prompt có vòng lặp chi tiết, nhiều vòng**. Có skill riêng |
+| Subagent Claude | Được dùng nhưng **hạn chế**, để dành hạn mức cho phiên chính. Ưu tiên Codex, Gemini, Dot |
+| Lúc chủ ngủ | Tự xem, tự triển khai, không hỏi lại. Việc vặt không cần báo cáo |
 | Skill | Agent tự viết skill khi thấy cần, không phải hỏi |
 | MCP riêng cho dự án | Tự dựng, không phải hỏi |
 | Dot | Chạy được mọi thư viện, miễn không quá nặng so với máy của nó. Cần biết gì về máy Dot thì nhờ chủ hỏi |
+| Prompt cho Dot | Phải có quy trình nhiều vòng để cả sáu subagent thật sự làm việc với nhau. Subagent không có harness, nên **nạp thẳng lớp harness vào prompt** của từng con. Coi chúng như subagent của phiên Claude: cần harness, vòng lặp và quy trình rõ ràng |
 | Trước việc quan trọng | Phải cho Dot hoặc worker đi tìm xem ai làm chưa, đọc mã, fork hoặc viết lại, tối ưu hơn nhiều lần |
 | Bàn giao phiên Claude | Mặc định ở khoảng **800 nghìn token**, thay cho mức 100 nghìn trong file cũ |
 | Cách viết skill | Tham khảo cách các repo lớn trên GitHub tổ chức và viết skill |

@@ -36,7 +36,7 @@ Hai làn không cùng sửa một thư mục. Cần đổi hợp đồng chung t
 | Mã | Xong khi | Làn | Hợp với |
 |---|---|---|---|
 | T-010 | Có bảng so ít nhất 6 nguồn thú nổi trên Android, 2 nguồn đã build và chạy trên máy ảo, kèm clip hất và bám mép | L3 | Sonnet trên PC |
-| T-011 | Cùng một cảnh 15 giây dựng bằng Rive và bằng Canvas, có số khung trễ, RAM, dung lượng, công sửa một biểu cảm | L2 | Neon và Sonnet |
+| T-011 | Cùng một cảnh 15 giây dựng bằng Rive, Canvas và dải khung (sprite), có số khung trễ, RAM, dung lượng, công sửa một biểu cảm | L2 | Neon và Sonnet |
 | T-012 | Có bảng so bộ đọc giờ tiếng Việt sẵn có, 200 câu mẫu và đáp án làm test cho `core/time` | L6 | Dot 1 |
 | T-013 | Có bảng so ASR và phát hiện câu gọi tiếng Việt chạy trên máy: giấy phép, dung lượng, API, thử được trên x86_64 không | L5 | Dot 2 |
 | T-014 | Có bảng so router: luật, bộ phân loại nhỏ, FunctionGemma, Gemma nhỏ. Kèm giao diện chung để thay qua lại | L5 | Dot 3 |

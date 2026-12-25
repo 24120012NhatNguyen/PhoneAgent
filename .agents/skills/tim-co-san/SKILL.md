@@ -60,8 +60,8 @@ Số sao nói về độ nổi tiếng, không nói về chất lượng. Repo 0
 | Chọn | Khi |
 |---|---|
 | **Dùng nguyên** làm thư viện | API đủ, nhẹ, còn bảo trì |
-| **Fork cả** | Lõi đã sát nhu cầu, sửa dưới một phần ba |
-| **Tách một phần** | Chỉ cần vài file hay một thuật toán |
+| **Fork cả** | Lõi đã sát nhu cầu, sửa dưới một phần ba. Đi tiếp `nang-cap-ma` |
+| **Tách một phần** | Chỉ cần vài file hay một thuật toán. Đi tiếp `nang-cap-ma` |
 | **Port và nâng cấp** | Ý tưởng tốt, nhưng chậm, nặng, hoặc sai ngôn ngữ. Đi tiếp `nang-cap-ma` |
 | **Viết mới** | Không có gì qua được điều kiện loại, hoặc sửa tốn hơn viết |
 

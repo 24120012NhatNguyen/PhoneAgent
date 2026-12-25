@@ -16,6 +16,13 @@ Một kỹ năng tốt có hai mặt: làm được một việc thật, và cho
 - Chạy lại cùng lượt không tạo việc thứ hai.
 - Người dùng luôn có đường làm bằng tay, kể cả khi AI hỏng.
 
+- Chỉ `call` đã qua `PolicyGate` mới được chạy. Kiểm lại quyền, khóa máy và phiên bản **ngay trước** tác dụng phụ.
+- Cùng một lượt chỉ có một tác dụng. Hai lượt có chủ ý với câu giống nhau vẫn là hai yêu cầu.
+- Sửa hay hủy thì mọi callback của bản cũ hết hiệu lực.
+- Chỉ đăng ký mã biên dịch cùng app. Không tải mã chạy từ mạng.
+
+Bốn thành phần `IntentRouter`, `PolicyGate`, `SkillExecutor`, `PetDirector` mô tả ở `docs/san-pham/proposal.md` dòng 278–288.
+
 ## Các bước
 
 1. **Một câu khoảnh khắc.** "Chủ nói …, thú …, chủ thấy …". Không viết ra được thì dừng.
@@ -36,10 +43,13 @@ Một kỹ năng tốt có hai mặt: làm được một việc thật, và cho
    - đúng, thiếu tham số, tham số ngoài biên, trường lạ, version lạ;
    - gọi hai lần cùng ID lượt, chỉ một tác dụng;
    - hủy giữa chừng; quyền bị thu ngay trước khi chạy; máy bị khóa;
-   - ba câu "trông giống mà không phải" không kích hoạt.
+   - ba câu "trông giống mà không phải" không kích hoạt;
+   - ID trùng khi đăng ký bị từ chối, JSON hỏng, ID lạ, cờ xác nhận giả bị từ chối;
+   - việc đang chạy tra được theo ID, không gửi lần hai;
+   - **rảnh tay**, theo đặc tả dòng 362–377: chỉ hẹn giờ 1 giây tới 15 phút, rõ thời lượng, không lặp, đủ quyền, không có hẹn giờ khác thì mới chạy thẳng. Lời nhắc luôn cần một chạm duyệt. Hủy bằng giọng chỉ hủy đúng hẹn giờ vừa tạo trong phiên.
 5. **Nối vào app:** thẻ kết quả có hành động tiếp theo, nút làm tay, đường gỡ.
 6. **Phản ứng của thú** theo `ve-thu`. Có bản cho chế độ Gọn và bản giảm chuyển động.
-7. **Chứng minh gỡ được:** bỏ đăng ký, build và test vẫn xanh. Phải thêm nhánh `if` theo tên kỹ năng ở router, màn hình chính hay renderer thì thiết kế đang sai, báo L1.
+7. **Chứng minh gỡ được:** bỏ đăng ký, build và test vẫn xanh. Phải thêm nhánh `if` theo tên kỹ năng ở router, màn hình chính, renderer hoặc lớp lưu trữ thì thiết kế đang sai, báo làn L1 (Tích hợp).
 
 ## Mẫu nhỏ nhất: xúc xắc
 

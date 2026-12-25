@@ -1,0 +1,22 @@
+#!/bin/sh
+while read -r local_ref local_sha remote_ref remote_sha; do
+    case "$local_ref" in
+        HEAD) local_ref=$(git symbolic-ref -q HEAD) || {
+            echo 'HEAD rời, hãy đứng trên main hoặc nhánh gom trước khi đẩy.' >&2
+            exit 1
+        } ;;
+        '(delete)') case "$remote_ref" in
+            refs/heads/gom/*) local_ref=$remote_ref ;;
+            *) echo 'Chỉ cho phép xóa nhánh gom, kiểm tra tên nhánh.' >&2
+               exit 1 ;;
+        esac ;;
+    esac
+    for ref in "$local_ref" "$remote_ref"; do
+        case "$ref" in
+            refs/heads/main|refs/heads/gom/*)
+                python3 ops/guard.py --branch "${ref#refs/heads/}" || exit 1 ;;
+            *) echo 'Chỉ đẩy từ và tới main hoặc gom/... Hãy kiểm tra nhánh.' >&2
+               exit 1 ;;
+        esac
+    done
+done

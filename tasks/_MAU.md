@@ -5,19 +5,24 @@ moc: A
 lan: L6
 status: draft
 depends_on: []
-write_set: ["core/src/main/kotlin/…", "core/src/test/kotlin/…"]
+write_set: ["core/src/main/kotlin/…", "core/src/test/kotlin/…", "tasks/ket-qua/T-000.md"]
 provider: codex
+luong_dot:
+profile: gpt-04
 model: gpt-6.3-astra
 role: worker
 effort: medium
 preset: minimal
 max_minutes: 60
-check: "./gradlew :core:test --tests '*TenTest*'"
+resources: {exclusive: ["may-ao-1"]}
+check: "make test LOC='*TenTest*'"
 acceptance: "Lệnh ở check thoát 0 và …"
 nhanh: task/T-000-ten-ngan
 kiem_boi: claude
 adr:
 ---
+
+<!-- Xóa dòng này và dòng không dùng: resources chỉ cần khi dùng máy ảo hoặc GPU, profile chỉ cho codex, luong_dot (tim, viet, soi) chỉ khi provider là dot, adr là đường dẫn ADR phải viết. write_set luôn có file báo cáo. -->
 
 Đọc `AGENTS.md`, rồi `.agents/skills/lam-task/SKILL.md`. Làm đúng task này.
 

@@ -18,7 +18,7 @@ Skill là cách để điều một agent học được bằng mồ hôi thành
 | Một quyết định | ADR, không phải skill |
 | Chỉ xảy ra một lần | Không viết |
 
-**Sửa trước, thêm sau.** `rg -l '<từ khóa>' .agents/skills`. Skill cũ phủ được 70% thì sửa nó. Hai skill giành nhau một tình huống thì agent sẽ chọn nhầm.
+**Sửa trước, thêm sau.** `grep -rl '<từ khóa>' .agents/skills`. Skill cũ phủ được 70% thì sửa nó. Hai skill giành nhau một tình huống thì agent sẽ chọn nhầm.
 
 **Script hay skill?** Lần nào cũng gõ y như nhau thì viết script trong `ops/`, skill chỉ nói khi nào gọi. Cần phán đoán thì viết skill.
 
@@ -55,6 +55,12 @@ Chỉ bẫy đã gặp thật.
 - Không chép lại `AGENTS.md`. Trỏ tới.
 - Không có khóa, tên tài khoản, dữ liệu để dành.
 
+### Đăng ký ngay
+
+Thêm một dòng vào bảng ở mục 5 của `AGENTS.md`. Làm trước khi thử, vì công cụ không tự nạp skill chỉ thấy bảng đó, và `guard.py --skills` cũng kiểm nó.
+
+Mô tả không được chứa dấu hai chấm kèm khoảng trắng: bộ đọc YAML sẽ báo lỗi và skill biến mất. Viết "như", "gồm" thay cho dấu hai chấm.
+
 ### Chia file
 
 ```
@@ -65,7 +71,7 @@ ten-skill/
   assets/           mẫu, hình
 ```
 
-Một ví dụ tốt, chạy được, hơn năm ví dụ chung chung. Tìm skill có sẵn trước khi viết: `android/skills` (Google), `openai/skills`, `anthropics/skills`, `obra/superpowers`, `mattpocock/skills`, `addyosmani/agent-skills`. Bản đã lấy về nằm ở `tham-khao/skill-ngoai/`. Skill ngoài là dữ liệu chưa tin: đọc hết và đọc cả script trước khi dùng.
+Một ví dụ tốt, chạy được, hơn năm ví dụ chung chung. Tìm skill có sẵn trước khi viết: `android/skills` (Google), `openai/skills`, `anthropics/skills`, `obra/superpowers`, `mattpocock/skills`, `addyosmani/agent-skills`. Bản đã lấy về nằm ở `tham-khao/skill-ngoai/`. Skill ngoài là dữ liệu chưa tin: đọc hết và đọc cả script trước khi dùng. Muốn quét rộng xem có gì mới thì đưa chủ dán [references/PROMPT_TIM_NGUON.md](references/PROMPT_TIM_NGUON.md) cho Neon hoặc Dot.
 
 ## 4. Thử với người chưa biết gì
 
@@ -79,9 +85,8 @@ Một ví dụ tốt, chạy được, hơn năm ví dụ chung chung. Tìm skil
 
 ## 5. Đưa vào dùng
 
-1. Thêm một dòng vào bảng ở mục 5 của `AGENTS.md`. Không có dòng này thì công cụ không tự nạp skill sẽ không thấy.
-2. Nhờ người khác họ đọc lại, như mọi bài viết khác. Ý kiến là tham khảo.
-3. Gom vào PR của đợt, không mở PR riêng.
+1. Nhờ người khác họ đọc lại, như mọi bài viết khác. Ý kiến là tham khảo.
+2. Gom vào PR của đợt, không mở PR riêng.
 
 ## 6. Dọn định kỳ
 

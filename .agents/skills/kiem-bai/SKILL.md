@@ -27,7 +27,11 @@ Các kiểu sai hay gặp ở dự án này:
 
 ## 2. Tự chạy
 
-1. Đứng ở đúng SHA được giao: `git rev-parse HEAD`.
+1. Lấy đúng bản được giao vào thư mục tạm, để không động vào worktree của ai:
+
+```bash
+T=$(mktemp -d) && git clone -q --shared . "$T" && git -C "$T" checkout -q <SHA> && git -C "$T" rev-parse HEAD
+```
 2. Chạy `check` và `acceptance`. Ghi mã thoát.
 3. Phá thử theo các cách đã đoán. Viết test tạm ngoài repo nếu cần, không sửa bài của người ta.
 4. Việc có giao diện thì mở ảnh hoặc clip, đừng chỉ đọc mã.
@@ -40,25 +44,33 @@ Các kiểu sai hay gặp ở dự án này:
 | **NÊN** | Sẽ gây phiền sau này, có lý do cụ thể | Người viết tự quyết |
 | **Ý KIẾN** | Cách khác, phong cách, nghi ngờ chưa chứng minh | Người viết được bỏ qua không cần giải thích |
 
+**CHẶN phải xảy ra được trong cách dùng thật của đề**: thao tác bình thường, bị ngắt giữa chừng, mất mạng, hết chỗ, chạy hai lần, dữ liệu người dùng thật có thể nhập. Tình huống phải dựng cố ý mới có, như tên tài khoản trùng một từ khóa trong mã, thì là Ý KIẾN, dù tái hiện được. Phần đụng tới riêng tư, quyền, tiền và mất lịch của người dùng trong app thì xét nghiêm hơn: cứ tái hiện được là CHẶN.
+
+**Từ lần kiểm thứ hai:** chỉ xét điểm còn mở và phần mã vừa đổi. Lỗi mới ở chỗ không đổi thì ghi NÊN, trừ khi làm mất dữ liệu. Không có luật này thì bài nào cũng kiểm mãi không xong.
+
+**Bị chặn hai lần** là dấu hiệu đề hoặc thiết kế sai, không phải người viết kém. Master dừng vòng sửa, viết lại đề cho đơn giản hơn.
+
 `verdict: block` chỉ khi còn ít nhất một CHẶN. Còn NÊN và Ý KIẾN thì vẫn `pass`. Đừng bịa điểm cho có: bài tốt thì nói tốt.
 
 Ghi `tasks/ket-qua/T-NNN.kiem.md` theo `tasks/ket-qua/_MAU_KIEM.md`, đủ SHA đầy đủ. Không sửa bài hộ.
 
 ## 4. Người viết phản bác
 
-Người viết ghi `tasks/ket-qua/T-NNN.phan-bac.md`: điểm nào, vì sao sai, lệnh chứng minh, mã thoát.
+Người viết ghi vào mục "Phản bác" trong báo cáo của họ: điểm số mấy, vì sao sai, lệnh chứng minh, mã thoát.
 
-Người kiểm đọc, chạy lại lệnh đó, rồi chọn: rút điểm (đổi thành `pass`), hoặc giữ kèm **chứng cứ mới**. Lặp lại lập luận cũ không tính là chứng cứ.
+Người kiểm chạy lại lệnh đó, rồi với **từng điểm** chọn: rút điểm, hoặc giữ kèm **chứng cứ mới**. Lặp lại lập luận cũ không tính là chứng cứ. Ghi vào cột "Kết cục".
 
-## 5. Phân xử, một lần duy nhất
+`verdict` chỉ đổi thành `pass` khi **mọi** điểm CHẶN đã khép, tức là đã sửa, đã rút, hoặc được phân xử người viết đúng. Khép một điểm không làm các điểm khác tự hết. Mã có đổi sau khi kiểm thì đọc lại phần đổi và sửa `reviewed` thành SHA mới, kể cả khi người viết thắng.
+
+## 5. Phân xử, một lần cho mỗi điểm
 
 Hai bên vẫn khác nhau thì Master giao một model **khác họ với cả hai**. Người phân xử nhận đúng ba thứ: đề bài, điểm bị cãi, lệnh của hai bên. Không nhận lời bàn của ai.
 
 - Tái hiện được lỗi → người viết sửa.
-- Không tái hiện được → **người viết đúng**, bài qua.
+- Không tái hiện được → **người viết đúng**, điểm đó khép.
 - Không rõ → nghiêng về người viết. **Ngoại lệ:** điểm liên quan lộ dữ liệu, mic, camera, gửi cloud, mất lịch đã đặt, tiền: báo chủ quyết, vì sai ở đây không sửa lại được.
 
-Kết quả ghi thêm vào `T-NNN.kiem.md`: `phan_xu: nguoi-viet | nguoi-kiem`, kèm lệnh.
+Vì cần một họ thứ ba để phân xử, mỗi task chỉ nên có **một** họ viết.
 
 ## 6. Kiểm PR gom
 

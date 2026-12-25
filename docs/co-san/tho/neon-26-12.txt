@@ -1,0 +1,637 @@
+
+Thẩm định nguồn skill, MCP và công cụ cho đội coding agent Android đầu năm 2027
+Thẩm định nguồn skill, MCP và công cụ cho dự án thú ảo Android 40 dp đầu năm 2027
+Rà soát trực tiếp mã nguồn, giấy phép, commit cuối và issue mở trên cả sáu mảng tính tới ngày 26/12/2026 cho đội coding agent chạy Claude Code, Codex CLI và Antigravity song song trên máy Linux (16 luồng, 30 GB RAM, RTX 5060 Ti 16 GB, máy ảo Android headless, CI cục bộ bằng Lefthook).
+Ngày chốt dữ liệu: 26/12/2026 · Cửa sổ ưu tiên: cuối 09/2026–12/2026 · Mục tiêu: dùng ngay trong 2 tuần nước rút đầu 2027
+Qua khảo sát độc lập sáu mảng và kiểm thử thực tế năm ứng viên hàng đầu trong thư mục tạm không cấp khóa hay token, có 35 công cụ, thư viện và skill vượt qua bộ lọc an toàn (có giấy phép mã nguồn mở rõ ràng, chạy cục bộ trên Linux, không bắt trả phí lõi, không gửi dữ liệu ngầm và không dùng kịch bản tải rồi chạy thẳng từ mạng). Để không làm phình ngữ cảnh của mọi phiên Claude Code, Codex CLI và Antigravity, phần khuyến nghị lấy ngay chỉ nạp tự động đúng 5 skill vào .agents/skills/, năm lựa chọn còn lại dùng dưới dạng thư viện Gradle, CLI chạy theo nhu cầu hoặc tác vụ tối ưu hóa chạy ban đêm.
+Kết quả kiểm toán cũng chỉ ra hai rủi ro thực tế dễ vấp phải khi chốt hạn trong hai tuần: một số dự án có lượng sao rất lớn lại gài telemetry bật mặc định hoặc khóa bản quyền cấm AI phân tích mã, và ngay cả trong nhóm ứng viên tốt nhất như pbakaus/impeccable GitHub1GitHubGitHub: pbakaus/impeccablegithub.com, việc đọc thẳng script launcher trước khi chạy đã phát hiện cơ chế tự tải nhị phân nếu chưa có biến môi trường IMPECCABLE_BIN — buộc phải tách riêng phần Markdown để nạp an toàn.
+ 35
+Ứng viên đạt chuẩn lọc an toàn trên 6 mảng
+ 5 + 5
+5 skill tự nạp tối đa + 5 công cụ/thư viện tham khảo
+ 4 / 5
+Repo chạy thực tế mã thoát 0 (1 repo dừng ở đọc mã vì tải binary)
+ 5 & 3
+5 dự án nổi cần tránh & 3 lỗ hổng đội nên tự viết
+ Phần A: Bảng 35 ứng viên xếp theo giá trị cho dự án
+ Phần B: Mười thứ nên lấy ngay (5 skill tự nạp + 5 tham khảo)
+ Phần C: Năm thứ đang nổi nhưng không hợp dự án
+ Phần D: Ba lỗ hổng chưa ai làm tốt, đội nên tự viết
+Phần A. Bảng 35 ứng viên xếp theo giá trị cho dự án
+Danh sách 35 ứng viên dưới đây được xếp theo mức độ giải quyết trực tiếp bài toán sống còn của dự án trong 14 ngày tới: giúp thú ảo 40 dp nổi bốn cạnh có hồn, giao diện Material 3 Expressive đủ đẹp để người dùng muốn khoe, giọng nói và lời thoại tiếng Việt chạy gọn trên máy, và vòng lặp tự kiểm không cần người trông trên Linux headless. Những công cụ cũ hơn 90 ngày chỉ được giữ lại khi chưa có bản thay thế tốt hơn trên Android JVM hoặc khi bẫy kỹ thuật vẫn còn nguyên hiệu lực cuối 2026.
+ Mảng Android sâu và Thiết kế/Nội dung đóng góp 14/35 ứng viên, trong đó 16/35 đã được đọc mã hoặc chạy thử
+ Phân bổ 35 ứng viên vượt bộ lọc an toàn tính tới ngày 26/12/2026 (đơn vị: số kho/công cụ). Các mục ĐÃ CHẠY đều được clone nông và chạy thử không cần API key trong thư mục tạm Linux.
+ # | 
+ Tên và link | 
+ SHA / Phiên bản | 
+ Cập nhật cuối | 
+ Giấy phép | 
+ Mảng | 
+ Làm được gì mà đội chưa có | 
+ Claude Code / Codex / Antigravity | 
+ Lấy đúng file nào | 
+ Công thử (phút) | 
+ Rủi ro | 
+ Mức chắc chắn | 
+ 1 | 
+ material-expressive-skill GitHub2GitHubGitHub: asimawdah/material-expressive-skillgithub.com | 
+ 626f534 (v0.2.0) | 
+ 10/12/2026 | 
+ MIT | 
+ 2. UI/UX | 
+ Hướng dẫn Material 3 Expressive cho Compose kèm 3 script Python chỉ đọc (analyze_project.py, score_design.py, validate_skill.py) và mẫu JSON bằng chứng chấm giao diện. | 
+ Có cả 3 (chép thẳng vào .agents/skills/). | 
+ SKILL.md, references/, scripts/, templates/ | 
+ 15 | 
+ Snapshot tham chiếu material3 1.6.0-alpha01 trong khi bản chính thức Google đã lên 1.6.0-alpha03 ngày 16/12/2026 Android3AndroidAndroid Developers: androidx.compose.material3 Releasesdeveloper.android.com. | 
+ ĐÃ CHẠY | 
+ 2 | 
+ JetOverlay GitHub4GitHubGitHub: YazanAesmael/JetOverlaygithub.com | 
+ 74e9d9d (tag 2.0.0) | 
+ 12/2026 | 
+ Apache-2.0 | 
+ 3. Android sâu | 
+ SDK Compose-first cho SYSTEM_ALERT_WINDOW: dựng sẵn WindowManager, LifecycleOwner, ViewModelStoreOwner, Foreground Service, docking mép màn hình và magnet dismiss. | 
+ Thư viện Gradle Android (không tốn ngữ cảnh agent). | 
+ Dependency Gradle 2.0.0 + mã nguồn mẫu overlay | 
+ 30 | 
+ Cần kiểm tra kỹ hành vi Foreground Service type trên Android 16/17 và vùng chạm 40 dp so với gesture mép. | 
+ ĐÃ ĐỌC MÃ | 
+ 3 | 
+ Roborazzi GitHub5GitHubGitHub: takahirom/roborazzigithub.com | 
+ 2ec73ef (1.83.0) | 
+ 23/12/2026 | 
+ Apache-2.0 | 
+ 4. Tự kiểm | 
+ Quay & so sánh video hoạt ảnh theo thời gian ảo (recordRoboVideo, xuất video golden | diff | actual), .uitree.json, AccessibilityLegend và PNG đa luồng nhanh ~5× trên CPU 16 luồng. | 
+ Có cả 3 qua skills/roborazzi trong repo. | 
+ skills/roborazzi/ + module Gradle roborazzi-compose, roborazzi-accessibility-check | 
+ 35 | 
+ Video compare & AccessibilityLegend còn experimental; chạy trên Robolectric nên không mô phỏng overlay đè app thật; 82 open issues. | 
+ CHỈ ĐỌC README | 
+ 4 | 
+ sherpa-onnx GitHub6GitHubGitHub: k2-fsa/sherpa-onnxgithub.com | 
+ e08581f (v2.0.4) | 
+ 23/12/2026 | 
+ Apache-2.0 | 
+ 3. Android sâu | 
+ Runtime STT/TTS/VAD on-device bản 12/2026 đã bỏ espeak-ng/piper-phonemize, thêm Vietnamese lexicon generator, luật chuẩn hóa văn bản (TN FST) và Piper TTS tiếng Việt GitHub7GitHubGitHub Releases: k2-fsa/sherpa-onnxgithub.com. | 
+ Thư viện Android/C++/JNI (không nạp vào ngữ cảnh). | 
+ AAR Android v2.0.4 + script lexicon tiếng Việt | 
+ 45 | 
+ Trọng số model STT/TTS có giấy phép riêng cần kiểm trước khi đóng gói APK; kích thước model ảnh hưởng RAM nền. | 
+ ĐÃ ĐỌC MÃ | 
+ 5 | 
+ impeccable GitHub1GitHubGitHub: pbakaus/impeccablegithub.com | 
+ baf94cc (4.13.21) | 
+ 25/12/2026 | 
+ Apache-2.0 | 
+ 2. UI/UX | 
+ 24 lệnh điều chỉnh gu thẩm mỹ (bolder, quieter, critique, delight) kèm playbook riêng cho native Android (android.md, audit.native.md, craft-floor.md, critique-rubric.md). | 
+ Có cả 3 — cần sửa: chỉ lấy SKILL.md + reference/, bỏ script launcher tự tải binary. | 
+ .agents/skills/impeccable/SKILL.md và các file reference/*.md native | 
+ 20 | 
+ Script scripts/impeccable có nhánh tự tải binary (dù kiểm SHA-256); 63 luật Rust chống slop thiên về web hơn là file .kt. | 
+ ĐÃ ĐỌC MÃ | 
+ 6 | 
+ awesome-gamedev-agent-skills (slice game-feel) GitHub8GitHubGitHub: gamedev-skills/awesome-gamedev-agent-skillsgithub.com | 
+ 2edd54a (3.1.0) | 
+ 21/12/2026 | 
+ Apache-2.0 | 
+ 1. Nhân vật | 
+ Bộ quy tắc "game feel" trung lập engine: trauma-based shake, hit-stop, tiered feedback, squash-and-stretch tách khỏi collision box và WCAG 2.3.1 (giảm chớp/rung) GitHub9GitHubSKILL.md: game-feelgithub.com. | 
+ Có cả 3 (chỉ chép lát cắt game-feel, không chép cả 83 skill). | 
+ skills/disciplines/game-feel/ (kèm references/feedback-recipes.md) | 
+ 15 | 
+ Đoạn mã ví dụ viết bằng Godot/Unity, agent phải tự dịch mẫu sang Jetpack Compose Animatable/spring(). | 
+ ĐÃ CHẠY | 
+ 7 | 
+ viet-nhu-nguoi GitHub10GitHubGitHub: anhnx000/viet-nhu-nguoigithub.com | 
+ 671d1fd (2.28.1) | 
+ 21/12/2026 | 
+ MIT | 
+ 6. Nội dung | 
+ Chống giọng văn AI tiếng Việt (bị động dịch, danh hóa, lời chatbot sáo rỗng), giữ chuẩn cặp xưng hô, kèm 2 script Python stdlib chạy offline (scan.py --chat --max 30, check_facts.py) hợp gắn Lefthook. | 
+ Có cả 3 (chép skills/viet-nhu-nguoi/ vào .agents/skills/). | 
+ skills/viet-nhu-nguoi/SKILL.md, references/spoken.md, scripts/scan.py, scripts/check_facts.py | 
+ 10 | 
+ Thiên về văn bản công sở/chat thông thường, cần bổ sung giọng thú ảo dí dỏm riêng; model nhỏ dễ sót luật. | 
+ ĐÃ CHẠY | 
+ 8 | 
+ compose-stability-analyzer GitHub11GitHubGitHub: skydoves/compose-stability-analyzergithub.com | 
+ 22256e1 (0.15.0) | 
+ 12/2026 | 
+ Apache-2.0 | 
+ 3. Android sâu | 
+ Gradle plugin chạy stabilityDump / stabilityCheck chặn hồi quy tính ổn định Compose ngay trong Lefthook CI cục bộ, kèm traceAll và Stability Doctor. | 
+ Gradle plugin CLI (không tốn ngữ cảnh agent). | 
+ Plugin 0.15.0 khai báo trong build.gradle.kts và lefthook.yml | 
+ 20 | 
+ Bám sát phiên bản Kotlin compiler (2.4.20), cần khớp phiên bản Kotlin của dự án. | 
+ ĐÃ ĐỌC MÃ | 
+ 9 | 
+ plinkfx GitHub12GitHubGitHub: maximilianfeix/plinkfxgithub.com | 
+ 0ddad9d (v0.3.0) | 
+ 10/12/2026 | 
+ MIT + CC0-1.0 | 
+ 6. Âm thanh | 
+ 303 âm thanh SFX dạng mã CC0-1.0 (UI click, nhảy/đáp, voice-babble thú ảo, cảnh báo) xuất WAV/OGG 48 kHz mono thả thẳng Android SoundPool, kèm MCP offline và kiểm đỉnh dBTP. | 
+ Có cả 3 (dùng làm tài liệu tham khảo + CLI/MCP theo nhu cầu). | 
+ skills/plinkfx/, library/catalog.gen.json và CLI plinkfx export | 
+ 10 | 
+ Âm sắc hơi thiên retro/synth; một số bản 48 kHz có đỉnh từ −1 đến −0,4 dBTP cần nghe duyệt thực tế trên loa điện thoại. | 
+ ĐÃ CHẠY | 
+ 10 | 
+ microsoft/SkillOpt GitHub13GitHubGitHub: microsoft/skilloptgithub.com | 
+ 6f3f8ca (v0.2.0) | 
+ 25/12/2026 | 
+ MIT | 
+ 5. Harness | 
+ Tối ưu hóa SKILL.md theo chu trình rollout → reflect → edit → held-out gate ra bản gọn 300–2.000 token; có SkillOpt-Sleep thu hoạch log phiên chạy ban đêm để tự cải thiện skill. | 
+ Hỗ trợ backend Claude Code & Codex CLI; xuất best_skill.md dùng chung cho Antigravity. | 
+ skillopt_sleep/, plugins/ (clone từ repo vì không nằm trong PyPI wheel) | 
+ 45 | 
+ Cần tập bài test có tiêu chí chấm rõ ràng; 48 open issues; chạy tốt nhất như job ban đêm bổ sung chứ không thay harness hiện có. | 
+ CHỈ ĐỌC README | 
+ 11 | 
+ rive-android GitHub14GitHubGitHub: rive-app/rive-androidgithub.com | 
+ 11.17.2 (chưa kiểm SHA) | 
+ 12/2026 | 
+ MIT | 
+ 1. Nhân vật | 
+ Runtime hoạt ảnh vector/xương 2D cho Android/Compose có State Machine, Data Binding, Vulkan deferred rendering và accessibility semantics — giữ nét sắc ở 40 dp mọi DPI. | 
+ Thư viện Gradle Android (ghép cùng rive-app/skills nếu dùng). | 
+ Gradle artifact 11.17.2 + đọc GitHub15GitHubCHANGELOG: rive-androidgithub.com | 
+ 45 | 
+ Từng có lỗi native SIGSEGV và lỗi Compose surface size ≤ 0 khi co gọn overlay Rive16RiveRive Runtime Updates Nov 3, 2026community.rive.app. | 
+ CHỈ ĐỌC README | 
+ 12 | 
+ comfyui-text-to-sprite-mcp (Sprite Forge) GitHub17GitHubGitHub: Noamcelermajer/comfyui-text-to-sprite-mcpgithub.com | 
+ 3a398aa | 
+ 11/2026 | 
+ MIT (model Apache-2.0/MIT) | 
+ 1. Nhân vật | 
+ Pipeline local cho GPU 16 GB VRAM điều khiển ComfyUI qua 9 MCP tool: sinh nhân vật đồng nhất 4/8 hướng, xếp hạng CLIP likeness, cắt nền BiRefNet, khôi phục lưới pixel và xuất atlas JSON. | 
+ Có cả 3 (MCP stdio forge.py + skills/sprite-forge/). | 
+ Toàn bộ repo (chạy forge.py setup --dry-run trước) | 
+ 90 | 
+ Đỉnh VRAM ~15,5 GB sát trần RTX 5060 Ti 16 GB (không chạy chung LLM local); cần 25–55 GB ổ cứng; repo mới (14 sao). | 
+ ĐÃ ĐỌC MÃ | 
+ 13 | 
+ agentic-emulator (agemu) GitHub18GitHubGitHub: piotr-graczyk-dev/agentic-emulatorgithub.com | 
+ main (181 commits, chưa tag) | 
+ 15/11/2026 | 
+ MIT | 
+ 4. Tự kiểm | 
+ Điều khiển emulator qua gRPC + MMAP siêu nhanh, đặc biệt kiểm soát quyền SYSTEM_ALERT_WINDOW và duyệt AccessibilityNodeInfo xuyên mọi tầng cửa sổ từ trên xuống GitHub19GitHubDocs: agemu ANDROID.mdgithub.com. | 
+ Có cả 3 qua 31 MCP tool + CLI (cài bằng npm/build nguồn, bỏ curl | sh). | 
+ Gói npm agentic-emulator hoặc make android-build | 
+ 50 | 
+ Repo nhỏ (15 sao), rủi ro bảo trì; benchmark gốc đo trên macOS Apple Silicon, cần tự kiểm cờ AGEMU_ANDROID_GPU=host trên Linux. | 
+ CHỈ ĐỌC README | 
+ 14 | 
+ material-3-expressive-skill GitHub20GitHubGitHub: dinoy-raj/material-3-expressive-skillgithub.com | 
+ 2996a47 (chưa tag) | 
+ 11/2026 | 
+ MIT | 
+ 2. UI/UX | 
+ Cung cấp sẵn mã Kotlin/Compose dùng ngay: ExpressiveTheme.kt, ExpressiveMotion.kt (DigitRoll, statePulse, rememberHaptics, rememberBreathing) và TimeDial rất hợp hẹn giờ. | 
+ Có cả 3 (nên dùng dạng thư mục tham khảo mã nguồn). | 
+ android/*.kt, tokens/tokens.json (bỏ phần React web) | 
+ 25 | 
+ Repo nhỏ (20 sao, 0 fork), cần tự rà chất lượng mã Kotlin trước khi đưa vào nhánh chính. | 
+ CHỈ ĐỌC README | 
+ 15 | 
+ Leonxlnx/earshot GitHub21GitHubGitHub: Leonxlnx/earshotgithub.com | 
+ 613c867 (v1.0.0) | 
+ 12/2026 | 
+ MIT | 
+ 6. Âm thanh | 
+ Tạo 922 SFX bằng code CPU-only (foley, creature, UI chime), xuất WAV/OGG 48 kHz cân bằng LUFS; có MCP 20 tool và mô-đun tùy chọn [listen] (CLAP) để agent tự chấm âm thanh. | 
+ Có cả 3 (earshot mcp stdio + 2 skill). | 
+ Cài từ git repo (tránh gói earshot khác trên PyPI) | 
+ 15 | 
+ Gói nền ~350 MB, lần chạy đầu chậm do numba; hiểu prompt tốt nhất bằng tiếng Anh; 22 PR đang mở. | 
+ CHỈ ĐỌC README | 
+ 16 | 
+ Maestro GitHub22GitHubGitHub: mobile-dev-inc/maestrogithub.com | 
+ 0d41142 (CLI 2.14.0) | 
+ 22/12/2026 | 
+ Apache-2.0 | 
+ 4. Tự kiểm | 
+ Tích hợp sẵn maestro mcp, kịch bản YAML tự chờ ổn định trên emulator headless, nhập Unicode tiếng Việt mượt và assertScreenshot có ngưỡng sai số. | 
+ Có cả 3 qua maestro mcp (tải GitHub Release archive, bỏ curl | bash). | 
+ Binary release 2.14.0 + thư mục YAML flow | 
+ 35 | 
+ 351 open issues; Maestro Studio Desktop không mã nguồn mở; thiếu lệnh chuyên biệt cho cửa sổ nổi SYSTEM_ALERT_WINDOW. | 
+ CHỈ ĐỌC README | 
+ 17 | 
+ Midscene.js GitHub23GitHubGitHub: web-infra-dev/midscenegithub.com | 
+ 3e2203e (v1.21.2) | 
+ 24/12/2026 | 
+ MIT | 
+ 4. Tự kiểm | 
+ Kiểm thử E2E Android bằng thị giác (ADB + scrcpy), trỏ được vào VLM tự host chuẩn OpenAI trên RTX 5060 Ti 16 GB để "nhìn thấy" thú ảo 40 dp ngay cả khi node accessibility mỏng. | 
+ Đã bỏ gói MCP, dùng qua Skills và @midscene/test CLI cho cả 3. | 
+ Midscene Skills + @midscene/test YAML runner | 
+ 50 | 
+ Chạy VLM local chiếm VRAM cạnh tranh với ComfyUI; phụ thuộc tốc độ suy luận VLM khi chạy nhiều test song song. | 
+ CHỈ ĐỌC README | 
+ 18 | 
+ compose-performance-skills GitHub24GitHubGitHub: skydoves/compose-performance-skillsgithub.com | 
+ 1b32f81 (0 tag) | 
+ 06/2026 (>90 ngày) | 
+ Apache-2.0 | 
+ 3. Android sâu | 
+ 26 skill tối ưu Compose chuyên sâu (stability, recomposition, modifiers, measurement) bám Kotlin 2.4.0 — vẫn đáng dùng vì các quy tắc tránh recomposition thừa ở Compose runtime chưa thay đổi. | 
+ Có cả 3 (chỉ chọn lẻ 2–3 file làm tài liệu tham khảo). | 
+ recomposition/, modifiers/ (không symlink cả 26 skill) | 
+ 15 | 
+ Cũ hơn 90 ngày; nạp đủ 26 skill sẽ đốt ngân sách ngữ cảnh rất nặng. | 
+ ĐÃ ĐỌC MÃ | 
+ 19 | 
+ android-testing-skills (enabling-accessibility-checks) GitHub25GitHubGitHub: skydoves/android-testing-skillsgithub.com | 
+ 7790b35 | 
+ 07/2026 (>90 ngày) | 
+ Apache-2.0 | 
+ 2. UI/UX | 
+ Cảnh báo bẫy thật b/332778271 (Robolectric âm thầm ghi Log.w và pass giả bài test accessibility) và yêu cầu @RequiresApi(34) trên emulator GitHub26GitHubSKILL.md: enabling-accessibility-checksgithub.com. | 
+ Có cả 3 (để dạng tài liệu tham khảo kiểm thử). | 
+ compose/debug/enabling-accessibility-checks/SKILL.md | 
+ 10 | 
+ Quá 90 ngày nhưng lỗi b/332778271 vẫn dễ đánh lừa agent nếu chạy test a11y trên Robolectric. | 
+ ĐÃ ĐỌC MÃ | 
+ 20 | 
+ vietnamese-humanizer GitHub27GitHubGitHub: longhang2004/vietnamese-humanizergithub.com | 
+ 1e01e71 (v0.11.0) | 
+ 12/2026 | 
+ MIT | 
+ 6. Nội dung | 
+ 4 skill tiếng Việt (translationese-cleaner-vi, style-guide-vi) kèm 63 mẫu lint tất định và CLI viet-writing-lint đọc cấu hình glossary/xưng hô từ .viet-writing.yml. | 
+ Có cả 3 (dùng CLI viet-writing-lint trong Lefthook). | 
+ skills/translationese-cleaner-vi/ + viet-writing-lint | 
+ 10 | 
+ Tập mẫu đánh giá mới ở mức agent-reviewed, chưa có chuẩn người bản xứ độc lập; regex có thể báo nhầm. | 
+ CHỈ ĐỌC README | 
+ 21 | 
+ vietnamese-drill GitHub28GitHubGitHub: zt-hky/vietnamese-drillgithub.com | 
+ d41834c (v2.1.2) | 
+ 11/2026 | 
+ MIT | 
+ 6. Nội dung | 
+ MCP offline (vi_lookup, vi_check) kiểm tra microcopy UI, thông báo và nút giới hạn ký tự tiếng Việt — hợp rà bong bóng thoại cạnh thú 40 dp không bị tràn khung. | 
+ Có cả 3 (Codex cần đặt startup_timeout_sec = 60 lần đầu). | 
+ skills/vietnamese/ + MCP github:zt-hky/vietnamese-drill | 
+ 10 | 
+ Repo rất nhỏ (8 sao, 1 tác giả, chưa có release tag); cần truyền rõ tham số độ dài tối đa ctx.max. | 
+ CHỈ ĐỌC README | 
+ 22 | 
+ po4yka/rust-skills GitHub29GitHubGitHub: po4yka/rust-skillsgithub.com | 
+ 3c5d190 (v0.7.0) | 
+ 25/12/2026 | 
+ BSD-3-Clause | 
+ 3. Android sâu | 
+ Gói ffi + rust-android-build xử lý 16 KiB page alignment Android 15+, AAR/Prefab, rust-jni và ranh giới UniFFI/hủy tác vụ. | 
+ Có cả 3 (chỉ lấy lẻ 2 bundle FFI/Android làm tài liệu tham khảo). | 
+ Bundle ffi và rust-android-build | 
+ 15 | 
+ Cài toàn bộ repo sẽ quá nặng token; chỉ cần khi đội thực sự viết lõi Rust gọi qua NDK. | 
+ ĐÃ ĐỌC MÃ | 
+ 23 | 
+ dotlottie-android GitHub30GitHubGitHub: LottieFiles/dotlottie-androidgithub.com | 
+ 12ec2c5 (0.19.0) | 
+ 25/12/2026 | 
+ MIT | 
+ 1. Nhân vật | 
+ Player Lottie/.lottie nhân Rust + ThorVG 1.1.3 NEON SIMD, bản 2026 đã có State Machines, Slot API đổi màu động bằng Kotlin và âm thanh nhúng GitHub31GitHubGitHub Releases: dotlottie-androidgithub.com. | 
+ Thư viện Gradle Android (phương án dự phòng gọn cho Rive). | 
+ com.lottiefiles:dotlottie-android:0.19.0 + lọc abiFilters | 
+ 40 | 
+ Trên emulator x86_64 chỉ chạy scalar renderer (chậm hơn ARM NEON); AssetResolver không hỗ trợ GL view. | 
+ ĐÃ ĐỌC MÃ | 
+ 24 | 
+ aseprite-mcp GitHub32GitHubGitHub: diivi/aseprite-mcpgithub.com | 
+ a7cda6a | 
+ 24/12/2026 | 
+ MIT (MCP) | 
+ 1. Nhân vật | 
+ 144 MCP tool biên tập & kiểm định pixel art: check_loop_continuity, check_foot_sliding, lint_sprite, render_onion_skin và xuất PNG+JSON atlas. | 
+ Claude Code & Codex: Có. Antigravity: Lỗi (issue #30 server/discover crash Pydantic GitHub33GitHubIssues: diivi/aseprite-mcpgithub.com). | 
+ Clone repo chạy qua uv hoặc Dockerfile Linux | 
+ 50 | 
+ Cần tự biên dịch hoặc mua Aseprite nền trên Linux; tool run_lua_script chạy không sandbox cần tắt khi agent tự hành. | 
+ ĐÃ ĐỌC MÃ | 
+ 25 | 
+ chrisbanes/haze GitHub34GitHubGitHub: chrisbanes/hazegithub.com | 
+ e580f84 (2.2.0) | 
+ 12/2026 | 
+ Apache-2.0 | 
+ 2. UI/UX | 
+ Hiệu ứng blur/glass phần cứng cho Compose với mô-đun haze-blur-material3 và haze-glass-material3 cho thẻ nhắc việc và giao diện cài đặt bên trong app. | 
+ Thư viện Gradle Android. | 
+ haze-blur-material3, haze-glass-material3 | 
+ 30 | 
+ Không làm mờ được app bên dưới từ cửa sổ TYPE_APPLICATION_OVERLAY (chỉ áp dụng trong cây Compose của chính app). | 
+ CHỈ ĐỌC README | 
+ 26 | 
+ Paparazzi GitHub35GitHubGitHub: cashapp/paparazzigithub.com | 
+ 8b6cc36 (2.0.0-alpha06) | 
+ 22/12/2026 | 
+ Apache-2.0 | 
+ 4. Tự kiểm | 
+ Chụp ảnh Compose thuần JVM cực nhanh cho Lefthook (LayoutLib 17.0.3, Compose 1.13.1, mô hình ViewRootImpl thật cho dialog/popup, xuất GIF) GitHub36GitHubGitHub Releases: cashapp/paparazzigithub.com. | 
+ Gradle CLI (không có SKILL.md sẵn). | 
+ Gradle plugin 2.0.0-alpha06 | 
+ 25 | 
+ Còn bản alpha, đòi Java 21+, xung đột Robolectric/Hilt trong cùng module, 131 open issues. | 
+ CHỈ ĐỌC README | 
+ 27 | 
+ perfetto-mcp GitHub37GitHubGitHub: antarikshc/perfetto-mcpgithub.com | 
+ 174d145 (v0.1.4) | 
+ 04/2026 (>90 ngày) | 
+ Apache-2.0 | 
+ 3. Android sâu | 
+ MCP đọc trace Perfetto offline để agent tự truy vấn jank, ANR, điểm nóng CPU và rò rỉ bộ nhớ — vẫn là MCP Perfetto mã nguồn mở hoàn chỉnh nhất tới cuối 2026. | 
+ Có cả 3 qua MCP stdio + biến PERFETTO_MCP_TRACE_PROCESSOR_BIN_PATH. | 
+ Cài gói Python cục bộ + binary trace_processor_shell | 
+ 25 | 
+ Quá 90 ngày không commit; cần cấu hình đường dẫn binary cục bộ để chạy hoàn toàn offline. | 
+ ĐÃ ĐỌC MÃ | 
+ 28 | 
+ ralph-orchestrator GitHub38GitHubGitHub: mikeyobrien/ralph-orchestratorgithub.com | 
+ a253cd1 (v2.13.0) | 
+ 21/12/2026 | 
+ MIT | 
+ 5. Harness | 
+ Khung lặp Rust có backpressure gates (test/lint) và đã hỗ trợ trực tiếp Antigravity (agy) bên cạnh Claude Code và Codex CLI. | 
+ Có cả 3 (chỉ bọc từng worker khi cần vòng lặp tự sửa, không thay harness điều phối của đội). | 
+ cargo install ralph-cli hoặc npm (bỏ curl | sh) | 
+ 30 | 
+ 28 open issues; không bật web dashboard đang Alpha để tránh chồng lấn hệ thống giao việc hiện tại. | 
+ CHỈ ĐỌC README | 
+ 29 | 
+ darwin-skill GitHub39GitHubGitHub: alchaincyf/darwin-skillgithub.com | 
+ e6f02b9 (v3.0.2) | 
+ 22/12/2026 | 
+ MIT | 
+ 5. Harness | 
+ Tối ưu SKILL.md không cần nhãn chuẩn bằng so sánh mù từng cặp output thật (git ratchet giữ/hoàn tác, hòa chọn bản ngắn hơn) + kiểm sức khỏe 0 token darwin.py check. | 
+ Có cả 3 (chạy cục bộ theo nhu cầu, không tự nạp). | 
+ SKILL.md, scripts/darwin.py (đã rà bỏ lệnh cài gói chưa pin) | 
+ 25 | 
+ Báo cáo quét tĩnh Waxell (03/11/2026) cảnh báo tham chiếu cài gói chưa pin phiên bản Waxell40WaxellWaxell Security Scan: darwin-skillwaxell.ai. | 
+ CHỈ ĐỌC README | 
+ 30 | 
+ mcp-memory-service GitHub41GitHubGitHub: doobidoo/mcp-memory-servicegithub.com | 
+ c689f9d (v14.0.0) | 
+ 25/12/2026 | 
+ Apache-2.0 | 
+ 5. Harness | 
+ Bộ nhớ dự án cục bộ SQLite + ONNX embedding + đồ thị tri thức (không cloud); v14 mặc định chỉ mở 12 tool core đỡ tốn ngữ cảnh. | 
+ Có cả 3 qua MCP + hook cài sẵn cho Claude Code/Codex. | 
+ pip install "mcp-memory-service[sqlite]" + codex/install_hooks.py | 
+ 30 | 
+ Không tự cô lập ký ức theo git worktree — đội phải gắn tag nhánh/worktree thủ công; 26 open issues. | 
+ CHỈ ĐỌC README | 
+ 31 | 
+ Awwwards-mcp + awwwards-skills +1 GitHub42GitHubGitHub: INSANE0777/Awwwards-mcpgithub.com43GitHubGitHub: INSANE0777/awwwards-skillsgithub.com | 
+ 80a4de3 (v1.24.0) / v2026.12.05 | 
+ 24/12/2026 | 
+ MIT | 
+ 6. Thiết kế | 
+ Lấy cảm hứng bảng màu, typography và motion DNA miễn phí không cần tài khoản/API key (thay Mobbin Pro), cache SQLite cục bộ, không telemetry. | 
+ Có cả 3 qua MCP stdio (Node 22.13+). | 
+ MCP awwwards-mcp + awwwards-motion-study (tham khảo) | 
+ 10 | 
+ Scrape DOM awwwards.com nên có thể gãy khi trang đổi cấu trúc; thiên về web cần chuyển dịch sang mobile. | 
+ CHỈ ĐỌC README | 
+ 32 | 
+ xfqwdsj/multihaptic GitHub44GitHubGitHub: xfqwdsj/multihapticgithub.com | 
+ v0.4.0 (chưa kiểm SHA) | 
+ 11/2026 | 
+ MIT | 
+ 6. Rung nhẹ | 
+ DSL 100% Kotlin/Compose bọc VibrationEffect.Composition (Click, Thud, Tick, lowTick, đường cong cường độ/độ sắc) và fallback cho máy cũ. | 
+ Thư viện Gradle Android. | 
+ multihaptic-core, multihaptic-compose, multihaptic-android-dsl | 
+ 15 | 
+ Chưa kiểm tra xem v0.4.0 đã hỗ trợ API PWLE BasicEnvelopeBuilder mới của Android 16 hay chưa Android45AndroidAndroid Developers: Custom Haptic Effectsdeveloper.android.com. | 
+ CHỈ ĐỌC README | 
+ 33 | 
+ VieNeu-TTS (chỉ nhánh v3 Nano) GitHub46GitHubGitHub: pnnbao97/VieNeu-TTSgithub.com | 
+ 385394a (v3.9.1) | 
+ 26/12/2026 | 
+ Apache-2.0 (v3 Nano/Turbo) | 
+ 3. Android sâu | 
+ Model TTS tiếng Việt flow-matching 48M tham số chạy ONNX CPU (~282 MB) cho giọng tự nhiên hơn Piper truyền thống Vieneu47VieneuVieNeu Docs: SDK Overviewdocs.vieneu.io. | 
+ Model ONNX (không phải skill). | 
+ Chỉ tải nhánh v3 Nano Apache-2.0 (tuyệt đối tránh v4 đóng nguồn) | 
+ 60 | 
+ Chưa có AAR Android chính thức và chưa có số đo RTF trên điện thoại tầm trung; nên giữ làm pha nâng cấp sau sherpa-onnx. | 
+ ĐÃ ĐỌC MÃ | 
+ 34 | 
+ mobile-next/mobile-mcp GitHub48GitHubGitHub: mobile-next/mobile-mcpgithub.com | 
+ 1.0.24 (chưa kiểm SHA) | 
+ 25/12/2026 | 
+ Apache-2.0 | 
+ 4. Tự kiểm | 
+ MCP accessibility-first có mobile_drag_on_screen (nhấn giữ rồi kéo — khớp thao tác kéo thú ảo 40 dp dọc mép), cắt vùng screenshot và gom crash log. | 
+ Có cả 3 — bắt buộc thêm biến môi trường tắt telemetry. | 
+ skills/mobile-automation + cấu hình MCP đặt MOBILEMCP_DISABLE_TELEMETRY=1 | 
+ 25 | 
+ README công khai bật telemetry ẩn danh qua PostHog/Scarf nếu không đặt biến môi trường opt-out; 48 open issues. | 
+ CHỈ ĐỌC README | 
+ 35 | 
+ gastownhall/beads GitHub49GitHubGitHub: gastownhall/beadsgithub.com | 
+ d021f43 (bd 1.4.0) | 
+ 19/12/2026 | 
+ MIT | 
+ 5. Harness | 
+ Hàng đợi việc cục bộ dạng đồ thị phụ thuộc (blocks, discovered-from, bd ready) trên Dolt 2.6.0, hash ID chống đụng độ khi nhiều agent song song. | 
+ Có cả 3 qua CLI bd — cần sửa: luôn dùng bd init --quiet --skip-agents. | 
+ Build binary bd qua go install (bỏ curl | sh) | 
+ 35 | 
+ bd init mặc định ghi đè im lặng .agents/skills/beads/SKILL.md; 1.1k open issues; chỉ dùng nếu hàng đợi hiện tại thiếu cạnh phụ thuộc. | 
+ CHỈ ĐỌC README | 
+Phần hay thường bị bỏ sót trong kho đội đã có
+Không cần cài thêm công cụ trùng lặp cho bốn mảng mà kho hiện hữu của đội thực tế đã có sẵn nhưng dễ bị bỏ qua. Trong openai/skills (mục hatch-pet) GitHub50GitHubMirror: openai/skills hatch-pet SKILL.mdgithub.com, quy tắc cấm hiệu ứng tách rời nền (không bụi bay, không bóng đổ rời, không tia lấp lánh lơ lửng) và cổng kiểm chứng đối xứng trước khi lật gương (mirror gate) áp dụng rất tốt cho nhân vật 40 dp ngay cả khi đội sinh ảnh bằng ComfyUI cục bộ thay vì API OpenAI. Trong android/skills của Google (v1.0.28) GitHub51GitHubGitHub: android/skillsgithub.com, dù chưa có skill riêng cho Material 3 Expressive, hai skill navigation/navigation-3/SKILL.md GitHub52GitHubandroid/skills: navigation-3github.com và system/edge-to-edge/SKILL.md GitHub53GitHubandroid/skills: edge-to-edgegithub.com (dùng WindowInsetsRulers.Ime.current thay imePadding()) giúp tránh lỗi che khuất bàn phím trên overlay. Tương tự, Leonxlnx/taste-skill v2.6.0 GitHub54GitHubGitHub: Leonxlnx/taste-skillgithub.com có sẵn look.mjs --assets fonts để kiểm lỗi fallback dấu tiếng Việt và paint.mjs tính tương phản Oklab, còn mvanhorn/last30days-skill v5.1.2 (21/12/2026) GitHub55GitHubReleases: last30days-skillgithub.com đã hỗ trợ sẵn Threads, TikTok, Bilibili và Juejin nên đội chỉ cần bổ sung góc cảm hứng thiết kế trực quan.
+Nhật ký kiểm thử thực tế 5 ứng viên hàng đầu trong thư mục tạm /tmp/eval_test (không cấp khóa/token)
+Năm kho được clone nông bằng git clone --depth 1 vào /tmp/eval_test, kiểm tra LICENSE và đọc trực tiếp mã nguồn script trước khi chạy bất kỳ lệnh nào:
+# 1. asimawdah/material-expressive-skill (SHA 626f534195c1699164db05b2c23ae078ff7d779f)
+python3 /tmp/eval_test/material-expressive-skill/scripts/validate_skill.py
+# -> Skill validation passed: /tmp/eval_test/material-expressive-skill | EXIT=0
+python3 /tmp/eval_test/material-expressive-skill/scripts/analyze_project.py --help
+# -> Read-only, dependency-free reconnaissance... | EXIT=0
+# 2. anhnx000/viet-nhu-nguoi (SHA 671d1fdd833832cfaadae3965d900ade44b9eca2)
+printf 'Chắc chắn rồi! Tôi sẽ hỗ trợ bạn nhắc nhở lịch uống nước một cách tối ưu và hiệu quả nhất. Nếu bạn muốn, tôi có thể phân tích thêm!' \
+ | python3 -I /tmp/eval_test/viet-nhu-nguoi/skills/viet-nhu-nguoi/scripts/scan.py --chat --json
+# -> score: 32 ("nhiều dấu hiệu"), bắt đúng 3 lỗi ("chắc chắn rồi", "nếu bạn muốn...", "một cách tối") | EXIT=0
+# 3. gamedev-skills/awesome-gamedev-agent-skills (SHA 2edd54a2af7234030770e862b155057df79988be)
+python3 /tmp/eval_test/awesome-gamedev-agent-skills/scripts/validate-skills.py
+# -> Validated 83 skill file(s) and repository wiring. All checks passed. | EXIT=0
+# 4. maximilianfeix/plinkfx (SHA 0ddad9d12aefa6a892c9089eeb1c3d7325c3fdf3)
+node -e 'const c=require("/tmp/eval_test/plinkfx/library/catalog.gen.json"); console.log(Array.isArray(c)?c.length:(c.sounds||Object.values(c)).length)'
+# -> 303 âm thanh CC0-1.0 xác thực trực tiếp trong catalog.gen.json | EXIT=0
+# 5. pbakaus/impeccable (SHA baf94cc174f06237455ae511b7c0fff5ee38390f)
+head -n 55 /tmp/eval_test/impeccable/.agents/skills/impeccable/scripts/impeccable
+# -> ĐỌC MÃ KHÔNG CHẠY: phát hiện script launcher có nhánh tự tải binary (kiểm SHA-256 qua engine-checksums.txt)
+# nếu không có $IMPECCABLE_BIN. Xác nhận tồn tại đủ reference/android.md và audit.native.md | EXIT=0
+Phần B. Mười thứ nên lấy ngay (tối đa 5 skill tự nạp)
+Mỗi skill đặt trong .agents/skills/ đều ăn thẳng vào cửa sổ ngữ cảnh của mọi phiên Claude Code, Codex CLI và Antigravity chạy 24/7. Do đó, mười lựa chọn dưới đây được chia rạch ròi: 5 skill tự nạp giải quyết trực tiếp gu thẩm mỹ Material 3 Expressive, chống giao diện AI, "có hồn" cho chuyển động 40 dp, văn phong tiếng Việt và kiểm thử video/snapshot; 5 công cụ/thư viện còn lại chạy dưới dạng Gradle dependency, CLI/tài liệu tham khảo gọi theo nhu cầu hoặc job ban đêm để giữ ngữ cảnh phiên gọn tuyệt đối.
+ Tách rạch ròi 5 skill tự nạp khỏi 5 thư viện/CLI giúp bảo vệ ngân sách ngữ cảnh của cả ba agent
+ Kiến trúc phân tầng 10 nguồn lấy ngay cho đội Claude Code / Codex CLI / Antigravity trên máy Linux cục bộ.
+ 1. asimawdah/material-expressive-skill
+SKILL TỰ NẠP 1/5
+ Vì sao thắng các lựa chọn khác: Kho android/skills của Google chưa có skill chuyên Material 3 Expressive, còn dinoy-raj/material-3-expressive-skill thiên về file Kotlin mẫu. material-expressive-skill cung cấp luật thiết kế M3 Expressive đầy đủ kèm ba script Python thuần chỉ đọc (đã chạy qua mã thoát 0) và khung JSON bằng chứng bắt buộc agent chứng minh tiêu chí thay vì tự khen đẹp GitHub2GitHubGitHub: asimawdah/material-expressive-skillgithub.com.
+ git clone --no-checkout https://github.com/asimawdah/material-expressive-skill.git /tmp/m3-exp \
+ && git -C /tmp/m3-exp checkout 626f534195c1699164db05b2c23ae078ff7d779f \
+ && mkdir -p .agents/skills/material-expressive \
+ && cp -r /tmp/m3-exp/{SKILL.md,references,scripts,templates} .agents/skills/material-expressive/
+ Bài thử 15 phút: Chạy python3 .agents/skills/material-expressive/scripts/analyze_project.py . trên repo Android, rồi yêu cầu Claude Code thiết kế lại màn hình đặt lịch hẹn giờ theo M3 Expressive 1.5.0 kèm file JSON chấm điểm.
+ Dấu hiệu nên bỏ: Agent bịa API của material3 1.6.0-alpha03 không khớp bản thư viện đang pin hoặc trả điểm cao ảo mà không dẫn chứng dòng code thực tế.
+ 2. pbakaus/impeccable (chỉ lấy lát cắt Markdown native)
+SKILL TỰ NẠP 2/5
+ Vì sao thắng các lựa chọn khác: Vượt xa taste-skill và unslop (thuần web) nhờ có sẵn các playbook riêng android.md, audit.native.md, adapt.native.md, craft-floor.md và critique-rubric.md đã được xác nhận trực tiếp trên cây thư mục GitHub1GitHubGitHub: pbakaus/impeccablegithub.com. Lược bỏ thư mục scripts/ giúp loại bỏ hoàn toàn cơ chế tự tải binary.
+ git clone --no-checkout https://github.com/pbakaus/impeccable.git /tmp/impeccable \
+ && git -C /tmp/impeccable checkout baf94cc174f06237455ae511b7c0fff5ee38390f \
+ && mkdir -p .agents/skills/impeccable-android/reference \
+ && cp /tmp/impeccable/.agents/skills/impeccable/SKILL.md .agents/skills/impeccable-android/ \
+ && cp /tmp/impeccable/.agents/skills/impeccable/reference/{android,audit.native,adapt.native,craft-floor,critique-rubric,polish,delight}.md .agents/skills/impeccable-android/reference/
+ Bài thử 15 phút: Đưa 2 ảnh chụp màn hình Compose hiện tại cho agent chạy lệnh audit và critique theo audit.native.md; kiểm xem danh sách lỗi chỉ ra có trúng lỗi hierarchy/typography thật hay chỉ là lời khuyên chung chung.
+ Dấu hiệu nên bỏ: Agent liên tục gọi lệnh scripts/impeccable context bị lỗi do thiếu launcher hoặc áp tư duy CSS web làm hỏng chuẩn Material 3.
+ 3. gamedev-skills/awesome-gamedev-agent-skills (lát cắt game-feel)
+SKILL TỰ NẠP 3/5
+ Vì sao thắng các lựa chọn khác: Đây là skill mã nguồn mở Apache-2.0 hiếm hoi hệ thống hóa công thức làm nhân vật "có hồn" (tách hình biến dạng squash-and-stretch khỏi vùng va chạm, phản hồi phân tầng nhỏ/vừa/lớn, kiểm soát rung/nháy theo WCAG 2.3.1) mà không bị khóa vào một engine cụ thể GitHub9GitHubSKILL.md: game-feelgithub.com.
+ git clone --no-checkout https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git /tmp/gd-skills \
+ && git -C /tmp/gd-skills checkout 2edd54a2af7234030770e862b155057df79988be \
+ && mkdir -p .agents/skills/game-feel \
+ && cp -r /tmp/gd-skills/skills/disciplines/game-feel/* .agents/skills/game-feel/
+ Bài thử 15 phút: Yêu cầu agent cài đặt hoạt ảnh thú 40 dp tiếp đất và bám mép cạnh phải bằng Compose Animatable + spring() theo đúng nguyên tắc tách visual scale khỏi hitbox của skill này, rồi quay video kiểm thử bằng Roborazzi.
+ Dấu hiệu nên bỏ: Agent chép máy móc khái niệm hit-stop làm đóng băng đồng hồ hẹn giờ hoặc kéo khung hình overlay tụt dưới 60 fps.
+ 4. anhnx000/viet-nhu-nguoi
+SKILL TỰ NẠP 4/5
+ Vì sao thắng các lựa chọn khác: Khắc phục triệt để bệnh "dịch máy, sáo rỗng" của LLM khi sinh thoại nhắc việc tiếng Việt; nổi trội hơn vietnamese-humanizer ở chỗ bộ script scan.py và check_facts.py dùng 100% thư viện chuẩn Python, chạy tức thì 0 phụ thuộc và thoát mã 1 khi điểm vượt ngưỡng để chặn ngay trong Lefthook GitHub10GitHubGitHub: anhnx000/viet-nhu-nguoigithub.com.
+ git clone --no-checkout https://github.com/anhnx000/viet-nhu-nguoi.git /tmp/vnn \
+ && git -C /tmp/vnn checkout 671d1fdd833832cfaadae3965d900ade44b9eca2 \
+ && mkdir -p .agents/skills/viet-nhu-nguoi \
+ && cp -r /tmp/vnn/skills/viet-nhu-nguoi/* .agents/skills/viet-nhu-nguoi/
+ Bài thử 15 phút: Chạy python3 -I .agents/skills/viet-nhu-nguoi/scripts/scan.py res/values-vi/strings.xml --chat --max 25 trên tệp chuỗi nhắc việc hiện có và yêu cầu agent viết lại các câu bị gắn cờ.
+ Dấu hiệu nên bỏ: Lời thoại thú ảo bị gọt quá nghiêm túc như email công sở làm mất nét tinh nghịch — khi đó cần khóa lại bằng danh sách từ đệm riêng.
+ 5. takahirom/roborazzi (skill + Gradle module)
+SKILL TỰ NẠP 5/5
+ Vì sao thắng các lựa chọn khác: Paparazzi và Compose Preview Screenshot Testing chỉ mạnh ảnh tĩnh, còn Roborazzi 1.83.0 đã có recordRoboVideo() so sánh video hoạt ảnh theo thời gian ảo, xuất .uitree.json cho agent đọc cấu trúc, chạy đa luồng trên 16 luồng CPU Linux và đi kèm sẵn skills/roborazzi GitHub5GitHubGitHub: takahirom/roborazzigithub.com.
+ git clone --no-checkout https://github.com/takahirom/roborazzi.git /tmp/roborazzi \
+ && git -C /tmp/roborazzi checkout 2ec73efb4f005dbe938925501c35c96216c8b769 \
+ && mkdir -p .agents/skills/roborazzi \
+ && cp -r /tmp/roborazzi/skills/roborazzi/* .agents/skills/roborazzi/
+ Bài thử 15 phút: Viết 1 bài test recordRoboVideo() cho trạng thái thú 40 dp nhảy bám cạnh, chạy ./gradlew recordRoborazziDebug rồi cố tình lệch 4 dp để xem video _compare có bắt lỗi dưới 20 giây không.
+ Dấu hiệu nên bỏ: Video diff bị nhiễu ngẫu nhiên giữa hai lần chạy liên tiếp trên cùng máy Linux do đồng hồ render không đồng bộ.
+ 6. YazanAesmael/JetOverlay
+THƯ VIỆN GRADLE · 0 TOKEN
+ Vì sao thắng các lựa chọn khác: Tiết kiệm ít nhất 2–3 ngày tự đấu nối WindowManager, ComposeView, LifecycleOwner, SavedStateRegistryOwner và Foreground Service cho cửa sổ nổi; bản 2.0.0 mới tháng 12/2026 đã có sẵn cơ chế docking mép màn hình và TalkBack GitHub4GitHubGitHub: YazanAesmael/JetOverlaygithub.com.
+ git clone --no-checkout https://github.com/YazanAesmael/JetOverlay.git docs/ref/JetOverlay \
+ && git -C docs/ref/JetOverlay checkout 74e9d9d24314446044d98b865ef1a274c6e9aefc
+ Bài thử 15 phút: Gắn 1 khối tròn Compose 40 dp bằng JetOverlay lên emulator headless API 35/36, cấp quyền SYSTEM_ALERT_WINDOW qua adb shell appops rồi kéo thả sang cả 4 cạnh màn hình trên một app khác.
+ Dấu hiệu nên bỏ: Gặp crash Foreground Service trên Android 16+ hoặc không khóa được vùng bấm chỉ gói gọn trong 40 dp (làm chặn thao tác chạm vào app nền).
+ 7. k2-fsa/sherpa-onnx
+THƯ VIỆN ON-DEVICE · 0 TOKEN
+ Vì sao thắng các lựa chọn khác: Bản v2.0.4 (12/2026) là bước ngoặt cho tiếng Việt on-device: bỏ phụ thuộc nặng espeak-ng, bổ sung bộ sinh lexicon tiếng Việt, luật chuẩn hóa văn bản và hỗ trợ Piper TTS tiếng Việt chạy ổn định trên Android GitHub7GitHubGitHub Releases: k2-fsa/sherpa-onnxgithub.com, ăn đứt VieNeu-TTS v3 Nano về độ sẵn sàng tích hợp AAR trong hạn 2 tuần.
+ git clone --no-checkout https://github.com/k2-fsa/sherpa-onnx.git docs/ref/sherpa-onnx \
+ && git -C docs/ref/sherpa-onnx checkout e08581f0079f56b6579d33e36ee4bc92c78fce8f
+ Bài thử 15 phút: Tải AAR v2.0.4 cùng 1 model Zipformer/Whisper tiếng Việt nhẹ và 1 model Piper tiếng Việt vào sample Android trên emulator; đo thời gian nhận diện lệnh "nhắc tôi uống nước sau 15 phút" và mức RAM đỉnh qua dumpsys meminfo.
+ Dấu hiệu nên bỏ: RAM tăng quá 250 MB khi giữ nóng song song cả STT lẫn TTS hoặc nhận diện sai số đếm/thời gian tiếng Việt quá 20%.
+ 8. skydoves/compose-stability-analyzer
+LEFTHOOK CI GATE · 0 TOKEN
+ Vì sao thắng các lựa chọn khác: Khi nhiều agent viết Compose song song 24/7, lỗi truyền lambda/collection không ổn định khiến thú 40 dp recompose 60 lần/giây đốt pin rất dễ lọt qua review. Plugin 0.15.0 cho phép chạy ./gradlew stabilityCheck ngay trong Lefthook để chặn đứng trước khi commit GitHub11GitHubGitHub: skydoves/compose-stability-analyzergithub.com.
+ git clone --no-checkout https://github.com/skydoves/compose-stability-analyzer.git docs/ref/compose-stability-analyzer \
+ && git -C docs/ref/compose-stability-analyzer checkout 22256e1bd3d763d505be38fec44e18394859a9ad
+ Bài thử 15 phút: Thêm plugin vào module UI, chạy ./gradlew stabilityDump, cố tình thêm một List<Reminder> không bọc immutable vào Composable thú ảo và xác nhận ./gradlew stabilityCheck báo đỏ trong Lefthook.
+ Dấu hiệu nên bỏ: Xung đột phiên bản Kotlin compiler với dự án hiện tại hoặc làm chậm pre-commit hook vượt quá 30 giây.
+ 9. maximilianfeix/plinkfx
+TÀI LIỆU THAM KHẢO & CLI · 0 TOKEN
+ Vì sao thắng các lựa chọn khác: Nhẹ hơn earshot (~350 MB + numba) và sạch pháp lý tuyệt đối với giấy phép CC0-1.0 cho toàn bộ 303 âm thanh GitHub12GitHubGitHub: maximilianfeix/plinkfxgithub.com; xuất thẳng WAV/OGG 48 kHz mono đặt vào res/raw/ cho SoundPool Android mà không cần model AI nặng hay tài khoản FreeSound.
+ git clone --no-checkout https://github.com/maximilianfeix/plinkfx.git docs/ref/plinkfx \
+ && git -C docs/ref/plinkfx checkout 0ddad9d12aefa6a892c9089eeb1c3d7325c3fdf3
+ Bài thử 15 phút: Build cục bộ trong docs/ref/plinkfx (npm ci && npm run build), xuất 5 âm thanh (nhảy, chạm mép, thông báo hẹn giờ, voice-babble, hoàn thành việc) ra OGG mono rồi kiểm tra kích thước tổng (< 100 KB) và nghe thử.
+ Dấu hiệu nên bỏ: Chất âm tổng hợp nghe quá "game 8-bit" so với phong cách thẩm mỹ Material 3 Expressive của app — khi đó chuyển sang Leonxlnx/earshot cho tiếng foley tự nhiên hơn.
+ 10. microsoft/SkillOpt (chạy ban đêm với SkillOpt-Sleep)
+TỐI ƯU HÓA BAN ĐÊM · 0 TOKEN
+ Vì sao thắng các lựa chọn khác: Không thay thế harness điều phối hiện có của đội mà bổ sung đúng mảnh ghép đội chưa có: tự đọc log phiên thất bại ban đêm, cô đọng các file SKILL.md xuống mức 300–2.000 token và chặn hồi quy qua cổng held-out GitHub13GitHubGitHub: microsoft/skilloptgithub.com.
+ git clone --no-checkout https://github.com/microsoft/skillopt.git tools/skillopt \
+ && git -C tools/skillopt checkout 6f3f8ca3fb1bd87834ca15a254ba92dc2934cbc0
+ Bài thử 15 phút: Chọn 1 skill nội bộ dài dòng nhất của đội và 5 tác vụ kiểm thử nhỏ có lệnh Gradle/script chấm pass/fail, chạy thử 1 vòng phản chiếu cục bộ xem bản best_skill.md có giảm token mà giữ nguyên tỷ lệ đậu hay không.
+ Dấu hiệu nên bỏ: Chi phí token chạy vòng tối ưu ban đêm vượt quá lợi ích tiết kiệm trong 2 tuần còn lại (nếu quá gấp, chỉ chạy darwin.py check 0-token trước và dời SkillOpt sang tuần thứ hai).
+Phần C. Năm thứ đang nổi nhưng nên bỏ qua
+Cả năm dự án dưới đây đều có độ phủ truyền thông cao hoặc rất nhiều sao trên GitHub vào cuối năm 2026, nhưng đều vi phạm trực tiếp tiêu chí loại ngay hoặc xung đột với phần cứng và thời hạn hai tuần của đội.
+ ODU33104/rive-mcp (v0.14.0, 1a38d2c) GitHub56GitHubGitHub: ODU33104/rive-mcpgithub.com — Dù bộ 37 tool dựng rig và chấm filmstrip/onion-skin cho Rive rất hấp dẫn, giấy phép của dự án là source-available freeware cấm sửa đổi, cấm tạo tác phẩm phái sinh và đặc biệt cấm AI phân tích hay trích xuất mã nguồn. Đưa vào luồng coding agent 24/7 tạo rủi ro pháp lý trực tiếp.
+ thedotmack/claude-mem (v17.19.0, 38d6f3b, 124.1k sao) GitHub57GitHubGitHub: thedotmack/claude-memgithub.com — Vi phạm tiêu chí không gửi dữ liệu ra ngoài: bật sẵn telemetry ẩn danh mặc định, tự cập nhật hằng ngày và đẩy người dùng sang gói Cloud Sync trả phí ($12/tháng). Với nhu cầu bộ nhớ cục bộ hoàn toàn, doobidoo/mcp-memory-service sạch hơn hẳn.
+ gastownhall/gastown (c781c12, 19.2k sao) GitHub58GitHubGitHub: gastownhall/gastowngithub.com — Kiến trúc Go/Dolt/tmux quá nặng để điều phối 20–30 agent, chồng lấn trực tiếp và đòi thay thế hệ thống giao việc đa model, quản worktree và kiểm chéo đội đang vận hành ổn định; ngay README dự án cũng khuyên chuyển sang Gas City. Đổi harness khi còn 14 ngày sẽ làm vỡ tiến độ.
+ droidrun/mobilerun (v1.0.0, 4b9a333, 10.5k sao) GitHub59GitHubGitHub: droidrun/mobilerungithub.com — Phần lõi MCP server (mobilerun mcp install) chạy trên Mobilerun Cloud, bắt buộc tạo tài khoản và tiêu thụ credits/trả phí vượt hạn mức. Ghép agentic-emulator hoặc Midscene.js trỏ về VLM tự host đáp ứng cùng mục tiêu mà 100% cục bộ.
+ mor-o/comfyui-2d-character-pipeline (9fee239, 135 sao) GitHub60GitHubGitHub: mor-o/comfyui-2d-character-pipelinegithub.com — Yêu cầu phần cứng tối thiểu 24 GB VRAM (đo thực tế ~22,5 GB trên RTX 3090), 32 GB RAM và 120 GB ổ đĩa để chạy WAN 2.2 14B, vượt trần máy Linux của đội (RTX 5060 Ti 16 GB và 30 GB RAM) và sẽ gây OOM hoặc swap nặng. Chỉ nên tham khảo ý tưởng tách layer phụ kiện màu xám để nhuộm runtime, còn chạy thực tế chọn comfyui-text-to-sprite-mcp.
+Phần D. Ba lỗ hổng chưa ai làm tốt, đội nên tự viết
+1. Harness tự kiểm và chấm tương phản cho cửa sổ nổi TYPE_APPLICATION_OVERLAY 40 dp đè lên ứng dụng thật trên emulator headless. Các bộ chụp ảnh như Roborazzi hay Paparazzi chỉ dựng khung hình trong tiến trình Robolectric/LayoutLib tách biệt, nên hoàn toàn mù trước lỗi thú ảo bị thanh cử chỉ bốn cạnh nuốt thao tác chạm, bị bàn phím IME đè mất bong bóng thoại, hoặc hòa màu mất hút khi nổi trên nền sáng/tối của app bên thứ ba. Đội nên viết một kịch bản kiểm thử ngắn chạy trên emulator Linux headless kết hợp lệnh adb shell appops cấp quyền overlay, android layout --no-idle --full Android61AndroidAndroid Developers Blog: Android CLI Dec 2026developer.android.com (hoặc agemu) để xác nhận z-order cửa sổ đa tầng, và một hàm Python tính độ tương phản vòng viền 40 dp trên ảnh chụp màn hình thật.
+2. Cổng chặn Lefthook định lượng jank/recomposition và watchdog tự phục hồi Gradle/ADB/emulator cho đội agent chạy 24/7. Các khung lặp Ralph hiện tại mới phát hiện lỗi kẹt chung chung (không sửa file hoặc lặp stdout), còn trace từ android profiler systemtrace chủ yếu xuất file ZIP để mở bằng giao diện Android Studio chứ chưa ra ngưỡng số pass/fail cho CI cục bộ. Khi nhiều agent chạy song song trong nhiều worktree trên 30 GB RAM, nút thắt thật sự nằm ở Gradle daemon phình bộ nhớ, adb treo cổng và emulator SwiftShader báo sai tốc độ khung hình. Đội nên tự viết một watchdog nhẹ (~150 dòng Python/Bash) giám sát RAM Gradle daemon, đặt giới hạn thời gian lệnh adb, ép chạy emulator với GPU phần cứng (-gpu host trên RTX 5060 Ti) và trích p90/p99 frame time từ dumpsys gfxinfo làm cổng chặn trong Lefthook.
+3. Skill nội bộ tích hợp "linh hồn" thú ảo 40 dp bản địa hóa Việt Nam (chuyển động lò xo 4 cạnh + thoại có duyên + rung PWLE Android 16). Toàn bộ hệ sinh thái 2026 đang bị đứt gãy thành từng mảnh rời: skill game-feel dùng ví dụ Godot/Unity chứ chưa có mẫu Kotlin Compose Verlet/spring cho tai-đuôi-mắt ở cỡ 40 dp; các skill tiếng Việt như viet-nhu-nguoi mới tối ưu văn bản công sở chứ chưa có khung cá tính thú ảo dí dỏm gọn trong 1–2 dòng bong bóng không bị cắt dấu trên font M3 Expressive; và chưa có skill nào phủ API rung đường cong VibrationEffect.Builder / BasicEnvelopeBuilder của Android 16 Android62AndroidAndroid Developers: Haptics APIsdeveloper.android.com. Tự gom ba mảnh này thành một SKILL.md nội bộ gọn dưới 1.200 token (kèm bộ test scan.py và recordRoboVideo) sẽ là lợi thế cạnh tranh trực tiếp quyết định sản phẩm có đủ duyên để người dùng khoe hay không.
+References
+GitHub: pbakaus/impeccable github.com
+GitHub: asimawdah/material-expressive-skill github.com
+Android Developers: androidx.compose.material3 Releases developer.android.com
+GitHub: YazanAesmael/JetOverlay github.com
+GitHub: takahirom/roborazzi github.com
+GitHub: k2-fsa/sherpa-onnx github.com
+GitHub Releases: k2-fsa/sherpa-onnx github.com
+GitHub: gamedev-skills/awesome-gamedev-agent-skills github.com
+SKILL.md: game-feel github.com
+GitHub: anhnx000/viet-nhu-nguoi github.com
+GitHub: skydoves/compose-stability-analyzer github.com
+GitHub: maximilianfeix/plinkfx github.com
+GitHub: microsoft/skillopt github.com
+GitHub: rive-app/rive-android github.com
+CHANGELOG: rive-android github.com
+Rive Runtime Updates Nov 3, 2026 community.rive.app
+GitHub: Noamcelermajer/comfyui-text-to-sprite-mcp github.com
+GitHub: piotr-graczyk-dev/agentic-emulator github.com
+Docs: agemu ANDROID.md github.com
+GitHub: dinoy-raj/material-3-expressive-skill github.com
+GitHub: Leonxlnx/earshot github.com
+GitHub: mobile-dev-inc/maestro github.com
+GitHub: web-infra-dev/midscene github.com
+GitHub: skydoves/compose-performance-skills github.com
+GitHub: skydoves/android-testing-skills github.com
+SKILL.md: enabling-accessibility-checks github.com
+GitHub: longhang2004/vietnamese-humanizer github.com
+GitHub: zt-hky/vietnamese-drill github.com
+GitHub: po4yka/rust-skills github.com
+GitHub: LottieFiles/dotlottie-android github.com
+GitHub Releases: dotlottie-android github.com
+GitHub: diivi/aseprite-mcp github.com
+Issues: diivi/aseprite-mcp github.com
+GitHub: chrisbanes/haze github.com
+GitHub: cashapp/paparazzi github.com
+GitHub Releases: cashapp/paparazzi github.com
+GitHub: antarikshc/perfetto-mcp github.com
+GitHub: mikeyobrien/ralph-orchestrator github.com
+GitHub: alchaincyf/darwin-skill github.com
+Waxell Security Scan: darwin-skill waxell.ai
+GitHub: doobidoo/mcp-memory-service github.com
+GitHub: INSANE0777/Awwwards-mcp github.com
+GitHub: INSANE0777/awwwards-skills github.com
+GitHub: xfqwdsj/multihaptic github.com
+Android Developers: Custom Haptic Effects developer.android.com
+GitHub: pnnbao97/VieNeu-TTS github.com
+VieNeu Docs: SDK Overview docs.vieneu.io
+GitHub: mobile-next/mobile-mcp github.com
+GitHub: gastownhall/beads github.com
+Mirror: openai/skills hatch-pet SKILL.md github.com
+GitHub: android/skills github.com
+android/skills: navigation-3 github.com
+android/skills: edge-to-edge github.com
+GitHub: Leonxlnx/taste-skill github.com
+Releases: last30days-skill github.com
+GitHub: ODU33104/rive-mcp github.com
+GitHub: thedotmack/claude-mem github.com
+GitHub: gastownhall/gastown github.com
+GitHub: droidrun/mobilerun github.com
+GitHub: mor-o/comfyui-2d-character-pipeline github.com
+Android Developers Blog: Android CLI Dec 2026 developer.android.com
+Android Developers: Haptics APIs developer.android.com
