@@ -39,12 +39,15 @@
 | **Hình rồng đã duyệt** | 26/12 lúc 13:24 chủ duyệt cả bộ ảnh ở `art/phac-thao/vong-2/`, được dựng 3D. Lời chủ và số đo ở `art/phac-thao/DUYET.md`. Rồng con phải mập, chắc, không "còi xương" |
 | **Trải nghiệm thú trên màn hình** | 26/12, 15:35. Bản hiện tại "quá cũ kỹ, trông giống hộp chat Messenger thời 2015". Phải lột xác: hiện đại, sinh động, mượt, có chiều sâu. Không còn cảm giác bong bóng chat dán ở mép |
 | **Cách điều subagent** | 26/12, 15:35. Cấm chạy một lượt rồi trả bài thô. Mọi việc lớn phải có **harness và vòng lặp**: làm → tự kiểm và soi chéo theo tiêu chí → phản hồi → làm lại, tới khi dùng được thật. Dot có hạn mức vô hạn nên giao thật nặng, không để rảnh. Chủ không muốn nhắc lại điều này |
+| **Không duyệt giữa chừng** | 26/12, 15:45. Mọi thứ chạy theo **vòng lặp tự động**, chủ chỉ xem bản tối ưu nhất. Có một trình bày, đề xuất hay sản phẩm là máy **tự gửi lên Dot** cho sáu subagent phản biện, góp ý về thì làm lại. Token không phải giới hạn, đừng đặt trần giờ khắt khe |
+| **Đích phải thuyết phục** | Chính **chủ và GenZ**, phải thuyết phục được chủ hết. Không rải ra nhiều lứa tuổi |
+| **Giữ chân khi không có LLM** | Bằng **giao diện đẹp mắt** và con thú **thú vị như một món trang trí, một vật thiết kế**. Trò chơi chỉ là gia vị. So với app, game đẹp nhất đang được mê. Harness và đồ nghề theo chuẩn designer quốc tế |
 | Chưa chắc thì tìm trước | Hạng mục nào chưa nắm giải pháp tốt nhất thì cho đi tìm thư viện, mã mở, công trình đã kiểm chứng, so rồi mới làm |
 | Rust | Đích dài hạn là mã nhẹ, ưu tiên Rust hoặc tương đương. Trước mắt cần cấu trúc sạch, chạy ổn, đừng ép đổi ngôn ngữ nếu làm chậm. Chừa sẵn ranh giới để đổi sau |
 | Vẽ trước, dựng sau | Mọi hình nhân vật phải có **ảnh vẽ cho chủ xem trước**. Chủ ưng rồi mới được dựng 3D, gắn xương hay làm động tác. Việc thiết kế hình chạy ở **phiên phụ riêng**, chủ góp ý thẳng ở đó |
 | Hình và nhân vật nói chung | **Mượn phim hoạt hình nổi tiếng làm hướng mỹ thuật chính.** Có bản làm sẵn thì lấy về chỉnh, cá nhân hóa, làm đẹp hơn bản gốc. Cách làm hợp pháp: học **phong cách** từ phim nào cũng được, còn lấy **mô hình, xương, hoạt ảnh** thì chỉ từ nguồn CC0 hoặc CC-BY |
 | Quy trình theo nghề | Mỗi loại việc (nhất là thiết kế) có quy trình, skill và harness **riêng của nghề đó** |
-| Dot và Drive | Chủ tải gói lên Drive, Dot **trả bài về Drive**. Agent dùng **kết nối Drive của Claude Code** để đọc và tải trong thư mục PhoneAgent. Chỉ đọc: không sửa, không xóa, không xem chỗ khác |
+| Dot và Drive | Chủ tải gói lên Drive, Dot **trả bài về Drive**. Agent dùng **kết nối Drive của Claude Code** để đọc và tải trong thư mục PhoneAgent. Chỉ đọc: không sửa, không xóa, không xem chỗ khác. **Từ 26/12, 15:45:** được **thêm** file mới vào `hop-thu/` trong thư mục đó để tự gửi việc cho Dot (`ops/tram.sh`). Vẫn không sửa, không xóa thứ của người khác, không ra ngoài thư mục |
 | Dot PC | Không dùng ở PC nữa, cho chạy cloud như Dot thường |
 | Trí nhớ của Dot | Đoạn chat giữ **đúng 1 ngày**, vì chủ dùng Dot cho nhiều việc. Cần lâu hơn thì xin, chủ ưu tiên cho |
 | Trước việc quan trọng | Phải cho Dot hoặc worker đi tìm xem ai làm chưa, đọc mã, fork hoặc viết lại, tối ưu hơn nhiều lần |
