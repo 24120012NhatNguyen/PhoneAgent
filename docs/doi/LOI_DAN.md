@@ -7,7 +7,7 @@
 | Việc | Chủ quyết |
 |---|---|
 | Máy thử | Hiện chỉ dùng **máy ảo**. Bản chạy ổn rồi chủ mới mua một máy Android cũ dưới 2,5 triệu đồng, cỡ **Xiaomi Redmi Note 12 Pro 6 GB/128 GB**. Làm cho vừa máy đó |
-| Máy ảo trên PC | **Chỉ một máy**, máy cũ của chủ: `Pixel6_API35`. Không tạo thêm. Máy nào không dùng thì xóa |
+| Máy ảo trên PC | Vẫn chỉ một máy `Pixel6_API35` trên đĩa. **26/12, 15:50 chủ cho mở thêm 1–2 bản để kiểm thử:** bật chỉ đọc nhiều bản cùng lúc, không nhân bản ra đĩa |
 | `Luom.html`, `Luom-preview.png` | Rác, bỏ. Vẽ thú mới theo mô tả trong đặc tả |
 | Nghiên cứu, bài báo | Không làm. "Nghiên cứu" ở dự án này nghĩa là **tìm cái có sẵn, tối ưu, sửa lại cho hợp** |
 | Hạn | Hai tuần, tức 09/01/2027. Hoàn thành đẹp nhất. **Không đề xuất cắt giảm** |

@@ -2,11 +2,11 @@
 
 Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịch sử nằm trong git.
 
-- **Cập nhật:** 26/12/2026, 15:52
+- **Cập nhật:** 26/12/2026, 16:05
 - **Mốc đang mở:** A. Đợt nền đã vào `main` ngày 26/12 (PR 1)
 - **Mốc đã duyệt:** A, B, C
 - **Nhánh gom đang mở:** `gom/A-01`
-- **Máy thử:** một máy ảo `Pixel6_API35`, bật chỉ đọc qua `ops/may_ao.sh`. Chưa có máy thật
+- **Máy thử:** `Pixel6_API35` chỉ đọc, chạy song song được: `PA_MAY=1` (5580), `PA_MAY=2` (5582), tối đa hai khi PC đang build. Script mới ở nhánh `task/T-050-vong-phan-bien`. Chưa có máy thật
 
 ## Đang làm
 
@@ -15,7 +15,7 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 | T-009 | Bộ nạp harness cho Dot | Claude | Codex | đạt ở `872b7d0`. Phần nối tiếp sang máy mới: **block**, hai lỗi, `tasks/ket-qua/T-009-noi-tiep.kiem.md`. Có câu dán để tránh, Dot đang chạy không bị ảnh hưởng. Đề T-037: **đạt** |
 | T-010, T-016 | Nguồn thú nổi, bảng gu | Gemini | Codex | **đạt**, đã gom |
 | T-021 | Sáu hợp đồng chung | Codex | Gemini | **đạt**, đã gom |
-| T-020, T-030 | Khung app, thú nổi | Codex, Sonnet | Gemini | **đang kiểm** trên máy ảo, `task-9a11c099` |
+| T-020, T-030 | Khung app, thú nổi | Codex, Sonnet | Gemini | **đạt cả hai**. Còn: hồ sơ máy yếu hỏng kịch bản, đang tìm gốc |
 | T-022 | Danh mục kỹ năng, cổng quyền | Codex | Gemini | đã sửa điểm chặn, 41 test, năm hạt ngẫu nhiên sạch, ở nhánh T-020. **Chờ kiểm lại** |
 | T-038 | Ba con 3D A, B, C | — | Chủ | **chủ loại cả ba**: "nhìn như móc khóa". Giữ xưởng mã và bộ so sánh `art/so-sanh`, đã gộp vào nhánh T-038 |
 | Vẽ rồng | Bộ ảnh rồng con, `art/phac-thao/DUYET.md` | Phiên phụ `ve-rong` | Chủ | **chủ duyệt cả bộ** 13:24, đã ghép vào nhánh T-038 |
@@ -25,13 +25,13 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 | T-029 | Kho lưu trên máy | Codex | Sonnet | **đạt**, đã ở nhánh T-020. Bốn điểm NÊN trong `tasks/ket-qua/T-029.kiem.md` phải xử **trước khi** nối kho vào cổng quyền |
 | T-041 | Sửa phần nối tiếp của harness | Codex, `task-823917d7` | Gemini | đã nộp, 64 test đạt. Chưa gộp, chưa kiểm chéo |
 | T-042 | Lõi một lượt trò chuyện | Codex | Sonnet | **đạt** ở `506fd1d`, đã ở nhánh T-020 |
-| T-045 | Đường chạy bốn cạnh, làm nốt T-023 | Codex `gpt-02`, `task-a4409c21` | Sonnet | bị block ba điểm, đang sửa theo vòng lặp |
+| T-045 | Đường chạy bốn cạnh | Codex | Sonnet | sửa xong, 79 test, 1,2 triệu thao tác ngẫu nhiên sạch. **Đang kiểm lại**, đạt thì thay đường chạy tạm |
 | **T-052** | Thú thành món trang trí sống trong app thật | Sonnet, nhánh `task/T-052-vat-trang-tri` | Codex | bản đầu cho 22:00, rồi nhận góp ý của T-050 mà lặp |
-| Dot 1 | T-012 → T-025 → T-026 | Dot | Gemini | đang chạy, có bản cất tới 11:40, chưa nộp |
-| Dot 2 | T-013 → T-027 → T-028 | Dot | Gemini | như trên |
+| Dot 1 | T-012 (sắp xong) → **T-054** hình nền, tiện ích, màn khóa → T-025 → T-026 | Dot, trực hộp thư | Gemini | gói ở hộp thư, chờ chủ dán |
+| Dot 2 | T-013 (sắp xong) → **T-053** tổ và giao diện app → T-027 → T-028 | Dot, trực hộp thư | Gemini | như trên |
 | Dot 3 | **T-050** phản biện trải nghiệm thú → T-014 → T-036 | Dot, trực hộp thư | Gemini | gói đã ở `hop-thu/dot-3/01_T-050`. Chờ chủ dán hai dòng |
 | Dot 4 | **T-051** bộ não và sân khấu của thú → T-035 → T-037 | Dot, trực hộp thư | Gemini | gói đã ở `hop-thu/dot-4/01_T-051`. Chờ chủ dán hai dòng |
-| Dot PC (cloud) | T-034 → T-015 | Dot | Gemini | như trên |
+| Dot PC (cloud) | T-034 → **T-055** diễn xuất, âm, rung → T-015 | Dot, trực hộp thư | Gemini | như trên |
 
 ## Tiếp theo
 
