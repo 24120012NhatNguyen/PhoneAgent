@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rồng mây</string>
+    <string name="nest_title">Tổ của Lượm</string>
+    <string name="pet_name">Lượm</string>
+    <string name="pet_intro">Lượm đang cuộn đuôi trong Tổ.</string>
+    <string name="enable_floating_pet">Cho Lượm ra ngoài</string>
+    <string name="starting">Lượm đang ra ngoài…</string>
+    <string name="outside">Lượm đang ở ngoài, bên mép màn hình.</string>
+    <string name="hidden">Lượm đang trốn đâu đó.</string>
+    <string name="missing">Lượm vẫn ở Tổ vì chưa được phép hiện trên ứng dụng khác.</string>
+    <string name="settings_hint">Trong Cài đặt, chọn Rồng mây rồi cho phép hiển thị trên ứng dụng khác.</string>
+    <string name="error">Chưa đưa Lượm ra ngoài được. Thử lại nhé.</string>
+    <string name="companion">Lượm đang đồng hành</string>
+    <string name="return_home">Chạm để về Tổ</string>
+    <string name="hide">Ẩn 30 phút</string>
+    <string name="show_again">Hiện lại</string>
+    <string name="stop">Dừng</string>
+    <string name="notifications">Bật thông báo để ẩn nhanh</string>
+    <string name="skin_black">Da đen than</string>
+    <string name="skin_white">Da trắng ngọc</string>
+    <string name="egg_black">đen than</string>
+    <string name="egg_white">trắng ngọc</string>
+    <string name="egg_suggested">hợp nền máy</string>
+
+    <string-array name="say_head">
+        <item>đúng chỗ đó đó…</item>
+        <item>thêm cái nữa đi</item>
+        <item>ưm, được đấy</item>
+        <item>tay cậu ấm ghê</item>
+    </string-array>
+    <string-array name="say_chin">
+        <item>rrrr… rrrr…</item>
+        <item>gãi nữa đi mà</item>
+        <item>tớ tan chảy mất</item>
+    </string-array>
+    <string-array name="say_belly">
+        <item>nhột!!</item>
+        <item>bụng là vùng cấm nha</item>
+        <item>ha ha thôi thôi</item>
+    </string-array>
+    <string-array name="say_tail">
+        <item>ê, đuôi tớ!</item>
+        <item>tớ thấy rồi đó nha</item>
+        <item>lá đuôi không phải tay cầm</item>
+    </string-array>
+    <string-array name="say_wing">
+        <item>phành phạch!</item>
+        <item>cánh mới, đẹp hông?</item>
+        <item>quạt cho cậu nè</item>
+    </string-array>
+    <string-array name="say_late">
+        <item>khuya rồi đó…</item>
+        <item>tớ gác đêm cho</item>
+        <item>ngủ đi, mai chơi tiếp</item>
+    </string-array>
+</resources>
