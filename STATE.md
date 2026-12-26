@@ -16,7 +16,7 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 | T-010, T-016 | Nguồn thú nổi, bảng gu | Gemini | Codex | **đạt**, đã gom |
 | T-021 | Sáu hợp đồng chung | Codex | Gemini | **đạt**, đã gom |
 | T-020 | Khung app và khung lõi | Codex | Gemini | đã gộp, chạy được trên máy ảo. Giao kiểm cùng T-030 ngay sau T-022 |
-| T-022 | Danh mục kỹ năng, cổng quyền | Codex | Gemini | **đang kiểm**, `task-f3afd4c6` |
+| T-022 | Danh mục kỹ năng, cổng quyền | Codex | Gemini | **block** một điểm ở `SkillExecutor.execute`, phiếu `tasks/ket-qua/T-022.kiem.md`. Đang trả lại người viết |
 | T-038 | Ba con 3D A, B, C | — | Chủ | **chủ loại cả ba**: "nhìn như móc khóa". Giữ xưởng mã và bộ so sánh `art/so-sanh`, đã gộp vào nhánh T-038 |
 | Vẽ rồng | Bộ ảnh rồng con, `art/phac-thao/DUYET.md` | Phiên phụ `ve-rong` | Chủ | **chủ duyệt cả bộ** 13:24, đã ghép vào nhánh T-038 |
 | T-043 | Từ tranh ra khối 3D thô, GPU của PC | Sonnet | Codex | **xong**, `art/khoi-tho/`, đã ghép vào nhánh T-038. Dáng ngồi khớp tranh 91%. Chưa kiểm chéo |
