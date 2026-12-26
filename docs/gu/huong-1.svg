@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="t1 d1">
+  <title id="t1">Hướng 1 — Mochi Mây Bồng (Rồng mây Lượm)</title>
+  <desc id="d1">Phác thảo rồng mây theo hướng Mochi Mây Bồng: dáng nằm tròn thấp trọng tâm tỉ lệ đầu:thân 1:0,65, sừng xanh ngọc cong trăng khuyết vuốt nhọn mềm, chỏm mây bồng giữa trán, tai vây rồng bo tròn tách rõ khỏi đuôi lá xanh ngọc ở phía dưới phải, vằn bụng kem mềm, khăn hồng đào có chuông vàng, nét đều tròn.</desc>
+  <defs>
+    <!-- Bóng tổng thể để dựng hào quang sáng mềm tách nền tối và ảnh rối -->
+    <g id="h1-body-shape">
+      <!-- Đuôi ngắn mập uốn thấp dưới tai phải + lá xanh ngọc to bản -->
+      <path d="M136,154 C153,156 165,149 168,135" fill="none" stroke-width="14"/>
+      <path d="M158,140 C157,118 176,108 187,115 C186,136 173,148 158,140 Z"/>
+      <!-- Sừng xanh ngọc cong trăng khuyết (chĩa ra rồi uốn nhọn mềm, rõ sừng rồng không giống tai thỏ) -->
+      <path d="M55,64 C36,52 34,34 49,26 C53,35 58,44 68,54 Z"/>
+      <path d="M131,64 C150,52 152,34 137,26 C133,35 128,44 118,54 Z"/>
+      <!-- Chỏm mây tròn bồng giữa trán -->
+      <path d="M77,54 C79,41 91,38 96,45 C103,40 113,46 110,55 Z"/>
+      <!-- Tai vây rồng bo tròn hơi nhọn đầu (tránh dáng tai bò tròn tù, giữ khoảng hở lớn phía trên lá đuôi) -->
+      <path d="M40,78 C24,72 13,75 12,82 C16,92 31,95 44,91 Z"/>
+      <path d="M146,78 C162,72 173,75 174,82 C170,92 155,95 142,91 Z"/>
+      <!-- Đuôi khăn mềm bên trái -->
+      <path d="M48,132 C34,139 30,152 38,158 C46,163 56,154 61,143 Z"/>
+      <!-- Thân mochi rộng tròn nằm thấp -->
+      <path d="M45,126 C39,154 53,174 93,174 C133,174 147,154 141,126 Z"/>
+      <!-- Đầu mochi rất to tròn rộng -->
+      <ellipse cx="93" cy="94" rx="56" ry="43"/>
+      <!-- Hai chân trước mập ôm mép -->
+      <ellipse cx="67" cy="168" rx="14" ry="10"/>
+      <ellipse cx="119" cy="168" rx="14" ry="10"/>
+    </g>
+  </defs>
+
+  <!-- Lớp tách nền mềm ngoài: hào quang ấm mảnh (tách nền đen và ảnh rối mà vẫn dịu kiểu mochi) -->
+  <use class="outer-halo" href="#h1-body-shape" fill="#FFF8EC" stroke="#FFF8EC" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+
+  <!-- ĐUÔI NGẮN MẬP + LÁ XANH NGỌC TO BẢN (đặt thấp để tách hoàn toàn khỏi tai phải ở 40px) -->
+  <g stroke="#303344" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M134,155 C152,157 164,150 168,135" fill="none" stroke="#303344" stroke-width="21"/>
+    <path d="M134,155 C152,157 164,150 168,135" fill="none" stroke="#FFFAF0" stroke-width="8.5"/>
+    <!-- Lá đuôi tròn bầu có chóp nhọn mềm -->
+    <path d="M158,140 C157,118 176,107 187,115 C186,136 173,148 158,140 Z" fill="#146662" stroke-width="8.5"/>
+    <path d="M163,133 C163,121 173,114 182,117 C176,124 171,129 163,133 Z" fill="#2A948C" stroke="none"/>
+    <path d="M162,137 C170,130 176,124 182,119" fill="none" stroke="#9FE2DA" stroke-width="2.8" opacity="0.85"/>
+  </g>
+
+  <!-- THÂN MOCHI NẰM THẤP + VẰN BỤNG RỒNG MỀM -->
+  <g stroke="#303344" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M45,126 C39,154 53,174 93,174 C133,174 147,154 141,126 Z" fill="#FFFAF0" stroke-width="8.5"/>
+    <path d="M50,155 C58,168 74,171 93,171 C112,171 128,167 136,154 C127,163 111,165 93,165 C75,165 59,163 50,155 Z" fill="#EFE0C6" stroke="none"/>
+    <!-- Mảng bụng rồng kem vàng ấm + 2 vằn ngang dịu -->
+    <path d="M73,148 Q93,144 113,148 Q115,170 93,171 Q71,170 73,148 Z" fill="#F6E9D2" stroke="none"/>
+    <path d="M79,158 Q93,162 107,158" fill="none" stroke="#DFCBB0" stroke-width="3.2"/>
+    <path d="M82,166 Q93,169 104,166" fill="none" stroke="#DFCBB0" stroke-width="3.2"/>
+    <path d="M45,126 C39,154 53,174 93,174 C133,174 147,154 141,126 Z" fill="none" stroke-width="8.5"/>
+  </g>
+
+  <!-- SỪNG XANH NGỌC CONG TRĂNG KHUYẾT (vuốt thon đầu sừng rồng, nhìn là ra rồng con) -->
+  <g stroke="#303344" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M55,64 C35,53 33,34 49,26 C53,36 58,45 68,54 Z" fill="#146662" stroke-width="8.5"/>
+    <path d="M47,33 C46,41 51,48 59,54" fill="none" stroke="#31A29A" stroke-width="3.4"/>
+
+    <path d="M131,64 C151,53 153,34 137,26 C133,36 128,45 118,54 Z" fill="#146662" stroke-width="8.5"/>
+    <path d="M139,33 C140,41 135,48 127,54" fill="none" stroke="#31A29A" stroke-width="3.4"/>
+  </g>
+
+  <!-- TAI VÂY RỒNG BẦU VỂNH CAO CÓ MŨI NHỌN MỀM (tránh cảm giác tai bò, chừa khe thoáng với sừng và lá đuôi) -->
+  <g stroke="#303344" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40,78 C24,72 13,75 12,82 C16,92 31,95 44,91 Z" fill="#FFFAF0" stroke-width="8.5"/>
+    <path d="M35,83 C26,80 20,81 20,84 C22,88 29,89 37,87 Z" fill="#F8CFC4" stroke="none"/>
+
+    <path d="M146,78 C162,72 173,75 174,82 C170,92 155,95 142,91 Z" fill="#FFFAF0" stroke-width="8.5"/>
+    <path d="M151,83 C160,80 166,81 166,84 C164,88 157,89 149,87 Z" fill="#F8CFC4" stroke="none"/>
+  </g>
+
+  <!-- ĐẦU MOCHI TRÒN BẦU + CHỎM MÂY BỒNG TRÊN TRÁN -->
+  <g stroke="#303344" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="93" cy="94" rx="56" ry="43" fill="#FFFAF0" stroke-width="8.5"/>
+    <!-- Chỏm mây tròn bồng trên trán -->
+    <path d="M77,55 C78,42 90,38 96,45 C103,40 113,46 109,56" fill="#FFFAF0" stroke="#303344" stroke-width="7.8"/>
+    <path d="M78,55 Q93,60 109,55" fill="#FFFAF0" stroke="none"/>
+    <!-- Bóng mềm dưới cằm theo nguồn sáng trên-trái -->
+    <path d="M47,116 C59,129 76,134 95,134 C120,134 139,120 145,100 C136,116 115,126 91,126 C72,126 56,122 47,116 Z" fill="#F2E4CC" stroke="none"/>
+    <!-- Ánh sáng trán mềm -->
+    <ellipse cx="71" cy="70" rx="14" ry="6" transform="rotate(-14 71 70)" fill="#FFFFFF" stroke="none" opacity="0.88"/>
+    <!-- Khóa viền đầu liền mạch -->
+    <path d="M109,54 A56,43 0 1,1 77,54" fill="none" stroke-width="8.5"/>
+  </g>
+
+  <!-- KHĂN HỒNG ĐÀO MỀM + ĐUÔI KHĂN RÕ BÊN TRÁI + CHUÔNG VÀNG -->
+  <g stroke="#303344" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M49,132 C34,139 30,152 38,158 C46,163 56,154 61,143 Z" fill="#D96B78" stroke-width="8"/>
+    <path d="M45,125 C64,138 122,138 141,125 C143,134 139,143 129,146 C107,152 79,152 57,146 C47,143 43,134 45,125 Z" fill="#D96B78" stroke-width="8.5"/>
+    <path d="M53,139 C76,146 110,146 133,139 C128,145 108,148 93,148 C78,148 58,145 53,139 Z" fill="#B8515F" stroke="none"/>
+    <!-- Chuông vàng mật -->
+    <circle cx="93" cy="147" r="11.5" fill="#FFCB48" stroke-width="7"/>
+    <circle cx="89.5" cy="143.5" r="3.2" fill="#FFF0B5" stroke="none"/>
+    <circle cx="93" cy="150" r="2.2" fill="#303344" stroke="none"/>
+    <line x1="88" y1="150" x2="98" y2="150" stroke="#303344" stroke-width="2.5"/>
+  </g>
+
+  <!-- HAI CHÂN TRƯỚC ÔM MÉP -->
+  <g stroke="#303344" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="67" cy="168" rx="14" ry="10" fill="#FFFAF0" stroke-width="8"/>
+    <ellipse cx="119" cy="168" rx="14" ry="10" fill="#FFFAF0" stroke-width="8"/>
+    <path d="M62,169 Q67,172 72,169" fill="none" stroke="#E4D1B5" stroke-width="3"/>
+    <path d="M114,169 Q119,172 124,169" fill="none" stroke="#E4D1B5" stroke-width="3"/>
+  </g>
+
+  <!-- GƯƠNG MẶT MOCHI (đặt thấp ở 1/3 dưới, ấm áp bình yên) -->
+  <g>
+    <ellipse cx="54" cy="112" rx="10.5" ry="6.2" fill="#FFAE9B" opacity="0.9"/>
+    <ellipse cx="132" cy="112" rx="10.5" ry="6.2" fill="#FFAE9B" opacity="0.9"/>
+    <circle cx="71" cy="102" r="10.5" fill="#303344"/>
+    <circle cx="67.5" cy="98.5" r="3.8" fill="#FFFFFF"/>
+    <circle cx="74" cy="105.5" r="1.8" fill="#FFFFFF"/>
+
+    <circle cx="115" cy="102" r="10.5" fill="#303344"/>
+    <circle cx="111.5" cy="98.5" r="3.8" fill="#FFFFFF"/>
+    <circle cx="118" cy="105.5" r="1.8" fill="#FFFFFF"/>
+
+    <path d="M85,109 Q89,114 93,109 Q97,114 101,109" fill="none" stroke="#303344" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="t3 d3">
+  <title id="t3">Hướng 3 — Rồng Hình Học Sắc Nét (Rồng mây Lượm)</title>
+  <desc id="d3">Phác thảo rồng mây theo hướng Rồng Hình Học Sắc Nét: dáng ngồi thẳng gọn tỉ lệ 1:0,9, sừng xanh ngọc chẻ nhánh hình học rõ rồng, tai vây tam giác bo góc tách rõ khe sáng phía trên lá hình thoi, khiên bụng rồng 2 vạch phẳng, khăn cam đất nung gấp góc gọn, viền ngoài dày chắc + hai mảng màu phẳng.</desc>
+  <defs>
+    <g id="h3-body-shape">
+      <!-- Đuôi vòng cung hình học + lá hình thoi đặt thấp hơn tai phải để mở khe sáng rõ ở 40px -->
+      <path d="M126,164 C156,164 173,151 172,132" fill="none" stroke-width="14"/>
+      <path d="M172,138 Q157,121 159,112 Q168,99 178,94 Q188,104 191,116 Q185,130 172,138 Z"/>
+      <!-- Sừng xanh ngọc chẻ nhánh hình học vươn chéo mạnh -->
+      <path d="M68,48 L52,14 L65,20 L77,46 Z"/>
+      <path d="M56,28 L39,24 L54,39 Z"/>
+      <path d="M124,48 L140,14 L127,20 L115,46 Z"/>
+      <path d="M136,28 L153,24 L138,39 Z"/>
+      <!-- Tai vây rồng tam giác bo góc vểnh cao gọn -->
+      <path d="M52,64 L17,56 L46,85 Z"/>
+      <path d="M140,64 L175,56 L146,85 Z"/>
+      <!-- Thân hình giọt nước gọn thẳng lưng -->
+      <path d="M62,116 C56,144 62,176 96,176 C130,176 136,144 130,116 Z"/>
+      <!-- Đầu hình khối squircle sắc nét -->
+      <rect x="48" y="44" width="96" height="76" rx="34" ry="32"/>
+      <!-- Hai chân trước hình viên thuốc phẳng đáy vững -->
+      <rect x="64" y="159" width="24" height="19" rx="9.5"/>
+      <rect x="104" y="159" width="24" height="19" rx="9.5"/>
+    </g>
+  </defs>
+
+  <!-- Lớp tách nền mảnh hiện đại (rim mỏng sắc gọn, khác hẳn viền sticker dày Hướng 2) -->
+  <use class="outer-halo" href="#h3-body-shape" fill="#FFFDF7" stroke="#FFFDF7" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+
+  <!-- ĐUÔI VÒNG CUNG HÌNH HỌC + LÁ HÌNH THOI 2 SẮC ĐỘ (chừa khoảng hở thoáng dưới tai phải) -->
+  <g stroke="#303344" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M124,164 C155,164 173,152 172,131" fill="none" stroke="#303344" stroke-width="23"/>
+    <path d="M124,164 C155,164 173,152 172,131" fill="none" stroke="#FFFAF0" stroke-width="9"/>
+    <path d="M172,138 Q157,121 159,112 Q168,99 178,94 Q188,104 191,116 Q185,130 172,138 Z" fill="#146662" stroke-width="9.5"/>
+    <path d="M172,133 Q162,119 163,113 Q170,104 177,99 L172,133 Z" fill="#25948C" stroke="none"/>
+  </g>
+
+  <!-- THÂN HÌNH HỌC THẲNG LƯNG + KHIÊN BỤNG RỒNG PHẲNG -->
+  <g stroke="#303344" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M62,116 C56,144 62,176 96,176 C130,176 136,144 130,116 Z" fill="#FFFAF0" stroke-width="10"/>
+    <path d="M104,120 C118,128 124,148 118,168 C128,162 132,142 127,120 Z" fill="#E8DCC8" stroke="none"/>
+    <rect x="81" y="139" width="30" height="31" rx="12" fill="#F4E7D0" stroke="none"/>
+    <rect x="85" y="149" width="22" height="3.5" rx="1.75" fill="#DECBB0" stroke="none"/>
+    <rect x="87" y="158" width="18" height="3.5" rx="1.75" fill="#DECBB0" stroke="none"/>
+    <path d="M62,116 C56,144 62,176 96,176 C130,176 136,144 130,116 Z" fill="none" stroke-width="10"/>
+  </g>
+
+  <!-- SỪNG XANH NGỌC CHẺ NHÁNH HÌNH HỌC (vươn chéo sắc nét) -->
+  <g stroke="#303344" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M68,48 L52,14 L65,20 L77,46 Z" fill="#146662" stroke-width="9.5"/>
+    <path d="M56,28 L39,24 L54,39 Z" fill="#146662" stroke-width="8.5"/>
+    <path d="M56,19 L64,22 L72,44 L67,44 Z" fill="#25948C" stroke="none"/>
+
+    <path d="M124,48 L140,14 L127,20 L115,46 Z" fill="#146662" stroke-width="9.5"/>
+    <path d="M136,28 L153,24 L138,39 Z" fill="#146662" stroke-width="8.5"/>
+    <path d="M128,22 L136,19 L125,44 L120,44 Z" fill="#25948C" stroke="none"/>
+  </g>
+
+  <!-- TAI VÂY RỒNG TAM GIÁC BO GÓC SẮC -->
+  <g stroke="#303344" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M53,64 Q32,55 17,56 Q25,76 48,85 Z" fill="#FFFAF0" stroke-width="9.5"/>
+    <path d="M46,69 Q34,64 26,65 Q31,74 44,79 Z" fill="#F5C7BA" stroke="none"/>
+
+    <path d="M139,64 Q160,55 175,56 Q167,76 144,85 Z" fill="#FFFAF0" stroke-width="9.5"/>
+    <path d="M146,69 Q158,64 166,65 Q161,74 148,79 Z" fill="#F5C7BA" stroke="none"/>
+  </g>
+
+  <!-- ĐẦU HÌNH KHỐI SQUIRCLE SẮC NÉT (viền ngoài dày, mảng màu phẳng 2 lớp) -->
+  <g stroke="#303344" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="48" y="44" width="96" height="76" rx="34" ry="32" fill="#FFFAF0" stroke-width="10"/>
+    <path d="M120,52 C134,60 140,73 140,86 C140,104 125,116 105,116 L76,116 C106,113 127,98 127,76 C127,66 124,58 120,52 Z" fill="#E9DEC9" stroke="none"/>
+    <rect x="64" y="54" width="26" height="9" rx="4.5" fill="#FFFFFF" stroke="none" opacity="0.9"/>
+    <rect x="48" y="44" width="96" height="76" rx="34" ry="32" fill="none" stroke-width="10"/>
+  </g>
+
+  <!-- KHĂN CAM ĐẤT NUNG HÌNH HỌC + NẾP GẤP GỌN + CHUÔNG VÀNG -->
+  <g stroke="#303344" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108,124 L128,124 L124,151 L106,145 Z" fill="#B54B2A" stroke-width="7.5"/>
+    <path d="M56,114 Q96,128 136,114 L133,131 Q96,143 59,131 Z" fill="#D4623B" stroke-width="8"/>
+    <path d="M104,124 Q120,122 132,118 L130,129 Q118,134 104,136 Z" fill="#B54B2A" stroke="none"/>
+    <circle cx="96" cy="133" r="11" fill="#FFCB48" stroke-width="7"/>
+    <path d="M90,128 A6,6 0 0,1 98,126" fill="none" stroke="#FFF2BE" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="96" cy="136.5" r="2.4" fill="#303344" stroke="none"/>
+  </g>
+
+  <!-- HAI CHÂN TRƯỚC HÌNH VIÊN THUỐC VỮNG CHẮC -->
+  <g stroke="#303344" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="64" y="159" width="24" height="19" rx="9.5" fill="#FFFAF0" stroke-width="8.5"/>
+    <rect x="104" y="159" width="24" height="19" rx="9.5" fill="#FFFAF0" stroke-width="8.5"/>
+  </g>
+
+  <!-- GƯƠNG MẶT HÌNH HỌC SẮC NÉT Ở 40PX -->
+  <g>
+    <rect x="57" y="95" width="16" height="9" rx="4.5" fill="#FFAE9B"/>
+    <rect x="119" y="95" width="16" height="9" rx="4.5" fill="#FFAE9B"/>
+    <rect x="69" y="72" width="16" height="21" rx="8" fill="#303344"/>
+    <circle cx="74.5" cy="78.5" r="3.6" fill="#FFFFFF"/>
+
+    <rect x="107" y="72" width="16" height="21" rx="8" fill="#303344"/>
+    <circle cx="112.5" cy="78.5" r="3.6" fill="#FFFFFF"/>
+
+    <path d="M89,97 Q96,103 103,97" fill="none" stroke="#303344" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>
