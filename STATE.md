@@ -2,7 +2,7 @@
 
 Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịch sử nằm trong git.
 
-- **Cập nhật:** 26/12/2026, 11:55
+- **Cập nhật:** 26/12/2026, 11:47
 - **Mốc đang mở:** A. Đợt nền đã vào `main` ngày 26/12 (PR 1)
 - **Mốc đã duyệt:** A, B, C
 - **Nhánh gom đang mở:** `gom/A-01`
@@ -26,7 +26,7 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 | Dot 1 | T-012 → T-025 → T-026 | Dot | Gemini | đang chạy, có bản cất tới 11:40, chưa nộp |
 | Dot 2 | T-013 → T-027 → T-028 | Dot | Gemini | như trên |
 | Dot 3 | T-023 → T-014 → T-036 | Dot | Gemini | như trên |
-| Dot 4 | T-037 (thú 3D) → T-035 | Dot | Gemini | cần chủ dán câu chuyển sang T-035 trước, vì T-037 đang dựng theo dáng đã bị loại |
+| Dot 4 | T-035 → T-037 (thú 3D) | Dot | Gemini | chủ đã dán câu chuyển việc trưa 26/12: cất T-037, làm T-035 trước. T-037 chờ tranh chủ duyệt, **không nhận** bài T-037 theo dáng cũ |
 | Dot PC (cloud) | T-034 → T-015 | Dot | Gemini | như trên |
 
 ## Tiếp theo
@@ -45,5 +45,4 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 
 - Trí nhớ Dot: đã xin 3 ngày, cần nhất cho Dot 4.
 - Duyệt tranh rồng ở phiên phụ.
-- Dán câu chuyển việc cho Dot 4.
 - Mua máy Android cũ, tốt nhất trước 02/01.
