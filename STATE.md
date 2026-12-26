@@ -27,7 +27,7 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 ## Tiếp theo
 
 1. T-038 bản C xong thì gửi chủ xem, rồi giao T-011 (so bốn cách vẽ trên máy ảo) bằng con đó.
-2. T-020 xong thì chạy trên máy ảo, giao **T-022** (đề đã sẵn, Codex `gpt-02`), rồi viết đề T-030 (thú nổi).
+2. T-020 nộp lại thì giao Gemini chạy trên máy ảo, đạt thì gom. T-022 nộp thì giao Gemini kiểm. Rồi viết đề T-030 (thú nổi).
 3. Nhận bài Dot bằng `ops/nhan_dot.sh`, giao Gemini kiểm.
 
 ## Nợ nhỏ

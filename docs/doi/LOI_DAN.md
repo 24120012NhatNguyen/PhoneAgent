@@ -38,7 +38,7 @@
 | Dáng rồng | Theo chất của phim **Bí kíp luyện rồng**. Lấy tinh thần (dáng mèo lai kỳ nhông, mắt biết nói, cử chỉ như thú cưng), giữ dấu riêng của Rồng mây. **Không dựng lại nhân vật trong phim** vì có bản quyền |
 | Hình và nhân vật nói chung | **Mượn phim hoạt hình nổi tiếng làm hướng mỹ thuật chính.** Có bản làm sẵn thì lấy về chỉnh, cá nhân hóa, làm đẹp hơn bản gốc. Cách làm hợp pháp: học **phong cách** từ phim nào cũng được, còn lấy **mô hình, xương, hoạt ảnh** thì chỉ từ nguồn CC0 hoặc CC-BY |
 | Quy trình theo nghề | Mỗi loại việc (nhất là thiết kế) có quy trình, skill và harness **riêng của nghề đó** |
-| Dot và Drive | Chủ tải gói lên Drive, Dot **trả bài về Drive**. Agent được đọc và tải trong thư mục PhoneAgent. Chỉ đọc: không sửa, không xóa, không xem chỗ khác |
+| Dot và Drive | Chủ tải gói lên Drive, Dot **trả bài về Drive**. Agent dùng **kết nối Drive của Claude Code** để đọc và tải trong thư mục PhoneAgent. Chỉ đọc: không sửa, không xóa, không xem chỗ khác |
 | Dot PC | Không dùng ở PC nữa, cho chạy cloud như Dot thường |
 | Trí nhớ của Dot | Đoạn chat giữ **đúng 1 ngày**, vì chủ dùng Dot cho nhiều việc. Cần lâu hơn thì xin, chủ ưu tiên cho |
 | Trước việc quan trọng | Phải cho Dot hoặc worker đi tìm xem ai làm chưa, đọc mã, fork hoặc viết lại, tối ưu hơn nhiều lần |
