@@ -2,7 +2,7 @@
 
 Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịch sử nằm trong git.
 
-- **Cập nhật:** 26/12/2026, 14:25
+- **Cập nhật:** 26/12/2026, 14:58
 - **Mốc đang mở:** A. Đợt nền đã vào `main` ngày 26/12 (PR 1)
 - **Mốc đã duyệt:** A, B, C
 - **Nhánh gom đang mở:** `gom/A-01`
@@ -20,14 +20,15 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 | T-038 | Ba con 3D A, B, C | — | Chủ | **chủ loại cả ba**: "nhìn như móc khóa". Giữ xưởng mã và bộ so sánh `art/so-sanh`, đã gộp vào nhánh T-038 |
 | Vẽ rồng | Bộ ảnh rồng con, `art/phac-thao/DUYET.md` | Phiên phụ `ve-rong` | Chủ | **chủ duyệt cả bộ** 13:24, đã ghép vào nhánh T-038 |
 | T-043 | Từ tranh ra khối 3D thô, GPU của PC | Sonnet | Codex | **xong**, `art/khoi-tho/`, đã ghép vào nhánh T-038. Dáng ngồi khớp tranh 91%. Chưa kiểm chéo |
-| T-039 | Dựng 3D rồng con đúng ảnh duyệt | Codex `gpt-05`, giao 14:42 | Gemini | đề xong, nền có sẵn ở nhánh T-038 |
+| T-039 | Dựng 3D rồng con đúng ảnh duyệt | Codex `gpt-05`, `task-1a99298a` | Gemini | đang làm từ 14:44, tĩnh trước, chưa động tác |
 | T-029 | Kho lưu trên máy | Codex | Sonnet | **đạt**, đã ở nhánh T-020. Bốn điểm NÊN trong `tasks/ket-qua/T-029.kiem.md` phải xử **trước khi** nối kho vào cổng quyền |
 | T-041 | Sửa phần nối tiếp của harness | Codex, `task-823917d7` | Gemini | đã nộp, 64 test đạt. Chưa gộp, chưa kiểm chéo |
-| T-042 | Lõi một lượt trò chuyện | Codex | Sonnet | **block**, một điểm: đóng bảng rồi mở lại thì nháp sửa lịch bị khóa. Phiếu `tasks/ket-qua/T-042.kiem.md`. Giao sửa 14:42 cho `gpt-02` |
+| T-042 | Lõi một lượt trò chuyện | Codex `gpt-02`, `task-15ecf51b` | Sonnet | bị **block** một điểm, đang sửa |
+| T-045 | Làm nốt đường chạy bốn cạnh của T-023 | Codex `gpt-02`, cây `~/projects/dot-nhan-T-023-dot-3` | Gemini | đang làm. Bài nhận về không biên dịch được |
 | T-030 | Thú nổi, bám mép, hất, bắt | Codex | Gemini | bản sửa đã ở nhánh T-020: hết mất thú sau mở khóa, bám sát mép (thử tay). Kịch bản đo còn chập chờn, Sonnet đang tìm gốc ở nhánh `task/T-030-kich-ban` |
 | Dot 1 | T-012 → T-025 → T-026 | Dot | Gemini | đang chạy, có bản cất tới 11:40, chưa nộp |
 | Dot 2 | T-013 → T-027 → T-028 | Dot | Gemini | như trên |
-| Dot 3 | T-023 → T-014 → T-036 | Dot | Gemini | như trên |
+| Dot 3 | ~~T-023~~ → T-014 → T-036 | Dot | Gemini | nộp T-023 lúc 13:38 nhưng **chưa từng biên dịch** vì máy đó không tải được Gradle. Chủ cần dán câu chữa. Từ 13:38 chưa thấy bản cất mới |
 | Dot 4 | T-035 → T-037 (thú 3D) | Dot | Gemini | chủ đã dán câu chuyển việc trưa 26/12: cất T-037, làm T-035 trước. T-037 chờ tranh chủ duyệt, **không nhận** bài T-037 theo dáng cũ |
 | Dot PC (cloud) | T-034 → T-015 | Dot | Gemini | như trên |
 
