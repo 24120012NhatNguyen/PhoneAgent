@@ -26,7 +26,7 @@
 | Kiến trúc | Tách phần lõi không dính Android |
 | Mã | Nhẹ và ổn định: Rust, Go, C, Python, Java… tùy việc |
 | Nghiên cứu sâu | Giao cho Dot bằng **một prompt có vòng lặp chi tiết, nhiều vòng**. Có skill riêng |
-| Subagent Claude | Được dùng nhưng **hạn chế**, để dành hạn mức cho phiên chính. Ưu tiên Codex, Gemini, Dot |
+| Subagent Claude | **Sửa 26/12, 13:35:** được dùng **Sonnet 5.6, effort `high`** cho các task đã định sẵn, ít tư duy (kiểm theo danh sách có sẵn, chạy và đo, sửa theo phiếu, làm theo mẫu). Việc cần nghĩ nhiều vẫn ưu tiên Codex, Gemini, Dot |
 | Lúc chủ ngủ | Tự xem, tự triển khai, không hỏi lại. Việc vặt không cần báo cáo |
 | Skill | Agent tự viết skill khi thấy cần, không phải hỏi |
 | MCP riêng cho dự án | Tự dựng, không phải hỏi |
@@ -36,6 +36,7 @@
 | Việc cho Dot | Soạn đủ hàng việc cho **cả bốn Dot cùng lúc**, không thử một Dot trước |
 | Hình thú | Chủ muốn **nhân vật 3D, hoạt ảnh mượt**, không phải kiểu sticker. Đi tìm skill và vòng lặp để worker dựng được, rồi giao việc luôn. Được phản biện về kỹ thuật |
 | Dáng rồng, **bản 26/12 lúc 11:45, thắng mọi mô tả cũ** | Theo hẳn chất con **Răng Sún** trong phim Bí kíp luyện rồng, bản **đen** hoặc bản **trắng**. Biểu cảm cũng học con đó. Ba con A, B, C bị chê **nhìn như móc khóa**: không làm tiếp. Bỏ thân kem, má hồng, chuông, đầu tròn to kiểu thú bông. Vẫn là con rồng riêng của app, không phải bản chép y nguyên: xem mục "Chất rồng" trong skill `ve-thu` |
+| **Hình rồng đã duyệt** | 26/12 lúc 13:24 chủ duyệt cả bộ ảnh ở `art/phac-thao/vong-2/`, được dựng 3D. Lời chủ và số đo ở `art/phac-thao/DUYET.md`. Rồng con phải mập, chắc, không "còi xương" |
 | Vẽ trước, dựng sau | Mọi hình nhân vật phải có **ảnh vẽ cho chủ xem trước**. Chủ ưng rồi mới được dựng 3D, gắn xương hay làm động tác. Việc thiết kế hình chạy ở **phiên phụ riêng**, chủ góp ý thẳng ở đó |
 | Hình và nhân vật nói chung | **Mượn phim hoạt hình nổi tiếng làm hướng mỹ thuật chính.** Có bản làm sẵn thì lấy về chỉnh, cá nhân hóa, làm đẹp hơn bản gốc. Cách làm hợp pháp: học **phong cách** từ phim nào cũng được, còn lấy **mô hình, xương, hoạt ảnh** thì chỉ từ nguồn CC0 hoặc CC-BY |
 | Quy trình theo nghề | Mỗi loại việc (nhất là thiết kế) có quy trình, skill và harness **riêng của nghề đó** |

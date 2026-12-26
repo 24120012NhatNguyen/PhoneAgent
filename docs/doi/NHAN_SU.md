@@ -37,6 +37,10 @@ Kernel chạy Claude ở chế độ `accept_edits`: mọi lệnh Bash đều b�
 
 Codex và Antigravity qua kernel chạy lệnh bình thường.
 
+Antigravity có nhóm hạn mức riêng cho model Claude, nhưng kernel luôn gửi kèm effort nên gọi `claude-sonnet-5-6` qua đó hỏng ngay ("--effort is not supported"). Thử 26/12. Dùng subagent của phiên chính.
+
+**Câu "workspace is out of credits" của Codex** thật ra là hết hạn mức 5 giờ: `quota_status` báo `usedPct 100` kèm giờ đặt lại. Một worker `leader`/`high` làm 80–100 phút là cạn một tài khoản. Trước khi giao, xem còn trên 40% hãy giao việc dài. `gpt-03` thì chủ đã dặn không dùng.
+
 ## Codex qua kernel: hộp cát chặn gì
 
 Thấy ngày 26/12 ở T-003:

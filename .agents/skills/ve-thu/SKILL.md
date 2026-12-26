@@ -14,25 +14,27 @@ Hai bộ da: **đen than** `#1B1D24` (lưng) tới `#33363F` (bụng), mắt h�
 
 ### Chất rồng: một con vật thật, không phải móc khóa
 
-Chủ chốt lại ngày 26 tháng 12, 11:45, sau khi xem ba con đầu: theo hẳn chất con Răng Sún trong phim Bí kíp luyện rồng, da **đen** hoặc **trắng**, biểu cảm cũng học con đó. Ba con đầu "nhìn như móc khóa". Mô tả thân kem, má hồng, đeo chuông trong đặc tả **hết hiệu lực**.
+**Hình đã chốt.** Ngày 26 tháng 12, 13:24, chủ duyệt cả bộ ảnh rồng con ("Ưng rồi", "Ổn hết"). Ảnh, tỉ lệ đo được, bảng màu và nguyên văn lời chủ ở `art/phac-thao/DUYET.md`, ảnh chuẩn là `art/phac-thao/vong-2/ngoi.jpg`. **Ảnh duyệt thắng mọi chữ viết**, kể cả bảng dưới. Muốn đổi hình thì vẽ lại cho chủ xem trước.
+
+Tóm lại: rồng **con**, mập và chắc ở mọi dáng, đầu to dẹt, chân ngắn dày, tai lá to tròn bản, hai sừng nhánh nhỏ **dựng lên**, cánh dơi sải rộng chừng 3,3 lần thân, đuôi dày kết bằng một chiếc lá. Da đen mắt hổ phách, hoặc da trắng mắt xanh ngọc. Bản gầy bị chủ chê là "còi xương". Mô tả thân kem, má hồng, đeo chuông trong đặc tả **hết hiệu lực**.
 
 **Vì sao ba con đầu ra móc khóa, và phải làm ngược lại thế nào:**
 
 | Móc khóa | Con vật thật |
 |---|---|
-| Đầu tròn to gần bằng thân | Đầu chừng một phần tư chiều dài từ mõm tới gốc đuôi, rộng và dẹt, mõm ngắn tù, có gò mày, gò má, hàm |
-| Thân là quả trứng, chân là ống tròn | Thân dài, thon, ngực sâu, eo thắt. Vai và hông nổi khối, có khuỷu, cổ chân, bàn chân năm ngón bấu được |
-| Các khối cắm vào nhau | Một lớp da liền từ đầu tới đuôi. Cổ chảy vào vai, đuôi thuôn dài chừng bằng thân |
-| Nhựa bóng một màu | Da bò sát lì, vảy mịn nhìn gần mới thấy, lưng đậm hơn bụng, chỗ gấp tối hơn, màng cánh cho sáng xuyên qua |
+| Đầu là quả cầu nhựa | Đầu to thật (dài 41%, rộng 48% so với thân) nhưng **dẹt**, mõm ngắn tù, có gò mày, gò má, hàm |
+| Thân là quả trứng, chân là ống tròn | Thân mập mà có khung: vai và hông nổi khối, có khuỷu, cổ chân, bàn chân to năm ngón bấu được |
+| Các khối cắm vào nhau | Một lớp da liền từ đầu tới đuôi. Cổ dày chảy vào vai, đuôi dày thuôn dần, dài chừng 1,2 lần thân kể cả lá |
+| Nhựa bóng một màu | Da trơn lì như kỳ nhông, vảy gần như không thấy, lưng đậm hơn bụng, chỗ gấp tối hơn, màng cánh cho sáng xuyên qua |
 | Mắt cúc áo dán lên mặt | Nhãn cầu nằm trong hốc, tròng mắt có vân, con ngươi khe dọc, mí trên mí dưới có bề dày |
 | Miệng là nét vẽ | Khe miệng thật chạy dài tới má, mở ra có lợi, có lưỡi |
 | Đeo chuông, khăn, má hồng để cho dễ thương | Dễ thương nhờ **ánh mắt và cử chỉ**. Trang bị là đồ mặc thêm, mặc định để mình trần |
-| Cánh nhỏ dán sau lưng | Cánh có vai, khuỷu, bốn xương ngón và màng căng. Gập gọn sát sườn, bung ra rộng gấp hai lần rưỡi thân |
+| Cánh nhỏ dán sau lưng | Cánh có vai, khuỷu, bốn xương ngón và màng căng. Gập gọn sát sườn dài chừng 81% thân, bung ra rộng chừng 3,3 lần thân |
 
 **Mặt biết nói, học cách diễn của phim:** con ngươi khe hẹp khi rình, nở tròn gần kín mắt khi thương hoặc tò mò. Mí trên hạ phẳng khi chán, ngờ vực. Tai và gai sau đầu dựng lên khi nghe, ép sát khi giận hoặc sợ. Nghiêng hẳn đầu khi khó hiểu. Cười gượng bắt chước người, hở lợi. Dụi đầu, hờn quay lưng rồi liếc lại, rình lắc mông rồi chồm, xoay ba vòng mới nằm.
 
 **Vẫn là con của mình.** App sẽ có lúc đưa cho người khác xem hoặc đưa lên chợ, mà nhân vật trong phim có chủ. Nên học tỉ lệ, chất da, cách diễn, còn hình thì đủ khác để hai con đứng cạnh nhau là thấy hai con:
-- Tai lá có thật như tai mèo rừng, cùng **hai sừng nhánh ngắn** vuốt ra sau. Không phải dãy vấu tròn dài sau đầu.
+- Hai tai lá to tròn bản, cùng **hai sừng nhánh nhỏ** dựng lên. Không phải dãy vấu tròn dài sau đầu.
 - Chóp đuôi là **một** chiếc lá nguyên. Không hai vây xòe, không vây nhân tạo màu đỏ.
 - Mắt **hổ phách** ở con đen, **xanh ngọc** ở con trắng. Không xanh lá vàng.
 - Vân mây chìm màu ngọc chạy dọc sườn và mép cánh, sáng lên khi vui. Đây là dấu riêng của Rồng mây.
