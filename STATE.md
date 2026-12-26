@@ -6,7 +6,7 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 - **Mốc đang mở:** A. Đợt nền đã vào `main` ngày 26/12 (PR 1)
 - **Mốc đã duyệt:** A, B, C
 - **Nhánh gom đang mở:** `gom/A-01`
-- **Máy thử:** `Pixel6_API35` chỉ đọc, chạy song song được: `PA_MAY=1` (5580), `PA_MAY=2` (5582), tối đa hai khi PC đang build. Script mới ở nhánh `task/T-050-vong-phan-bien`. Chưa có máy thật
+- **Máy thử:** `Pixel6_API35` chỉ đọc. Hồ sơ `redmi` tốn 7,6 GB, `yeu` 3,9 GB. **Chỉ một máy một lúc** khi đang build hoặc khi dự án khác của chủ chạy: 15:57 ngày 26/12 PC đã hết RAM. Chưa có máy thật
 
 ## Đang làm
 
@@ -15,7 +15,7 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 | T-009 | Bộ nạp harness cho Dot | Claude | Codex | đạt ở `872b7d0`. Phần nối tiếp sang máy mới: **block**, hai lỗi, `tasks/ket-qua/T-009-noi-tiep.kiem.md`. Có câu dán để tránh, Dot đang chạy không bị ảnh hưởng. Đề T-037: **đạt** |
 | T-010, T-016 | Nguồn thú nổi, bảng gu | Gemini | Codex | **đạt**, đã gom |
 | T-021 | Sáu hợp đồng chung | Codex | Gemini | **đạt**, đã gom |
-| T-020, T-030 | Khung app, thú nổi | Codex, Sonnet | Gemini | **đạt cả hai**. Còn: hồ sơ máy yếu hỏng kịch bản, đang tìm gốc |
+| T-020, T-030 | Khung app, thú nổi | Codex, Sonnet | Gemini | **đạt cả hai**. Thêm bản nhỏ cho máy yếu ở `56af00c`: 15/15 ca trên cả hai hồ sơ, phần thêm chưa kiểm chéo |
 | T-022 | Danh mục kỹ năng, cổng quyền | Codex | Gemini, Sonnet | **đạt** |
 | T-038 | Ba con 3D A, B, C | — | Chủ | **chủ loại cả ba**: "nhìn như móc khóa". Giữ xưởng mã và bộ so sánh `art/so-sanh`, đã gộp vào nhánh T-038 |
 | Vẽ rồng | Bộ ảnh rồng con, `art/phac-thao/DUYET.md` | Phiên phụ `ve-rong` | Chủ | **chủ duyệt cả bộ** 13:24, đã ghép vào nhánh T-038 |
