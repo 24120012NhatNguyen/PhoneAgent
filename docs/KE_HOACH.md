@@ -43,7 +43,7 @@ Hai làn không cùng sửa một thư mục. Cần đổi hợp đồng chung t
 | T-015 | Có bảng so tìm ảnh cục bộ, nhận bàn tay, chọn màu chủ đạo. Phần chọn màu có mã và test | L7 | Dot 4 |
 | T-016 | Có bảng gu: ít nhất 40 mẫu thú ảo và app dễ thương từ mạng xã hội, rút ra 10 điều nên theo, 10 điều nên tránh, 3 hướng hình cho rồng mây | L2, L4 | Neon, Gemini chat |
 
-## Hàng việc của bốn Dot (soạn 26/12, mỗi Dot làm lần lượt từ trên xuống)
+## Hàng việc của năm Dot (soạn 26/12, mỗi Dot làm lần lượt từ trái sang)
 
 Mười ba việc không phụ thuộc nhau và không đụng file của nhau. Đề ở `tasks/`.
 
@@ -52,7 +52,8 @@ Mười ba việc không phụ thuộc nhau và không đụng file của nhau. 
 | 1 · Giờ giấc | **T-012** đọc giờ tiếng Việt → **T-025** lõi lịch nhắc và đếm ngược, cho T-031 → **T-026** sống trên máy Xiaomi |
 | 2 · Tai và mắt kiểm | **T-013** nhận giọng và câu gọi → **T-027** bộ chụp giao diện không cần máy ảo → **T-028** lõi phiên nghe, cho T-033 |
 | 3 · Chuyển động và hiểu lệnh | **T-023** đường chạy bốn cạnh, cho T-030 → **T-014** khung hiểu lệnh → **T-036** lõi gửi cloud có xác nhận |
-| 4 · Con thú | **T-037** dựng trọn bộ rồng mây 3D → **T-034** lõi tính cách và quà → **T-015** màu khăn, luật đập tay → **T-035** tìm ảnh, nhận bàn tay |
+| 4 · Con thú | **T-037** dựng trọn bộ rồng mây 3D → **T-035** tìm ảnh, nhận bàn tay |
+| PC (chạy cloud) · Tính cách | **T-034** lõi tính cách và quà → **T-015** màu khăn, luật đập tay |
 
 ## Đợt A1 · Khung và hợp đồng (bắt đầu ngay, không chờ A0 trừ chỗ ghi)
 

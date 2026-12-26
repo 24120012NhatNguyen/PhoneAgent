@@ -998,6 +998,27 @@ class BackupTest(Base):
         self.assertEqual(self.git("status", "--porcelain", cwd=fresh), "")
 
 
+    def test_chat_moi_o_may_khac_noi_tiep_giua_vong(self):
+        """Đoạn chat cũ hết trí nhớ khi vòng V0c đang mở: máy mới chỉ có gói zip và bản cất."""
+        self.h("mo", "T-901")
+        self.h("tiep", "T-901")
+        self.play("T-901", rnd("tim", "V0"))
+        out = self.h("tiep", "T-901")
+        saved = re.search(r"Tải lên Drive, thư mục dang-lam: (\S+)", out)[1]
+        self.assertTrue(pathlib.Path(saved).is_file())
+        self.h("luu", "T-901")  # cất thêm lúc vòng đang mở
+        fresh = self.tmp / "may-moi" / "cho-khac"
+        self.git("clone", "-q", "--single-branch", "--branch", "main", "--no-local", self.repo, fresh)
+        self.h("phuc-hoi", "T-901", repo=fresh)
+        out = self.h("tiep", "T-901", repo=fresh)
+        self.assertTrue(out.startswith("GỬI · vòng V0c "), out)
+        text = self.message("T-901", "V0c", "S1", fresh)
+        self.assertIn(str(fresh), text)
+        self.assertNotIn(f"{self.repo}/", text)
+        self.play("T-901", rnd("tim", "V0c"), repo=fresh)
+        self.assertTrue(self.h("tiep", "T-901", repo=fresh).startswith("GỬI · vòng V1 "))
+
+
 class EnvTest(Base):
     def shell(self, script, **popen):
         env = self.repo / "_trao-doi" / "moi-truong.sh"

@@ -36,6 +36,9 @@
 | Việc cho Dot | Soạn đủ hàng việc cho **cả bốn Dot cùng lúc**, không thử một Dot trước |
 | Hình thú | Chủ muốn **nhân vật 3D, hoạt ảnh mượt**, không phải kiểu sticker. Đi tìm skill và vòng lặp để worker dựng được, rồi giao việc luôn. Được phản biện về kỹ thuật |
 | Quy trình theo nghề | Mỗi loại việc (nhất là thiết kế) có quy trình, skill và harness **riêng của nghề đó** |
+| Dot và Drive | Chủ tải gói lên Drive, Dot **trả bài về Drive** |
+| Dot PC | Không dùng ở PC nữa, cho chạy cloud như Dot thường |
+| Trí nhớ của Dot | Đoạn chat giữ **đúng 1 ngày**, vì chủ dùng Dot cho nhiều việc. Cần lâu hơn thì xin, chủ ưu tiên cho |
 | Trước việc quan trọng | Phải cho Dot hoặc worker đi tìm xem ai làm chưa, đọc mã, fork hoặc viết lại, tối ưu hơn nhiều lần |
 | Bàn giao phiên Claude | Mặc định ở khoảng **800 nghìn token**, thay cho mức 100 nghìn trong file cũ |
 | Cách viết skill | Tham khảo cách các repo lớn trên GitHub tổ chức và viết skill |

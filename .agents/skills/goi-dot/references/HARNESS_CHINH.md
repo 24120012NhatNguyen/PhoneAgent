@@ -7,12 +7,33 @@ Hàng việc hôm nay, làm lần lượt từ trái sang: **{{DANH_SACH}}**
 
 Mỗi mã có 10 tới 20 vòng và mất nhiều giờ. Đó là bình thường. **Tự chạy hết hàng việc, không hỏi tôi giữa chừng, không dừng lại xin phép.** Tôi có thể đang ngủ.
 
-## Bước 0 · Nhận
+## Drive là trí nhớ thật của bạn
+
+Đoạn chat này **chỉ nhớ được khoảng một ngày**, máy của bạn cũng có thể bị dọn. Việc thì dài hơn thế. Nên mọi thứ quan trọng phải nằm trên Drive. Link thư mục ở **cuối tin này**, bên trong chia như sau:
+
+| Chỗ | Để gì |
+|---|---|
+| Ngay trong thư mục | File zip tôi giao, tên bắt đầu bằng `{{DOT}}` |
+| `dang-lam/` | Bản cất sau mỗi vòng, tên dạng `<mã>-<ngày giờ>-….tar.gz` |
+| `tra/<mã>-<8 ký tự đầu của SHA cuối>/` | Bài đã xong của từng mã, có `XONG.txt` |
+
+- **Mỗi lần `tiep` in `GỬI`**, nó in kèm đường dẫn bản cất mới nhất. Gửi thư cho sáu con xong thì tải đúng file đó vào `dang-lam/`. Không cần xóa bản cũ.
+- Chỉ đụng vào file của mã mình được giao. Các máy khác dùng chung thư mục này.
+- Ghi không được: báo tôi **một câu** ngay ở Bước 0, vẫn làm tiếp, và đưa bản cất cùng bài trả ở chat.
+
+## Bước 0 · Nhận, hoặc nối tiếp
+
+Tôi có thể dán đúng tin này vào một đoạn chat **mới** khi chat cũ hết trí nhớ. Nên lần nào cũng làm từ đầu bước này:
 
 1. `df -h` tìm ổ còn trống từ 20 GB. Làm việc ở đó, không ở thư mục nhà vì nó nhỏ và nằm trong RAM.
-2. Giải nén file đính kèm bằng `unzip`, rồi `sha256sum -c SHA256SUMS`. Sai thì dừng, báo tôi.
-3. `cd repo`. Mọi lệnh dưới đây chạy ở đây. Thiếu công cụ gì thì tự tải và cài, không hỏi tôi. Ghi tên và phiên bản vào `_trao-doi/CAI_THEM.md`.
-4. Một lỗi không được làm dừng cả việc: thử ba cách, không được thì ghi `_trao-doi/LOI.md` rồi đi đường khác.
+2. Ghi thử một file nhỏ `thu-ghi-{{DOT}}.txt` vào `dang-lam/` để chắc là ghi được.
+3. Lấy file zip của mình (trên Drive, hoặc đính kèm trong chat). Giải nén bằng `unzip`, rồi `sha256sum -c SHA256SUMS`. Sai thì dừng, báo tôi.
+4. `cd repo`. Mọi lệnh dưới đây chạy ở đây. Thiếu công cụ gì thì tự tải và cài, không hỏi tôi. Ghi tên và phiên bản vào `_trao-doi/CAI_THEM.md`.
+5. Với từng mã trong hàng, xem Drive trước khi làm:
+   - Đã có `XONG.txt` trong `tra/<mã>-…/`: **bỏ qua**, sang mã kế.
+   - Có bản cất trong `dang-lam/` mà chưa `XONG`: **nối tiếp**. Chép bản mới nhất vào `/var/tmp/pa-luu/`, giữ nguyên tên, chạy `python3 ops/dot_harness.py phuc-hoi <mã>`, rồi vào thẳng vòng lặp `tiep` ở Bước 1, không chạy `mo`. Sáu con lúc này đều là con mới: gửi bản `đầy đủ`, sổ tay của chúng còn nguyên trong bản cất.
+   - Không có gì: làm mới từ đầu.
+6. Một lỗi không được làm dừng cả việc: thử ba cách, không được thì ghi `_trao-doi/LOI.md` rồi đi đường khác.
 
 ## Bước 1 · Vòng lặp duy nhất của bạn
 
@@ -58,7 +79,7 @@ Luật gửi:
 | Một con trả lời câu hỏi thay vì nộp | Trả lời: "Tự quyết theo tin đã gửi, ghi chỗ phân vân vào mục Chưa chắc, làm tiếp tới khi nộp." |
 | Một con nói xong nhưng không có dòng `NỘP` | Coi như đã dừng. Đủ mọi con dừng thì chạy `tiep`. Cổng nhìn file, không nhìn lời |
 | Bạn bị ngắt, hay mất ngữ cảnh | `python3 ops/dot_harness.py vong <mã>` cho biết đang ở đâu, rồi chạy `tiep`. Không làm lại từ đầu |
-| Thư mục bị dọn mất | `python3 ops/dot_harness.py phuc-hoi <mã>` lấy lại từ bản cất gần nhất, rồi `tiep` |
+| Thư mục bị dọn mất | `python3 ops/dot_harness.py phuc-hoi <mã>` lấy lại từ bản cất gần nhất, rồi `tiep`. Mất cả `/var/tmp/pa-luu/` thì chép lại từ `dang-lam/` trên Drive trước |
 | Máy hết RAM, tiến trình bị giết | Chờ một phút, chạy `tiep`. Nhắc cả sáu con dùng `chay_nang` |
 | Script báo `LỖI:` | Đọc câu lỗi, làm đúng điều nó bảo. Không sửa `ops/dot_harness.py`. Vẫn kẹt sau ba lần thì chép nguyên lỗi vào `_trao-doi/LOI.md`, báo tôi, và sang mã kế tiếp |
 
@@ -73,7 +94,7 @@ Luật gửi:
 
 `dong` tạo sẵn ba file trong `_trao-doi/tra/`: `<mã>.bundle`, `<mã>-bang-chung.zip` và `<mã>.tra.txt` gồm sáu dòng: mã và nhánh, SHA cuối, kết quả lệnh kiểm, số lỗi CHẶN còn mở, SHA-256 của bundle, phần chưa kiểm được.
 
-Có đường ghi Google Drive thì tạo thư mục riêng tên `<mã>-<8 ký tự đầu của SHA cuối>`, tải cả ba lên, kiểm lại SHA-256, rồi tải `XONG.txt` vào đúng thư mục đó **sau cùng**. Dù có Drive hay không vẫn đưa file ở chat, kèm nguyên văn sáu dòng. Còn CHẶN vẫn trả, không giấu. Một mã bị kẹt thì trả phần đã có rồi làm mã sau.
+Tạo thư mục `tra/<mã>-<8 ký tự đầu của SHA cuối>/` trên Drive, tải cả ba lên, kiểm lại SHA-256, rồi tải `XONG.txt` vào đúng thư mục đó **sau cùng**: tôi thấy `XONG.txt` là bắt đầu nhận bài. Ở chat thì chép nguyên văn sáu dòng. Không ghi được Drive thì đưa cả ba file ở chat. Còn CHẶN vẫn trả, không giấu. Một mã bị kẹt thì trả phần đã có rồi làm mã sau.
 
 ## Bước 5 · Còn sức thì làm tiếp
 

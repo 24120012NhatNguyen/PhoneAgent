@@ -12,7 +12,7 @@ Cột "Đã kiểm" chỉ ghi điều đã chạy thử, kèm ngày. Ai đo đư
 | **Neon** `gemini-4-neon-xhigh` | Kernel `provider: antigravity` | Giao diện, dò lỗi, kiểm chéo, brainstorm khó | Viết dữ liệu huấn luyện |
 | **Helium** `gemini-helium-xhigh` | Như trên | Viết mã, việc ổn định | Viết dữ liệu huấn luyện |
 | **Dot 1, 2, 3, 4** | Chủ dán prompt, nhận gói file | Gói lớn tự chứa, build Android, Rust, Kotlin/JVM, tìm nguồn có sẵn | Việc cần GPU, cần máy ảo hay điện thoại, vài phút là xong |
-| **Dot PC** | Chủ dán prompt | Như Dot cloud, thêm quyền vào PC. Mỗi lần chỉ ở một nơi | Khi chủ dùng laptop thì coi như Dot cloud |
+| **Dot PC** | Chủ dán prompt | Như Dot cloud, từ 26/12 chỉ chạy cloud | Như Dot cloud. Chưa đo máy |
 | **Gemini chat Neon** | Chủ dán tay | Tra cứu sâu, viết 60 câu đo, người xem "mù" | Dữ liệu huấn luyện |
 | **Gemini chat Helium** | Chủ dán tay | Tra cứu phụ, yếu hơn Neon nhiều | Dữ liệu huấn luyện |
 | **DeepSeek** | API | Thử tính năng cloud của app ở mốc C | Viết mã |
@@ -103,4 +103,4 @@ Antigravity chỉ có một tài khoản và hai chỗ, nên gom bài nhỏ thà
 
 - Dot 1, 3, 4 có giống Dot 2 không. Mới đo Dot 2.
 - Dot chụp được giao diện Compose không cần máy ảo (Roborazzi, Paparazzi chạy trên JVM). Được thì Dot làm được cả việc giao diện. Thử ở task đầu tiên có Compose.
-- Dot PC: quyền ghi, cách dùng GPU, tự đẩy nhánh.
+- Dot PC ở cloud: máy có giống Dot 2 không.

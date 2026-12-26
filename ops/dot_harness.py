@@ -1033,6 +1033,9 @@ def send(t, step, before=""):
     lines = [f"GỬI · vòng {name} · {r.title} · {len(r.vai)} con"]
     if before:
         lines.append(f"Báo chủ: {before}")
+    saved = sorted(archive_dir().glob(f"{t.ma}-*.tar.gz"))
+    if saved:
+        lines.append(f"Tải lên Drive, thư mục dang-lam: {saved[-1]}")
     return "\n".join([*lines, listing])
 
 
@@ -1183,6 +1186,11 @@ def phuc_hoi(t):
                     git("branch", spare, sha)
                 warnings.append(f"nhánh {name} đang khác bản lưu: giữ nguyên, bản lưu ở {spare}")
         shutil.copytree(Path(tmp, "bang"), bang(t), dirs_exist_ok=True, symlinks=True)
+    # Tin của vòng dở ghi đường dẫn của máy cũ: bỏ đi để `tiep` ghép lại theo chỗ mới.
+    for name, state in states(t).items():
+        if not state.get("qua"):
+            for path in (bang(t) / "goi").glob(f"{name}-S*.md"):
+                path.unlink()
     try:
         warnings.append(mo(t).split("\n")[0])
     except Loi as error:

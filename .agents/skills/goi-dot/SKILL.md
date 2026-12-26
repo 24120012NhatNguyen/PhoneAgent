@@ -74,7 +74,7 @@ Việc chỉ cần tra cứu, không cần repo: dùng skill `nghien-cuu-sau`, c
 
 ## Nhận
 
-1. Chủ gửi file, hoặc thấy `XONG.txt` trong thư mục Drive.
+1. Thấy `XONG.txt` trong `tra/<mã>-…/` trên Drive, hoặc chủ gửi file.
 2. ```bash
    bash ops/nhan_dot.sh T-012 dot-1 đường/dẫn/T-012.bundle <sha256>
    ```
@@ -90,8 +90,25 @@ Làm chung với ba Dot kia. Khi cần người xem "mù", tức người chưa 
 
 ## Dot PC
 
-Vào được PC nhưng mỗi lần chỉ ở một nơi. Chủ ngồi ở PC thì giao việc cần máy ảo hoặc dữ liệu trên PC. Chủ dùng laptop thì coi như một Dot cloud nữa. Quyền ghi và cách dùng GPU **chưa kiểm**: lần đầu cho làm bài thử chỉ đọc trong [references/HOI_MAY.md](references/HOI_MAY.md).
+Từ 26/12 chủ **không** dùng nó ở PC nữa, cho chạy cloud như bốn Dot kia. Tên trong lệnh là `dot-pc`. Máy của nó chưa đo.
+
+## Trí nhớ một ngày
+
+Đoạn chat của mọi Dot chỉ giữ trí nhớ **một ngày**. Chủ tăng được khi mình xin, vì chủ dùng Dot cho nhiều việc khác. Hệ quả:
+
+- Hàng việc mỗi Dot 2–3 mã, trả từng mã ngay khi xong.
+- Mỗi vòng Dot cất một bản lên Drive. Chat hết trí nhớ thì chủ **dán lại đúng prompt cũ** vào chat mới, nó tự thấy mã nào xong, mã nào dở, rồi nối tiếp.
+- Bài bị trả về sau một ngày thì Dot cũ không còn nhớ: viết đề sửa tự đủ, hoặc giao người khác.
+- Chỉ xin thêm ngày cho việc thật cần. Hiện cần nhất là T-037.
 
 ## Drive
 
-Dot 2 và Dot 4 từng tự tải bài lên được. Dot 1 và Dot 3 chưa. Thư mục Drive mới phải được **chủ chia sẻ quyền sửa** trước. Kết nối Drive của Claude từ chối file trên khoảng 5 MB, file chữ thì cần `disableConversionToGoogleType`. Không có Drive thì chủ gửi file tay.
+Chủ tải gói lên một thư mục Drive riêng của dự án, Dot trả bài về đó. Link **không** ghi trong repo, chỉ nối vào cuối file prompt trong `_trao-doi/di/`.
+
+| Chỗ trong thư mục | Có gì |
+|---|---|
+| Ngay trong thư mục | Zip của từng Dot |
+| `dang-lam/` | Bản cất sau mỗi vòng. Xem ngày giờ mới nhất là biết Dot còn chạy không |
+| `tra/<mã>-<8 ký tự SHA>/` | Bài đã xong, có `XONG.txt` thì mới nhận |
+
+Dot 2 và Dot 4 từng tự ghi được. Dot 1 và Dot 3 chưa. Tải file bằng kết nối Drive của Claude thì cả file chui vào ngữ cảnh, nên chỉ dùng nó để **xem tên file**. Lấy `.bundle` và `.zip` về PC bằng đường khác.
