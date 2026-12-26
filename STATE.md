@@ -2,7 +2,7 @@
 
 Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịch sử nằm trong git.
 
-- **Cập nhật:** 26/12/2026, 10:55
+- **Cập nhật:** 26/12/2026, 11:25
 - **Mốc đang mở:** A. Đợt nền đã vào `main` ngày 26/12 (PR 1)
 - **Mốc đã duyệt:** A, B, C
 - **Nhánh gom đang mở:** `gom/A-01`
@@ -15,10 +15,10 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 | T-009 | Bộ nạp harness cho Dot, một lệnh `tiep` | Claude | Codex | **đạt** ở `872b7d0`, đã gom. Phần nối tiếp sang máy mới và đề T-037 bản cuối **chưa kiểm chéo** |
 | T-010, T-016 | Nguồn thú nổi, bảng gu | Gemini | Codex | **đạt**, đã gom |
 | T-021 | Sáu hợp đồng chung | Codex | Gemini | **đạt**, đã gom |
-| T-020 | Khung app và khung lõi | Codex `gpt-05` | Gemini, chạy máy ảo | đang sửa bản debug `task-feb1d5a6`, nhánh `task/T-020-khung-app` |
-| T-022 | Danh mục kỹ năng, cổng quyền | Codex `gpt-02` | Gemini | đang làm `task-810a15cf` |
-| T-038 | Dựng thử thú 3D, nhánh `task/T-038-thu-3d` | A xong, B Neon `task-a3ea8dba`, C Codex `gpt-03` theo hướng mới | Người xem mù, chủ | C là hướng chủ chọn: chất rồng như thú cưng |
-| Dot 1 | T-012 → T-025 → T-026 | Dot | Gemini | gói mới sẵn, chờ chủ đưa lên Drive |
+| T-020 | Khung app và khung lõi | Codex `gpt-05` | Gemini, chạy máy ảo | đã nộp lại `task-feb1d5a6`, chờ kiểm, nhánh `task/T-020-khung-app` |
+| T-022 | Danh mục kỹ năng, cổng quyền | Codex `gpt-02` | Gemini | đã nộp `task-810a15cf`, chờ kiểm |
+| T-038 | Dựng thử thú 3D, nhánh `task/T-038-thu-3d` | A, B xong. C (hướng chủ chọn) dở, `gpt-03` hết tín dụng | Người xem mù, chủ | C đã cất ở `b28e36d`, cần người làm nốt động tác |
+| Dot 1 | T-012 → T-025 → T-026 | Dot | Gemini | chủ đã giao, chờ kết quả trên Drive |
 | Dot 2 | T-013 → T-027 → T-028 | Dot | Gemini | như trên |
 | Dot 3 | T-023 → T-014 → T-036 | Dot | Gemini | như trên |
 | Dot 4 | T-037 (thú 3D) → T-035 | Dot | Gemini | như trên |
@@ -36,7 +36,6 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 
 ## Đang chờ chủ
 
-- Đưa gói cho **năm Dot**: `_trao-doi/di/`, mỗi Dot một file zip và một file prompt. Gói tên có `_cu` là bản cũ, giữ để nhận bài nếu Dot đã lỡ chạy.
 - Trí nhớ Dot: đã xin 3 ngày, cần nhất cho Dot 4.
 - Xem ba phác `docs/gu/huong-1..3.svg` và hai con 3D khi có.
 - Mua máy Android cũ, tốt nhất trước 02/01.
