@@ -34,7 +34,7 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 2. 15:19 Gemini có lại hạn mức: kiểm T-020 và T-022, rồi T-029, T-030. Tuần của Gemini còn ít tới 12:02 ngày 27/12, ưu tiên T-022.
 3. T-030 nộp thì phiên chính chạy `ops/tests/test_thu_noi.sh` trên máy ảo và quay clip gửi chủ.
 4. Nhận bài Dot bằng `ops/nhan_dot.sh`, giao Gemini kiểm.
-5. Sửa hai lỗi nối tiếp trong `ops/dot_harness.py` trước khi đóng gói Dot đợt sau.
+5. T-041 sửa hai lỗi nối tiếp của harness, Codex `gpt-02`, Gemini kiểm. Xong mới đóng gói Dot đợt sau.
 
 ## Nợ nhỏ
 
