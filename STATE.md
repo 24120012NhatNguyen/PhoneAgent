@@ -2,7 +2,7 @@
 
 Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịch sử nằm trong git.
 
-- **Cập nhật:** 26/12/2026, 13:45
+- **Cập nhật:** 26/12/2026, 14:25
 - **Mốc đang mở:** A. Đợt nền đã vào `main` ngày 26/12 (PR 1)
 - **Mốc đã duyệt:** A, B, C
 - **Nhánh gom đang mở:** `gom/A-01`
@@ -19,12 +19,12 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 | T-022 | Danh mục kỹ năng, cổng quyền | Codex | Gemini | đã gộp vào nhánh T-020, **chưa kiểm chéo**, chờ 15:15 |
 | T-038 | Ba con 3D A, B, C | — | Chủ | **chủ loại cả ba**: "nhìn như móc khóa". Giữ xưởng mã và bộ so sánh `art/so-sanh`, đã gộp vào nhánh T-038 |
 | Vẽ rồng | Bộ ảnh rồng con, `art/phac-thao/DUYET.md` | Phiên phụ `ve-rong` | Chủ | **chủ duyệt cả bộ** 13:24, đã ghép vào nhánh T-038 |
-| T-043 | Từ tranh ra khối 3D thô, GPU của PC | Sonnet | Codex | đang làm, nhánh `task/T-043-tranh-ra-khoi` |
-| T-039 | Dựng 3D rồng con đúng ảnh duyệt | Codex `gpt-05`, giao 14:42 | Gemini | đề xong, chờ hạn mức và khối thô |
+| T-043 | Từ tranh ra khối 3D thô, GPU của PC | Sonnet | Codex | **xong**, `art/khoi-tho/`, đã ghép vào nhánh T-038. Dáng ngồi khớp tranh 91%. Chưa kiểm chéo |
+| T-039 | Dựng 3D rồng con đúng ảnh duyệt | Codex `gpt-05`, giao 14:42 | Gemini | đề xong, nền có sẵn ở nhánh T-038 |
 | T-029 | Kho lưu trên máy | Codex | Sonnet | **đạt**, đã ở nhánh T-020. Bốn điểm NÊN trong `tasks/ket-qua/T-029.kiem.md` phải xử **trước khi** nối kho vào cổng quyền |
 | T-041 | Sửa phần nối tiếp của harness | Codex, `task-823917d7` | Gemini | đã nộp, 64 test đạt. Chưa gộp, chưa kiểm chéo |
 | T-042 | Lõi một lượt trò chuyện | Codex | Sonnet | **block**, một điểm: đóng bảng rồi mở lại thì nháp sửa lịch bị khóa. Phiếu `tasks/ket-qua/T-042.kiem.md`. Giao sửa 14:42 cho `gpt-02` |
-| T-030 | Thú nổi, bám mép, hất, bắt | Codex `gpt-04`, `task-bd5baf3f` | Gemini | chạy được trên máy ảo. Đang sửa nốt: mất thú sau mở khóa, chưa sát mép. `gpt-01` cạn hạn mức giữa chừng |
+| T-030 | Thú nổi, bám mép, hất, bắt | Codex | Gemini | bản sửa đã ở nhánh T-020: hết mất thú sau mở khóa, bám sát mép (thử tay). Kịch bản đo còn chập chờn, Sonnet đang tìm gốc ở nhánh `task/T-030-kich-ban` |
 | Dot 1 | T-012 → T-025 → T-026 | Dot | Gemini | đang chạy, có bản cất tới 11:40, chưa nộp |
 | Dot 2 | T-013 → T-027 → T-028 | Dot | Gemini | như trên |
 | Dot 3 | T-023 → T-014 → T-036 | Dot | Gemini | như trên |
