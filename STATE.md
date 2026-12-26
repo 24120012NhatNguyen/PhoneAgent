@@ -25,7 +25,7 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 | T-029 | Kho lưu trên máy | Codex | Sonnet | **đạt**, đã ở nhánh T-020. Bốn điểm NÊN trong `tasks/ket-qua/T-029.kiem.md` phải xử **trước khi** nối kho vào cổng quyền |
 | T-041 | Sửa phần nối tiếp của harness | Codex, `task-823917d7` | Gemini | đã nộp, 64 test đạt. Chưa gộp, chưa kiểm chéo |
 | T-042 | Lõi một lượt trò chuyện | Codex | Sonnet | **đạt** ở `506fd1d`, đã ở nhánh T-020 |
-| T-045 | Đường chạy bốn cạnh, làm nốt T-023 | Codex | Sonnet | nộp, 65 test đạt, 12 hình, cây `~/projects/dot-nhan-T-023-dot-3`. **Đang kiểm chéo**, đạt thì thay đường chạy tạm của T-030 |
+| T-045 | Đường chạy bốn cạnh, làm nốt T-023 | Codex | Sonnet | **block** ba điểm: nhảy tức thì khi chạm lúc đang lướt về mép, mất cú hất khi đổi màn, bò 3 dp/giây. Đang trả lại người viết |
 | T-030 | Thú nổi, bám mép, hất, bắt | Codex, Sonnet | Gemini | **chạy tốt trên máy ảo**, ba lượt liền 14/14, đã gộp vào nhánh T-020 ở `53272ac`. Chờ kiểm chéo 15:19. Vẫn mượn hình con A |
 | Dot 1 | T-012 → T-025 → T-026 | Dot | Gemini | đang chạy, có bản cất tới 11:40, chưa nộp |
 | Dot 2 | T-013 → T-027 → T-028 | Dot | Gemini | như trên |
