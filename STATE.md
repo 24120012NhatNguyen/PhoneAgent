@@ -2,7 +2,7 @@
 
 Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịch sử nằm trong git.
 
-- **Cập nhật:** 26/12/2026, 16:05
+- **Cập nhật:** 26/12/2026, 16:25
 - **Mốc đang mở:** A. Đợt nền đã vào `main` ngày 26/12 (PR 1)
 - **Mốc đã duyệt:** A, B, C
 - **Nhánh gom đang mở:** `gom/A-01`
@@ -30,9 +30,9 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 | **T-052** | Thú thành món trang trí sống trong app thật | Sonnet, nhánh `task/T-052-vat-trang-tri` | Codex | bản đầu cho 22:00, rồi nhận góp ý của T-050 mà lặp |
 | Dot 1 | T-012 (sắp xong) → **T-054** hình nền, tiện ích, màn khóa → T-025 → T-026 | Dot, trực hộp thư | Gemini | chủ đã dán câu trực hộp thư 26/12, khoảng 16:00 |
 | Dot 2 | T-013 (sắp xong) → **T-053** tổ và giao diện app → T-027 → T-028 | Dot, trực hộp thư | Gemini | chủ đã dán, như trên |
-| Dot 3 | **T-050** phản biện trải nghiệm thú → T-014 → T-036 | Dot, trực hộp thư | Gemini | gói đã ở `hop-thu/dot-3/01_T-050`. Chủ đã dán, chờ dấu hiệu đầu tiên trên Drive |
-| Dot 4 | **T-051** bộ não và sân khấu của thú → T-035 → T-037 | Dot, trực hộp thư | Gemini | gói đã ở `hop-thu/dot-4/01_T-051`. Chủ đã dán, chờ dấu hiệu đầu tiên trên Drive |
-| Dot PC (cloud) | T-034 → **T-055** diễn xuất, âm, rung → T-015 | Dot, trực hộp thư | Gemini | chủ đã dán, như trên |
+| Dot 3 | **T-050** phản biện trải nghiệm thú → T-014 → T-036 | Dot, trực hộp thư | Gemini | **đang chạy**, qua V0 lúc 16:17 |
+| Dot 4 | **T-051** bộ não và sân khấu của thú → T-035 → T-037 | Dot, trực hộp thư | Gemini | **đang chạy**, vòng V1 lúc 16:14 |
+| Dot PC (cloud) | T-034 (V6c, sắp xong) → **T-055** diễn xuất, âm, rung → T-015 | Dot, trực hộp thư | Gemini | đang chạy |
 
 ## Tiếp theo
 
