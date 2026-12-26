@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="t2 d2">
+  <title id="t2">Hướng 2 — Rồng Bút Chì Sổ Tay (Rồng mây Lượm)</title>
+  <desc id="d2">Phác thảo rồng mây theo hướng Rồng Bút Chì Sổ Tay: góc nghiêng 3/4 thân uốn chữ S dài tỉ lệ đầu:thân 1:1,25, có mõm rồng con tò mò, hai sừng xanh ngọc vuốt cong tách rõ khe sáng, tai vểnh dài ra sau, vằn bụng rồng kem ấm, khăn xanh chàm bay phất, đuôi dài vút lá nhọn, nét mực nhấn nhả kèm viền sticker cắt dán.</desc>
+  <defs>
+    <!-- Bóng nhân vật để dựng viền cắt dán sticker (die-cut) sắc nét -->
+    <g id="h2-body-shape">
+      <!-- Đuôi dài chữ S vút cao + lá rồng nhọn (chừa lề phải tránh chạm biên viền sticker) -->
+      <path d="M124,158 C151,166 164,144 162,112 C161,98 164,88 169,80" fill="none" stroke-width="14"/>
+      <path d="M160,90 C151,66 168,44 185,48 C184,70 174,90 160,90 Z"/>
+      <!-- Đuôi khăn bay phất ra sau gọn (không chạm đuôi) -->
+      <path d="M104,108 C122,104 139,110 146,121 C134,129 118,125 104,119 Z"/>
+      <!-- Hai sừng xanh ngọc tách rõ khe chữ V ở 40px -->
+      <path d="M64,45 C68,24 81,12 96,12 C92,25 84,37 77,47 Z"/>
+      <path d="M96,49 C110,34 126,25 142,27 C134,39 120,49 106,57 Z"/>
+      <!-- Tai rồng dài vểnh lùi phía sau (tách rõ dưới sừng gần) -->
+      <path d="M104,70 C126,64 144,67 148,77 C142,86 123,90 103,85 Z"/>
+      <!-- Thân rồng mảnh uốn chữ S năng động -->
+      <path d="M62,104 C46,128 50,166 86,176 C118,184 142,164 134,136 C128,118 114,108 102,102 Z"/>
+      <!-- Chân sau gọn -->
+      <ellipse cx="122" cy="170" rx="14" ry="10"/>
+      <!-- Hai chân trước vươn sang trái bám mép -->
+      <path d="M44,142 C26,144 20,156 28,164 C38,170 54,164 62,154 Z"/>
+      <path d="M60,156 C52,171 63,181 77,176 C85,172 84,160 76,154 Z"/>
+      <!-- Đầu góc 3/4 quay trái, có sống mũi rồng con rõ nét -->
+      <path d="M26,86 C20,76 26,64 38,60 C46,45 64,38 86,42 C108,46 118,64 114,84 C110,104 90,114 66,112 C42,110 31,98 26,86 Z"/>
+    </g>
+  </defs>
+
+  <!-- Viền cắt dán die-cut sticker màu giấy kem đặc trưng hướng Sổ Tay -->
+  <use class="outer-halo" href="#h2-body-shape" fill="#FFFBF2" stroke="#FFFBF2" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" opacity="0.96"/>
+
+  <!-- SỪNG SAU (góc 3/4: dựng cao hơn một chút để tạo khe hở rõ với sừng gần ở 40px) -->
+  <g stroke="#303344" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M64,45 C68,24 81,12 96,12 C92,25 84,37 77,47 Z" fill="#0F524F" stroke-width="8"/>
+    <path d="M89,17 C83,22 77,30 73,40" fill="none" stroke="#288B84" stroke-width="3.2"/>
+  </g>
+
+  <!-- ĐUÔI RỒNG DÀI UỐN CHỮ S + LÁ SẮC VÚT CAO -->
+  <g stroke="#303344" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M124,158 C151,166 164,144 162,111 C161,98 164,90 168,84" fill="none" stroke="#303344" stroke-width="22"/>
+    <path d="M124,158 C151,166 164,144 162,111 C161,98 164,90 168,84" fill="none" stroke="#FFFAF0" stroke-width="9"/>
+    <path d="M128,161 C151,167 162,147 162,118" fill="none" stroke="#E8D6B9" stroke-width="3.6"/>
+    <!-- Lá rồng nhọn sắc -->
+    <path d="M160,91 C151,66 168,44 185,48 C184,71 174,91 160,91 Z" fill="#146662" stroke-width="8.5"/>
+    <path d="M163,84 C158,67 170,52 181,52 C176,64 170,75 163,84 Z" fill="#2FA098" stroke="none"/>
+    <path d="M162,88 C169,75 175,64 181,54" fill="none" stroke="#0C4240" stroke-width="3"/>
+  </g>
+
+  <!-- ĐUÔI KHĂN XANH CHÀM BAY PHẤT RA SAU (gọn, chừa khe sáng trước đuôi) -->
+  <g stroke="#303344" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M104,108 C122,104 139,110 146,121 C134,129 118,125 104,119 Z" fill="#3F6F9A" stroke-width="8"/>
+    <path d="M112,115 C124,116 134,119 141,121" fill="none" stroke="#284C6E" stroke-width="3.6"/>
+  </g>
+
+  <!-- CHÂN TRƯỚC XA (giữ cùng tông kem sáng dịu với thân để không hóa cục riêng ở 40px) -->
+  <path d="M44,142 C26,144 20,156 28,164 C38,170 54,164 62,154 Z" fill="#F7EEDB" stroke="#303344" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- CHÂN SAU GỌN -->
+  <ellipse cx="122" cy="170" rx="14" ry="9.5" fill="#FFFAF0" stroke="#303344" stroke-width="8"/>
+
+  <!-- THÂN RỒNG UỐN CHỮ S DÀI + VẰN BỤNG RỒNG Á ĐÔNG -->
+  <g stroke="#303344" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M62,104 C46,128 50,166 86,176 C118,184 142,164 134,136 C128,118 114,108 102,102 Z" fill="#FFFAF0" stroke-width="8.5"/>
+    <path d="M56,118 C49,138 56,162 82,172 C72,158 70,136 76,116 Z" fill="#F4E4C8" stroke="none"/>
+    <path d="M55,134 Q64,137 73,133" fill="none" stroke="#CBB596" stroke-width="3.6"/>
+    <path d="M56,148 Q66,152 76,148" fill="none" stroke="#CBB596" stroke-width="3.6"/>
+    <path d="M64,162 Q74,165 84,161" fill="none" stroke="#CBB596" stroke-width="3.6"/>
+    <path d="M116,126 C125,138 126,154 116,164" fill="none" stroke="#FFFFFF" stroke-width="5.5" opacity="0.88"/>
+    <path d="M54,152 C62,171 84,180 108,177 C124,174 134,162 135,146" fill="none" stroke="#303344" stroke-width="10.5"/>
+  </g>
+
+  <!-- ĐẦU RỒNG CON GÓC 3/4 (mõm ngắn dễ thương, ánh mắt tinh nghịch) -->
+  <g stroke="#303344" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26,86 C20,76 26,64 38,60 C46,45 64,38 86,42 C108,46 118,64 114,84 C110,104 90,114 66,112 C42,110 31,98 26,86 Z" fill="#FFFAF0" stroke-width="8.5"/>
+    <path d="M32,94 C44,108 66,112 90,108 C104,105 111,94 113,82 C106,96 90,103 68,103 C50,103 39,99 32,94 Z" fill="#ECDCC3" stroke="none"/>
+    <path d="M62,48 C76,47 89,52 97,61" fill="none" stroke="#FFFFFF" stroke-width="5" opacity="0.9"/>
+    <path d="M30,93 C41,109 64,114 90,110 C105,107 113,97 115,84" fill="none" stroke="#303344" stroke-width="10"/>
+  </g>
+
+  <!-- SỪNG GẦN (vuốt cong sang phải-trên, tách rõ khe giữa sừng sau và tai) -->
+  <g stroke="#303344" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M96,49 C110,34 126,25 142,27 C134,39 120,49 106,57 Z" fill="#146662" stroke-width="8"/>
+    <path d="M134,31 C124,34 115,40 105,49" fill="none" stroke="#35A69D" stroke-width="3.6"/>
+  </g>
+
+  <!-- TAI RỒNG DÀI VỂNH LÙI PHÍA SAU (hạ thấp nhẹ để chừa khe thoáng với sừng gần) -->
+  <g stroke="#303344" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M104,70 C126,64 144,67 148,77 C142,86 123,90 103,85 Z" fill="#FFFAF0" stroke-width="8"/>
+    <path d="M111,76 C124,72 135,73 138,77 C135,81 124,82 111,80 Z" fill="#F8CFC4" stroke="none"/>
+  </g>
+
+  <!-- KHĂN XANH CHÀM QUẤN CỔ + CHUÔNG VÀNG -->
+  <g stroke="#303344" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M54,104 C72,116 98,116 114,104 C116,113 111,123 101,125 C84,129 66,127 54,119 C49,115 49,108 54,104 Z" fill="#3F6F9A" stroke-width="8"/>
+    <path d="M58,117 C74,123 93,123 107,118" fill="none" stroke="#284C6E" stroke-width="3.8"/>
+    <circle cx="67" cy="126" r="11" fill="#FFCB48" stroke-width="7"/>
+    <circle cx="70" cy="122.5" r="3" fill="#FFF1B8" stroke="none"/>
+    <circle cx="67" cy="129" r="2.2" fill="#303344" stroke="none"/>
+    <line x1="62.5" y1="129" x2="71.5" y2="129" stroke="#303344" stroke-width="2.5"/>
+  </g>
+
+  <!-- CHÂN TRƯỚC GẦN (bấm gọn phía trước) -->
+  <path d="M60,156 C52,171 63,181 77,176 C85,172 84,160 76,154 Z" fill="#FFFAF0" stroke="#303344" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- GƯƠNG MẶT 3/4 TÒ MÒ, VUI TƯƠI -->
+  <g>
+    <ellipse cx="88" cy="91" rx="10" ry="6" transform="rotate(-6 88 91)" fill="#FFAE9B" opacity="0.92"/>
+    <ellipse cx="36" cy="88" rx="6.5" ry="4.5" fill="#FFAE9B" opacity="0.8"/>
+    <ellipse cx="44" cy="76" rx="7.2" ry="9.5" fill="#303344"/>
+    <circle cx="46" cy="72.5" r="3" fill="#FFFFFF"/>
+
+    <ellipse cx="75" cy="77" rx="9.5" ry="11" fill="#303344"/>
+    <circle cx="78" cy="73" r="3.8" fill="#FFFFFF"/>
+    <circle cx="72" cy="81" r="1.8" fill="#FFFFFF"/>
+
+    <circle cx="33" cy="73" r="2.1" fill="#303344" opacity="0.7"/>
+    <path d="M36,89 Q46,96 58,89" fill="none" stroke="#303344" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+</svg>

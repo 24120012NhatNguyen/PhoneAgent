@@ -74,6 +74,7 @@ Skill nằm ở `.agents/skills/<tên>/SKILL.md`. Công cụ của bạn không 
 | Build, lỗi Gradle, máy ảo, giả lập khóa máy hay khởi động lại | `may-android` |
 | Đo và ghi bằng chứng nghiệm thu | `nghiem-thu-may` |
 | Hình dáng, động tác, trò diễn của thú | `ve-thu` |
+| Dựng thú 3D bằng Blender, gắn xương, xuất ra app | `dung-thu-3d` |
 | Màn hình, bố cục, thú hòa với màn hình, tìm gu người dùng | `giao-dien-dep` |
 | Thêm một việc thú làm được khi người dùng ra lệnh | `them-ky-nang-thu` |
 | Nghe, hiểu tiếng Việt, gọi tên, model trên máy | `ai-tren-may` |

@@ -34,6 +34,8 @@
 | Prompt cho Dot | Phải có quy trình nhiều vòng để cả sáu subagent thật sự làm việc với nhau. Subagent không có harness, nên **nạp thẳng lớp harness vào prompt** của từng con. Coi chúng như subagent của phiên Claude: cần harness, vòng lặp và quy trình rõ ràng |
 | Harness cho Dot | **Càng chi tiết càng tốt.** Subagent của Dot không có giới hạn hạn mức, nên cứ cho nhiều vòng và đào sâu |
 | Việc cho Dot | Soạn đủ hàng việc cho **cả bốn Dot cùng lúc**, không thử một Dot trước |
+| Hình thú | Chủ muốn **nhân vật 3D, hoạt ảnh mượt**, không phải kiểu sticker. Đi tìm skill và vòng lặp để worker dựng được, rồi giao việc luôn. Được phản biện về kỹ thuật |
+| Quy trình theo nghề | Mỗi loại việc (nhất là thiết kế) có quy trình, skill và harness **riêng của nghề đó** |
 | Trước việc quan trọng | Phải cho Dot hoặc worker đi tìm xem ai làm chưa, đọc mã, fork hoặc viết lại, tối ưu hơn nhiều lần |
 | Bàn giao phiên Claude | Mặc định ở khoảng **800 nghìn token**, thay cho mức 100 nghìn trong file cũ |
 | Cách viết skill | Tham khảo cách các repo lớn trên GitHub tổ chức và viết skill |
