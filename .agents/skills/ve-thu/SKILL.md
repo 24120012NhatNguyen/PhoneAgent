@@ -66,7 +66,7 @@ So **bốn đường** bằng cùng một cảnh 15 giây, theo đề T-011. Ch�
 - **Rive:** dụng cụ dòng lệnh có bản Linux, tạo và build cục bộ không cần đăng nhập (theo tài liệu, chưa cài thử). Giữ file nguồn sửa được cạnh file đã build.
 - **Canvas:** toàn quyền, nhẹ, không phụ thuộc. Đường và màu để thành dữ liệu, không rải hằng số trong mã vẽ. Không tạo đối tượng trong hàm vẽ.
 - **Dải khung (sprite):** sinh hình bằng model ảnh rồi cắt thành dải khung. Có sẵn quy trình và script ở `tham-khao/skill-ngoai/hatch-pet/` (Apache-2.0): giữ nhân vật đồng nhất, tách nền, bảng xem khung, bảng chấm. Đẹp nhanh, nhưng khăn đổi màu, ngắt giữa chừng và dung lượng là chỗ phải thử kỹ. Có thể trộn: hình từng bộ phận sinh bằng model, khớp nối bằng lò xo.
-- **3D:** dựng bằng Blender chạy lệnh theo `dung-thu-3d`. Một nguồn ra hai thứ: `.glb` có xương để chạy thật trong tổ, và dải khung kết xuất sẵn cho bản 40 dp. Chủ nghiêng về hướng này (26/12), T-011 đo để quyết phần nào chạy thật, phần nào kết xuất sẵn.
+- **3D:** dựng bằng Blender chạy lệnh theo `dung-thu-3d`. Một nguồn ra hai thứ: `.glb` có xương để chạy thật trong tổ, và dải khung kết xuất sẵn cho bản 40 dp. Chủ nghiêng về hướng này từ ngày 26 tháng 12, T-011 đo để quyết phần nào chạy thật, phần nào kết xuất sẵn.
 - Nền khóa dùng bản tĩnh hoặc rất ít chuyển động của cùng con thú, không phải con khác.
 
 ## 5. Vòng trau chuốt
