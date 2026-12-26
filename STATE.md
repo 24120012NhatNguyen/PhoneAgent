@@ -25,7 +25,7 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 | T-041 | Sửa phần nối tiếp của harness | Codex, `task-823917d7` | Gemini | đã nộp, 64 test đạt. Chưa gộp, chưa kiểm chéo |
 | T-042 | Lõi một lượt trò chuyện | Codex `gpt-02`, `task-15ecf51b` | Sonnet | bị **block** một điểm, đang sửa |
 | T-045 | Làm nốt đường chạy bốn cạnh của T-023 | Codex `gpt-02`, cây `~/projects/dot-nhan-T-023-dot-3` | Gemini | đang làm. Bài nhận về không biên dịch được |
-| T-030 | Thú nổi, bám mép, hất, bắt | Codex | Gemini | bản sửa đã ở nhánh T-020: hết mất thú sau mở khóa, bám sát mép (thử tay). Kịch bản đo còn chập chờn, Sonnet đang tìm gốc ở nhánh `task/T-030-kich-ban` |
+| T-030 | Thú nổi, bám mép, hất, bắt | Codex, Sonnet sửa nốt | Gemini | tìm ra gốc kịch bản chập chờn: **lỗi app**, nắm tâm thú kéo vào trong thì Android hiểu là Back. Sonnet đang sửa ở nhánh `task/T-030-kich-ban`, đang giữ máy ảo |
 | Dot 1 | T-012 → T-025 → T-026 | Dot | Gemini | đang chạy, có bản cất tới 11:40, chưa nộp |
 | Dot 2 | T-013 → T-027 → T-028 | Dot | Gemini | như trên |
 | Dot 3 | ~~T-023~~ → T-014 → T-036 | Dot | Gemini | chủ đã dán câu chữa máy (tải Gradle từ GitHub) khoảng 15:00. Thấy bản cất T-014 mới trên Drive thì tìm `BUILD SUCCESSFUL` để chắc nó biên dịch thật |
