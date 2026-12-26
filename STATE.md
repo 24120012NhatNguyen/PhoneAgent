@@ -2,7 +2,7 @@
 
 Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịch sử nằm trong git.
 
-- **Cập nhật:** 26/12/2026, 06:20
+- **Cập nhật:** 26/12/2026, 10:00
 - **Mốc đang mở:** A. Đợt nền đã vào `main` ngày 26/12 (PR 1)
 - **Mốc đã duyệt:** A, B, C
 - **Nhánh gom đang mở:** `gom/A-01`
@@ -12,7 +12,11 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 
 | Mã | Việc | Người viết | Người kiểm | Trạng thái |
 |---|---|---|---|---|
-| T-009 | Bộ nạp harness và gác cổng cho Dot | Claude (subagent) | Codex | viết lại xong, đang kiểm |
+| T-009 | Bộ nạp harness cho Dot, bản chi tiết có lệnh `tiep` | Codex `gpt-05` | Neon | đang viết, kernel `task-814be622`, nhánh `task/T-009-harness-chi-tiet` |
+| T-010 | Nguồn nền thú nổi, có clip | Helium | Codex | đang chạy, `task-1ee6cc9a` |
+| T-016 | Bảng gu và ba hướng hình | Neon | Codex | đang chạy, `task-10827955` |
+| T-021 | Sáu hợp đồng chung | Codex `gpt-02` | Neon | vừa giao |
+| 12 đề cho bốn Dot | Bảng "Hàng việc của bốn Dot" trong [KE_HOACH](docs/KE_HOACH.md) | Dot 1–4 | Neon, Sonnet | đề xong, chờ T-009 để đóng gói |
 
 ## Tiếp theo
 

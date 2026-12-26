@@ -43,6 +43,17 @@ Hai làn không cùng sửa một thư mục. Cần đổi hợp đồng chung t
 | T-015 | Có bảng so tìm ảnh cục bộ, nhận bàn tay, chọn màu chủ đạo. Phần chọn màu có mã và test | L7 | Dot 4 |
 | T-016 | Có bảng gu: ít nhất 40 mẫu thú ảo và app dễ thương từ mạng xã hội, rút ra 10 điều nên theo, 10 điều nên tránh, 3 hướng hình cho rồng mây | L2, L4 | Neon, Gemini chat |
 
+## Hàng việc của bốn Dot (soạn 26/12, mỗi Dot làm lần lượt từ trái sang)
+
+Mười hai việc không phụ thuộc nhau và không đụng file của nhau. Đề ở `tasks/`.
+
+| Dot | Việc 1 | Việc 2 | Việc 3 |
+|---|---|---|---|
+| 1 · Giờ giấc | T-012 đọc giờ tiếng Việt | T-025 lõi lịch nhắc và đếm ngược, cho T-031 | T-026 sống trên máy Xiaomi, cho ngày có máy thật |
+| 2 · Tai và mắt kiểm | T-013 nhận giọng và câu gọi | T-027 bộ chụp giao diện không cần máy ảo, để Dot làm được việc giao diện | T-028 lõi phiên nghe, cho T-033 |
+| 3 · Chuyển động và hiểu lệnh | T-023 đường chạy bốn cạnh, cho T-030 | T-014 khung hiểu lệnh | T-036 lõi gửi cloud có xác nhận |
+| 4 · Màu và tính cách | T-015 màu khăn và luật đập tay | T-034 lõi tính cách, tiến trình, quà | T-035 tìm ảnh và nhận bàn tay |
+
 ## Đợt A1 · Khung và hợp đồng (bắt đầu ngay, không chờ A0 trừ chỗ ghi)
 
 | Mã | Xong khi | Chờ | Làn |
@@ -50,7 +61,7 @@ Hai làn không cùng sửa một thư mục. Cần đổi hợp đồng chung t
 | T-020 | `core/` và `app/` build được, `:core:test` chạy trên máy không có Android SDK, CI trên PC xanh | T-010 | L1 |
 | T-021 | Sáu hợp đồng ở mục 9 đặc tả có kiểu dữ liệu, ví dụ JSON và test, gồm `AppClock` giả | — | L1 |
 | T-022 | `SkillRegistry` và `PolicyGate` chạy được với kỹ năng xúc xắc, từ chối mọi dữ liệu sai ở ca EXT01 | T-021 | L6 |
-| T-023 | Đường chạy bốn cạnh tính đúng với tai thỏ, bo góc, bàn phím, xoay máy, trên 1.000 cấu hình sinh ngẫu nhiên | T-021 | L3 |
+| T-023 | Đường chạy bốn cạnh tính đúng với tai thỏ, bo góc, bàn phím, xoay máy, trên 10.000 cấu hình sinh ngẫu nhiên. Dot 3 làm, không chờ T-021 | — | L3 |
 | T-024 | Ba dáng thú ở 40 dp nhận ra được trên nền sáng, tối, ảnh rối. Người xem mù gọi đúng ít nhất 4/5 lần | T-016 | L2 |
 
 ## Đợt A2 · Ghép luồng đầu tiên

@@ -32,6 +32,8 @@
 | MCP riêng cho dự án | Tự dựng, không phải hỏi |
 | Dot | Chạy được mọi thư viện, miễn không quá nặng so với máy của nó. Cần biết gì về máy Dot thì nhờ chủ hỏi |
 | Prompt cho Dot | Phải có quy trình nhiều vòng để cả sáu subagent thật sự làm việc với nhau. Subagent không có harness, nên **nạp thẳng lớp harness vào prompt** của từng con. Coi chúng như subagent của phiên Claude: cần harness, vòng lặp và quy trình rõ ràng |
+| Harness cho Dot | **Càng chi tiết càng tốt.** Subagent của Dot không có giới hạn hạn mức, nên cứ cho nhiều vòng và đào sâu |
+| Việc cho Dot | Soạn đủ hàng việc cho **cả bốn Dot cùng lúc**, không thử một Dot trước |
 | Trước việc quan trọng | Phải cho Dot hoặc worker đi tìm xem ai làm chưa, đọc mã, fork hoặc viết lại, tối ưu hơn nhiều lần |
 | Bàn giao phiên Claude | Mặc định ở khoảng **800 nghìn token**, thay cho mức 100 nghìn trong file cũ |
 | Cách viết skill | Tham khảo cách các repo lớn trên GitHub tổ chức và viết skill |
