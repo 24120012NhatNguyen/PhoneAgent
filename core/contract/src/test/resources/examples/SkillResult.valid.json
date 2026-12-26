@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "turnId": "test-turn-17",
+  "taskId": "test-reminder-04",
+  "revision": 2,
+  "status": "succeeded",
+  "evidence": {
+    "event": "reminder.scheduled",
+    "triggerAt": "2026-12-26T19:00:00+07:00",
+    "precision": "exact"
+  },
+  "nextAction": "edit"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "pet.roll_dice",
+  "version": 1,
+  "schema": {
+    "sides": {
+      "type": "integer",
+      "min": 20,
+      "max": 2
+    }
+  },
+  "permissions": [],
+  "risk": "play",
+  "visibility": "in_nest",
+  "unlock": "always",
+  "examples": [
+    "Lượm, tung xúc xắc sáu mặt",
+    "Tung giúp tớ xúc xắc 8 mặt",
+    "tung xuc xac 4 mat",
+    "Lắc viên 6 mặt",
+    "Roll xúc xắc 20 mặt"
+  ],
+  "counterExamples": [
+    "Đừng tung xúc xắc",
+    "Xúc xắc có mấy mặt?",
+    "Hôm qua tớ tung được sáu"
+  ],
+  "reactions": {
+    "start": "take_dice",
+    "running": "shake",
+    "succeeded": "roll",
+    "failed": "lower_ears",
+    "cancelled": "put_away"
+  }
+}

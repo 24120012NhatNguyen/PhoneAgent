@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "surface": "edge",
+  "locked": false,
+  "visible": true,
+  "safeArea": {
+    "left": 0,
+    "top": 80,
+    "right": 1080,
+    "bottom": 2200
+  },
+  "reduceMotion": false,
+  "mode": "compact"
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "call",
+  "skill": "pet.roll_dice",
+  "version": 1,
+  "args": {
+    "sides": 6
+  },
+  "confirmed": true
+}

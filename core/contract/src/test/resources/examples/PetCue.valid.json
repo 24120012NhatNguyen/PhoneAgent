@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "signal": "tie_bell",
+  "emotion": "happy",
+  "prop": "bell",
+  "priority": "task_feedback",
+  "interrupt": "higher_priority"
+}
