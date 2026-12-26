@@ -8,6 +8,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
 import types
@@ -116,6 +117,10 @@ class Base(unittest.TestCase):
     def h(self, *args, code=0, repo=None):
         repo = repo or self.repo
         done = self.run_([sys.executable, repo / "ops" / "dot_harness.py", *args], repo, code)
+        if match := re.match(r"GỬI · vòng (\S+) ·", done.stdout):
+            self.dispatch = (repo, args[1], match[1], re.findall(r"^(S\d) · đầy đủ: ", done.stdout, re.M))
+        elif args[0] == "goi":
+            self.dispatch = None
         return done.stdout + done.stderr
 
     # ── subagent giả ──
@@ -165,9 +170,11 @@ class Base(unittest.TestCase):
         self.git("commit", "-qm", f"Làm {label}", cwd=wt)
 
     def play(self, ma, r, lap=1, extra=None, repo=None):
-        """Sáu (hoặc ít hơn) subagent giả làm đúng theo tin nhắn đã ghép."""
+        """Chỉ vai được GỬI mới nộp. Khi gọi tay bằng goi thì làm cả vòng."""
         name = H.folder(r.ten, lap)
-        for role in r.vai:
+        dispatch = getattr(self, "dispatch", None)
+        roles = dispatch[3] if dispatch and dispatch[:3] == (repo or self.repo, ma, name) else r.vai
+        for role in roles:
             message = self.message(ma, name, role, repo)
             wt, branch, nop = self.places(message)
             self.assertEqual(self.git("branch", "--show-current", cwd=wt), branch, f"{name} {role}")
@@ -976,6 +983,167 @@ class RefuseTest(Base):
 
 
 class BackupTest(Base):
+    def fresh(self, name="may-moi"):
+        fresh = self.tmp / name / "repo"
+        self.git("clone", "-q", "--single-branch", "--branch", "main", "--no-local", self.repo, fresh)
+        return fresh
+
+    def upload(self, out):
+        line = re.search(r"^Tải lên Drive, thư mục dang-lam: (.+)$", out, re.M)
+        self.assertIsNotNone(line, out)
+        path = pathlib.Path(line[1])
+        self.assertTrue(path.is_file(), path)
+        return path
+
+    def test_progress_beats_local_time_for_upload_cleanup_and_restore(self):
+        ma = CODES["hinh"]
+        v0, v0c, v1 = flow("hinh")[:3]
+        self.env["TZ"] = "Asia/Ho_Chi_Minh"
+        self.h("mo", ma)
+        self.h("tiep", ma)
+        self.play(ma, v0)
+        saved = self.upload(self.h("tiep", ma))
+        # Tên kiểu cũ, đi trước đồng hồ máy sau. Đủ ba bản để buộc dọn.
+        for n in range(3):
+            shutil.copy(saved, saved.with_name(f"{ma}-20990101-112103-69267262{n}.tar.gz"))
+        saved.unlink()
+        self.env["TZ"] = "UTC"
+        fresh = self.fresh()
+        self.h("phuc-hoi", ma, repo=fresh)
+        self.h("tiep", ma, repo=fresh)
+        self.play(ma, v0c, repo=fresh)
+        current = self.upload(self.h("tiep", ma, repo=fresh))
+        self.assertNotIn("20990101", current.name)
+        self.assertEqual(len(list(current.parent.glob("*.tar.gz"))), 3)
+        third = self.fresh("may-ba")
+        self.assertIn(str(current), self.h("phuc-hoi", ma, repo=third))
+        self.assertTrue(self.h("tiep", ma, repo=third).startswith(f"GỬI · vòng {v1.ten} "))
+
+    def test_legacy_name_more_submissions_and_utc(self):
+        ma, r = CODES["tim"], flow("tim")[0]
+        self.env["TZ"] = "Asia/Ho_Chi_Minh"
+        self.h("mo", ma)
+        self.h("tiep", ma)
+        empty = pathlib.Path(self.h("luu", ma).strip())
+        empty.rename(empty.with_name(f"{ma}-20990101-112103-692672628.tar.gz"))
+        self.write(self.board(ma) / r.ten / "S1.md", self.report(r, "S1", ma))
+        fmt = "%Y%m%d-%H%M%S"
+        start = time.strftime(fmt, time.gmtime())
+        saved = pathlib.Path(self.h("luu", ma).strip())
+        stamp = saved.name.removeprefix(ma + "-")[:15]
+        self.assertLessEqual(start, stamp)
+        self.assertLessEqual(stamp, time.strftime(fmt, time.gmtime()))
+        legacy = saved.rename(saved.with_name(f"{ma}-20260101-112103-692672628.tar.gz"))
+        # Tạo thêm bản mới hơn nhưng ít bài hơn để tách tiến độ khỏi giờ cất trong tar.
+        (self.board(ma) / r.ten / "S1.md").unlink()
+        self.h("luu", ma)
+        self.h("luu", ma)
+        fresh = self.fresh()
+        self.assertIn(str(legacy), self.h("phuc-hoi", ma, repo=fresh))
+        self.h("soat", ma, r.ten, "S1", repo=fresh)
+
+    def test_resume_only_missing_or_failed_roles(self):
+        ma = CODES["hinh"]
+        r = rnd("hinh", "V1")
+        self.h("mo", ma)
+        self.h("goi", ma, r.ten, "--ep")
+        wt, branch, path = self.places(self.message(ma, r.ten, "S1"))
+        self.work(wt, ma, "S1")
+        sha = self.git("rev-parse", branch)
+        original = self.report(r, "S1", ma, {"nhan": "→ S2: DẤU CŨ"})
+        self.write(path, original)
+        # S2 đủ chữ nhưng thiếu commit, S3 chỉ có bài dở, S4–S6 chưa nộp.
+        self.write(path.with_name("S2.md"), self.report(r, "S2", ma))
+        self.write(path.with_name("S3.md"), "dở")
+        self.h("luu", ma)
+        fresh = self.fresh()
+        self.h("phuc-hoi", ma, repo=fresh)
+        out = self.h("tiep", ma, repo=fresh)
+        self.assertIn("· 5 con", out.splitlines()[0])
+        self.assertEqual(re.findall(r"^(S\d) · đầy đủ: ", out, re.M), list(ROLES[1:]))
+        for role in ROLES:
+            self.assertIn(str(fresh), self.message(ma, r.ten, role, fresh))
+        self.h("soat", ma, r.ten, "S1", repo=fresh)
+        self.play(ma, r, repo=fresh)
+        self.assertEqual(self.git("rev-parse", branch, cwd=fresh), sha)
+        self.assertEqual((self.board(ma, fresh) / r.ten / "S1.md").read_text(), original)
+        self.assertIn("✅ V1 ", self.h("tiep", ma, repo=fresh))
+
+    def test_resume_ready_round_grades_immediately(self):
+        ma, r = CODES["tim"], flow("tim")[0]
+        self.h("mo", ma)
+        self.h("tiep", ma)
+        self.play(ma, r)
+        self.h("luu", ma)
+        fresh = self.fresh()
+        self.h("phuc-hoi", ma, repo=fresh)
+        out = self.h("tiep", ma, repo=fresh)
+        self.assertTrue(out.startswith(f"GỬI · vòng {after('tim', r).ten} "), out)
+        self.assertIn(f"✅ {r.ten} ", out)
+
+    def test_browser_renames(self):
+        ma = CODES["tim"]
+        self.h("mo", ma)
+        old = pathlib.Path(self.h("luu", ma).strip())
+        self.h("goi", ma, "V0")
+        current = pathlib.Path(self.h("luu", ma).strip())
+        stem = current.name.removesuffix(".tar.gz")
+        for i, suffix in enumerate((" (1).tar.gz", ".tar (1).gz", ".tar.gz (1)")):
+            with self.subTest(suffix=suffix):
+                current = current.rename(current.with_name(stem + suffix))
+                out = self.h("phuc-hoi", ma, repo=self.fresh(str(i)))
+                self.assertIn(str(current), out)
+                self.assertNotIn(str(old), out)
+
+    def test_corrupt_archives_fall_back_before_restore(self):
+        ma = CODES["tim"]
+        self.h("mo", ma)
+        good = pathlib.Path(self.h("luu", ma).strip())
+        self.h("goi", ma, "V0")
+        latest = pathlib.Path(self.h("luu", ma).strip())
+        data = latest.read_bytes()
+        legacy = latest.with_name(f"{ma}-20260101-112103-692672628.tar.gz")
+        # Đổi giờ trong tiêu đề gzip không làm sai CRC của phần giải nén.
+        latest.write_bytes(data[:4] + bytes([data[4] ^ 1]) + data[5:])
+        for i, damaged in enumerate((data[:len(data)//2], data[:-8],
+                                     data[:-8] + bytes([data[-8] ^ 1]) + data[-7:])):
+            with self.subTest(case=i):
+                legacy.write_bytes(damaged)
+                fresh = self.fresh(str(i))
+                out = self.h("phuc-hoi", ma, repo=fresh)
+                self.assertIn(f"phục hồi từ {good}", out)
+                self.assertIn("CẢNH BÁO", out)
+                self.assertIn(legacy.name, out)
+                self.assertIn(latest.name, out)
+                self.assertIn("SHA-256", out)
+                self.assertFalse((self.board(ma, fresh) / "vong").exists())
+        good.unlink()
+        fresh = self.fresh()
+        out = self.h("phuc-hoi", ma, repo=fresh, code=1)
+        self.assertIn("LỖI", out)
+        self.assertIn(legacy.name, out)
+        self.assertNotIn("Traceback", out)
+        self.assertFalse(self.board(ma, fresh).exists())
+
+    def test_first_and_final_uploads(self):
+        ma = CODES["tim"]
+        first, last = flow("tim")[0], flow("tim")[-1]
+        self.h("mo", ma)
+        start = self.h("tiep", ma)
+        with self.subTest(step="GỬI"):
+            with tarfile.open(self.upload(start)) as tar:
+                self.assertIn(f"bang/vong/{first.ten}.json", tar.getnames())
+        self.h("goi", ma, last.ten, "--ep")
+        self.play(ma, last)
+        for attempt in range(3):
+            out = self.h("tiep", ma)
+            self.assertTrue(out.startswith("XONG"), out)
+            saved = self.upload(out)
+            with tarfile.open(saved) as tar:
+                self.assertIn(f"✅ {last.ten} ", tar.extractfile("bang/TIEN_DO.md").read().decode())
+            if attempt == 1:
+                saved.unlink()  # còn bản V0, không được in nhầm nó khi chạy lại XONG
+
     def test_luu_xoa_bang_chung_va_nhanh_roi_phuc_hoi(self):
         self.h("mo", "T-901")
         self.step("T-901", rnd("tim", "V0"))  # cổng qua là tự cất

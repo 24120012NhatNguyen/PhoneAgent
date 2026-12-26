@@ -6,6 +6,7 @@ ngăn nắp và đo bài nộp. Nguyên tắc: thà từ chối và nói rõ cò
 """
 import argparse
 import difflib
+import gzip
 import hashlib
 import json
 import math
@@ -21,6 +22,7 @@ import tempfile
 import time
 import unicodedata
 import zipfile
+import zlib
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -31,7 +33,7 @@ TRAO_DOI = ROOT / "_trao-doi"
 ENV = TRAO_DOI / "moi-truong.sh"
 ROLES = ("S1", "S2", "S3", "S4", "S5", "S6")
 LIMIT, LIMIT_SHORT = 48_000, 20_000  # ký tự của tin đầy đủ và tin ngắn
-MAX_LAP = 3  # số lượt tối đa của một đoạn lặp
+MAX_LAP = 3  # số lượt tối đa của một đoạn lặp, luồng muốn nhiều hơn thì ghi toida= ở dòng cổng
 QUIET = 90 * 60  # giây im lặng thì mới nghi một người đã dừng
 BIG = 20 * 1024 * 1024  # file thử lớn hơn thì không cất, không gói
 CACHES = {"build", ".gradle", ".kotlin", "target", "__pycache__", ".pytest_cache", "node_modules"}
@@ -145,8 +147,8 @@ def load_task(ma):
     items = re.findall(r""""([^"]*)"|'([^']*)'|([^,'"\s][^,]*)""", listed[1] if listed else "")
     write_set = [(a or b or c).strip() for a, b, c in items]
     nhanh, luong = scalar("nhanh"), scalar("luong_dot")
-    if luong not in ("tim", "viet", "soi", "hinh"):
-        raise Loi(f"{ma}: đề thiếu luong_dot (tim, viet, soi hoặc hinh)")
+    if luong not in ("tim", "viet", "soi", "hinh", "phan"):
+        raise Loi(f"{ma}: đề thiếu luong_dot (tim, viet, soi, hinh hoặc phan)")
     if not write_set:
         raise Loi(f"{ma}: đề thiếu write_set dạng [..] một dòng")
     if not nhanh or nhanh == "main" or nhanh.startswith("gom/"):
@@ -168,6 +170,7 @@ class Round:
     chay: int = 0  # số lệnh khác nhau phải chạy
     nguon: int = 0  # số nguồn khác nhau phải mở
     lap: str = ""  # còn CHẶN thì quay lại vòng này
+    toida: int = MAX_LAP
 
     @property
     def chot(self):
@@ -228,7 +231,11 @@ def load_flow(t):
         lap = values.get("lap", "")
         if lap and lap not in [r.ten for r in rounds]:
             raise Loi(f"{where}: lap={lap} không trỏ tới vòng nào ở trước")
-        rounds.append(Round(ten, head[2], int(values["min"]), muc, vai, flags, jobs, dan, **need, lap=lap))
+        toida = values.get("toida", str(MAX_LAP))
+        if not toida.isdigit() or int(toida) < 1:
+            raise Loi(f"{where}: toida= phải là số từ 1")
+        rounds.append(Round(ten, head[2], int(values["min"]), muc, vai, flags, jobs, dan, **need, lap=lap,
+                            toida=int(toida)))
     if not rounds:
         raise Loi(f"{name}: không có vòng nào")
     return rounds
@@ -241,10 +248,14 @@ def template_of(name):
     return re.sub(r"<!--.*?-->\n?", "", read(path), flags=re.S).strip()
 
 
-def viewpoint(role):
-    found = re.search(rf"^##[ \t]+{role}\b[^\n]*\n(.*?)(?=^##[ \t]|\Z)", template_of("GOC_NHIN.md"), re.M | re.S)
+def viewpoint(role, luong=""):
+    # Luồng nào có bộ vai riêng (ví dụ sáu kiểu người dùng) thì dùng bộ đó.
+    name = f"GOC_NHIN_{luong.upper()}.md"
+    if not luong or not (REFS / name).is_file():
+        name = "GOC_NHIN.md"
+    found = re.search(rf"^##[ \t]+{role}\b[^\n]*\n(.*?)(?=^##[ \t]|\Z)", template_of(name), re.M | re.S)
     if not found or not found[1].strip():
-        raise Loi(f"GOC_NHIN.md thiếu mục ## {role} · …")
+        raise Loi(f"{name} thiếu mục ## {role} · …")
     return found[1].strip()
 
 
@@ -338,7 +349,7 @@ def next_step(t, name):
     if ten == THEMC.ten:
         return None
     index, r, rounds = find_round(t, ten)
-    if r.lap and lap < MAX_LAP and write_disputes(t):
+    if r.lap and lap < r.toida and write_disputes(t):
         return r.lap, lap + 1
     if index + 1 == len(rounds):
         return None
@@ -641,7 +652,7 @@ def notebook(t, role):
     return bang(t) / "so-tay" / f"{role}.md"
 
 
-def goi(t, vong, skip=False, lap=1):
+def goi(t, vong, skip=False, lap=1, recipients=None):
     goc = base_of(t)
     if opened() != t.ma:
         raise Loi(f"{t.ma} không phải mã đang mở: chạy `mo {t.ma}` trước")
@@ -674,7 +685,7 @@ def goi(t, vong, skip=False, lap=1):
         values = {
             "S": role, "MA": t.ma, "WT": str(path), "NHANH_LAM": branch, "NHANH": t.nhanh, "BANG": str(bang(t)),
             "TRAO_DOI": str(TRAO_DOI), "VONG": f"{name} · {r.title}", "MA_VONG": name, "NOP": f"{name}/{nop}",
-            "DE": de, "GOC_NHIN": viewpoint(role), "CACH_LAM": how, "SO_TAY": str(notebook(t, role)),
+            "DE": de, "GOC_NHIN": viewpoint(role, t.luong), "CACH_LAM": how, "SO_TAY": str(notebook(t, role)),
             "FILE_TIN": str(full_path), "THE_VIEC": card(t, r, role, jobs, name, branch),
             "LENH_SOAT": shlex.join(["python3", str(ROOT / "ops/dot_harness.py"), "soat", t.ma, r.ten, role,
                                      *(["--lan", str(lap)] if lap > 1 else [])]),
@@ -697,14 +708,14 @@ def goi(t, vong, skip=False, lap=1):
             write(notebook(t, role), f"# Sổ tay của {role} · {t.ma}\n")
     for path, message in messages.items():
         write(path, message)
-    return send_list(t, r, name)
+    return send_list(t, name, r.vai if recipients is None else recipients)
 
 
-def send_list(t, r, name):
+def send_list(t, name, recipients):
     """Mỗi người một dòng: gửi bản nào cho ai. Vòng đầu của một mã thì ai cũng là người mới."""
     first = states(t)[name]["tt"] == 1
     lines = []
-    for role in r.vai:
+    for role in recipients:
         full, short = message_paths(t, name, role)
         line = f"{role} · đầy đủ: {full} ({len(read(full))} ký tự)"
         lines.append(line if first else f"{line} · ngắn: {short} ({len(read(short))} ký tự)")
@@ -956,14 +967,15 @@ def close_round(t, r, name, state, errors):
     return "\n".join([line, *warnings, *keep_copy(t, name, state)])
 
 
-def keep_copy(t, name, state):
+def keep_copy(t, name=None, state=None):
     """Cất bản sao. Hỏng thì vẫn đi tiếp, nhưng nhớ là chưa cất để lần sau làm lại."""
     try:
-        luu(t)
+        saved = luu(t)
     except (Loi, OSError) as error:
         return [f"CẢNH BÁO: chưa cất được bản sao: {error}"]
-    save_state(t, name, {**state, "cat": True})
-    return []
+    if state is not None:
+        save_state(t, name, {**state, "cat": True})
+    return [upload_line(saved)]
 
 
 def cong(t, vong, lap=1):
@@ -1025,17 +1037,22 @@ def quiet_seconds(*paths):
     return time.time() - max((p.stat().st_mtime for p in paths if p.exists()), default=0)
 
 
-def send(t, step, before=""):
+def upload_line(path):
+    return f"Tải lên Drive, thư mục dang-lam: {path}"
+
+
+def send(t, step, before="", recipients=None):
     vong, lap = step
-    listing = goi(t, vong, skip=True, lap=lap)
     _, r, _ = find_round(t, vong)
+    if recipients is None:
+        recipients = r.vai
+    listing = goi(t, vong, skip=True, lap=lap, recipients=recipients)
     name = folder(r.ten, lap)
-    lines = [f"GỬI · vòng {name} · {r.title} · {len(r.vai)} con"]
+    lines = [f"GỬI · vòng {name} · {r.title} · {len(recipients)} con"]
     if before:
         lines.append(f"Báo chủ: {before}")
-    saved = sorted(archive_dir().glob(f"{t.ma}-*.tar.gz"))
-    if saved:
-        lines.append(f"Tải lên Drive, thư mục dang-lam: {saved[-1]}")
+    else:
+        lines.extend(keep_copy(t))  # lần đầu, mở thêm hoặc vừa ghép lại tin sau khi đổi máy
     return "\n".join([*lines, listing])
 
 
@@ -1052,7 +1069,13 @@ def tiep(t, stopped=False):
     _, r, _ = find_round(t, vong)
     if not state.get("qua"):
         if not all(path.is_file() for role in r.vai for path in message_paths(t, name, role)):
-            return send(t, (vong, lap))  # lần trước bị giết khi đang ghi tin
+            # Đổi máy hoặc ghi tin dở. Ghép lại đủ tin để NHẮC còn dùng được,
+            # nhưng chỉ gọi người chưa đạt soat theo mốc và mã tin cũ.
+            pending = [role for role in r.vai if check_one(t, r, role, name, state)]
+            if pending:
+                return send(t, (vong, lap), recipients=pending)
+            goi(t, vong, skip=True, lap=lap)
+            state = states(t)[name]
         handed = submissions(t, name)
         waiting = [role for role in r.vai if role not in handed]
         quiet = {role: quiet_seconds(notebook(t, role), *(bang(t) / "thu" / name / role).rglob("*")) for role in r.vai}
@@ -1078,11 +1101,12 @@ def tiep(t, stopped=False):
             hint = " · nhắc nhiều lần rồi, nên mở con mới với tin đầy đủ" if state["truot"] >= 3 else ""
             return (f"NHẮC · vòng {name} · {len(errors)} con · lần {state['truot']}{hint}\n"
                     + remind(t, r, name, errors))
-        close_round(t, r, name, state, errors)
-        state = states(t)[name]
-    # Lần trước bị giết khi đang cất, hoặc cất hỏng: cất lại rồi mới đi, kẻo máy dọn là mất cả vòng.
-    failed = [] if state.get("cat") else keep_copy(t, name, state)
-    before = "\n".join([state["dong"], *failed])
+        before = close_round(t, r, name, state, errors)
+    else:
+        # Lần trước bị giết khi đang cất, hoặc cất hỏng: cất lại rồi mới đi.
+        saved = archives(t, completed=state["tt"]) if state.get("cat") else []
+        copy = [upload_line(saved[0])] if saved else keep_copy(t, name, state)
+        before = "\n".join([state["dong"], *copy])
     step = next_step(t, name)
     if step:
         return send(t, step, before)
@@ -1139,23 +1163,88 @@ def packable(t, skipped):
     return keep
 
 
+def archive_digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def archive_progress(path, filename):
+    """Thứ tự gọi đã tính cả lượt lặp. Chỉ so giờ cất trong tar khi tiến độ bằng nhau."""
+    latest, passed, name = 0, False, ""
+    handed = set()
+    stamp = None
+    if "-sha256-" in filename:
+        expected = filename.removesuffix(".tar.gz").rpartition("-sha256-")[2]
+        if archive_digest(path) != expected:
+            raise ValueError("SHA-256 không khớp")
+    with gzip.open(path, "rb") as stream, tarfile.open(fileobj=stream, mode="r:") as tar:
+        for entry in tar:
+            if entry.name == "refs.json":
+                if not entry.isfile():
+                    raise ValueError("refs.json không phải file")
+                saved = json.load(tar.extractfile(entry))
+                if not saved["goc"] or not isinstance(saved["nhanh"], dict):
+                    raise ValueError("thiếu thông tin nhánh")
+                stamp = entry.mtime
+            elif match := re.fullmatch(r"bang/vong/([^/]+)\.json", entry.name):
+                if not entry.isfile():
+                    raise ValueError("trạng thái vòng không phải file")
+                state = json.load(tar.extractfile(entry))
+                if not isinstance(state["tt"], int) or not isinstance(state.get("qua", False), bool):
+                    raise ValueError("sai trạng thái vòng")
+                if state["tt"] > latest:
+                    latest, passed, name = state["tt"], state.get("qua", False), match[1]
+            elif re.fullmatch(r"bang/[^/]+/S[1-6]\.md", entry.name):
+                handed.add(entry.name)
+        # tar dừng ở khối rỗng, trước CRC và độ dài cuối gzip của cả bản cũ lẫn mới.
+        while stream.read(1024 * 1024):
+            pass
+        if stamp is None or not tar.getmember("bang/SHA_GOC").isfile():
+            raise ValueError("thiếu thông tin nhánh hoặc bảng chung")
+    count = sum(f"bang/{name}/{role}.md" in handed for role in ROLES)
+    return latest, passed, count, stamp
+
+
+def archives(t, warnings=None, exclude=None, completed=None):
+    ranked = []
+    for path in archive_dir().glob(f"{t.ma}-*"):
+        filename = re.sub(r" ?\(\d+\)(?=\.tar\.gz$|\.gz$|$)", "", path.name)
+        if not filename.endswith(".tar.gz") or path == exclude or not path.is_file():
+            continue
+        try:
+            progress = archive_progress(path, filename)
+            if completed is None or progress[:2] == (completed, True):
+                ranked.append((progress, path))
+        except (OSError, EOFError, tarfile.TarError, zlib.error, ValueError, KeyError, TypeError) as error:
+            warning = f"CẢNH BÁO: bỏ qua bản cất hỏng {path.name}: {error}"
+            if warnings is None:
+                print(warning, file=sys.stderr)  # stdout của luu chỉ có đường dẫn
+            else:
+                warnings.append(warning)
+    return [path for _, path in sorted(ranked, key=lambda pair: pair[0], reverse=True)]
+
+
 def luu(t):
     goc, found, skipped = base_of(t), branches_of(t), []
     store = archive_dir()
     store.mkdir(parents=True, exist_ok=True, mode=0o700)
-    target = store / f"{t.ma}-{time.strftime('%Y%m%d-%H%M%S')}-{time.time_ns() % 10**9:09d}.tar.gz"
+    seconds, nanos = divmod(time.time_ns(), 10**9)
+    stamp = time.strftime("%Y%m%d-%H%M%S", time.gmtime(seconds))
+    stem = f"{t.ma}-{stamp}-{nanos:09d}"
+    part = store / f"{stem}.tar.gz.part"
     with tempfile.TemporaryDirectory() as tmp:
         refs = Path(tmp, "refs.json")
-        with tarfile.open(f"{target}.part", "w:gz") as tar:
+        with tarfile.open(part, "w:gz") as tar:
             tar.add(bang(t), arcname="bang", filter=packable(t, skipped))
             refs.write_text(json.dumps({"goc": goc, "nhanh": found, "bo_qua": skipped}), encoding="utf-8")
             tar.add(refs, arcname="refs.json")
             if bundle(Path(tmp, "nhanh.bundle"), goc, found):
                 tar.add(Path(tmp, "nhanh.bundle"), arcname="nhanh.bundle")
-    os.replace(f"{target}.part", target)
+    target = store / f"{stem}-sha256-{archive_digest(part)}.tar.gz"
+    os.replace(part, target)
     for left in store.glob(f"{t.ma}-*.part"):  # của lần cất bị giết giữa chừng
         left.unlink()
-    for old in sorted(store.glob(f"{t.ma}-*.tar.gz"))[:-3]:
+    for old in archives(t, exclude=target)[2:]:
         old.unlink()
     return str(target)
 
@@ -1163,18 +1252,24 @@ def luu(t):
 def phuc_hoi(t):
     if bang(t).exists() and any(bang(t).iterdir()):
         raise Loi(f"đang có bảng chung {bang(t)}, không phục hồi đè")
-    found = sorted(archive_dir().glob(f"{t.ma}-*.tar.gz"))
-    if not found:
-        raise Loi(f"không có bản lưu nào của {t.ma} trong {archive_dir()}")
     warnings = []
+    found = archives(t, warnings)
     with tempfile.TemporaryDirectory() as tmp:
-        with tarfile.open(found[-1]) as tar:
-            tar.extractall(tmp, **({"filter": "data"} if hasattr(tarfile, "data_filter") else {}))
-        saved = json.loads(read(Path(tmp, "refs.json")))
+        for index, selected in enumerate(found):
+            home = Path(tmp, str(index))
+            try:
+                with tarfile.open(selected) as tar:
+                    tar.extractall(home, **({"filter": "data"} if hasattr(tarfile, "data_filter") else {}))
+                saved = json.loads(read(home / "refs.json"))
+                break
+            except (OSError, EOFError, tarfile.TarError, zlib.error, ValueError) as error:
+                warnings.append(f"CẢNH BÁO: không giải nén được {selected.name}: {error}")
+        else:
+            raise Loi("\n".join([f"không có bản lưu nguyên vẹn của {t.ma} trong {archive_dir()}", *warnings]))
         if saved.get("bo_qua"):
             warnings.append("không có trong bản cất (quá lớn, hoặc liên kết ra ngoài): " + ", ".join(saved["bo_qua"][:10]))
-        if Path(tmp, "nhanh.bundle").is_file():
-            git("bundle", "unbundle", str(Path(tmp, "nhanh.bundle")))
+        if (home / "nhanh.bundle").is_file():
+            git("bundle", "unbundle", str(home / "nhanh.bundle"))
         if not git("rev-parse", "-q", "--verify", "refs/dot/goc", check=False):
             git("update-ref", "refs/dot/goc", saved["goc"])
         for name, sha in saved["nhanh"].items():
@@ -1185,7 +1280,7 @@ def phuc_hoi(t):
                 if not ref(spare):
                     git("branch", spare, sha)
                 warnings.append(f"nhánh {name} đang khác bản lưu: giữ nguyên, bản lưu ở {spare}")
-        shutil.copytree(Path(tmp, "bang"), bang(t), dirs_exist_ok=True, symlinks=True)
+        shutil.copytree(home / "bang", bang(t), dirs_exist_ok=True, symlinks=True)
     # Tin của vòng dở ghi đường dẫn của máy cũ: bỏ đi để `tiep` ghép lại theo chỗ mới.
     for name, state in states(t).items():
         if not state.get("qua"):
@@ -1195,7 +1290,7 @@ def phuc_hoi(t):
         warnings.append(mo(t).split("\n")[0])
     except Loi as error:
         warnings.append(f"chưa dựng được chỗ làm, sửa rồi chạy `mo {t.ma}`: {error}")
-    return "\n".join([f"phục hồi từ {found[-1]}", *warnings])
+    return "\n".join([f"phục hồi từ {selected}", *warnings])
 
 
 def run_check(t):

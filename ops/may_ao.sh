@@ -5,8 +5,14 @@ umask 077
 export ANDROID_HOME=${ANDROID_HOME:-$HOME/Android/Sdk}
 export ANDROID_SDK_ROOT=$ANDROID_HOME
 export PATH=$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH
-export ANDROID_SERIAL=emulator-5580
-state=${PA_STATE:-$HOME/.cache/phoneagent/may-ao}
+# Cùng một máy Pixel6_API35, bật chỉ đọc nên chạy được vài bản song song: PA_MAY=1, 2 hoặc 3.
+may=${PA_MAY:-1}
+[[ $may =~ ^[1-3]$ ]] || { echo "Lỗi: PA_MAY phải là 1, 2 hoặc 3" >&2; exit 1; }
+port=$((5578 + 2 * may))
+export ANDROID_SERIAL=emulator-$port
+hau_to=
+((may == 1)) || hau_to=-$may
+state=${PA_STATE:-$HOME/.cache/phoneagent/may-ao$hau_to}
 evidence=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/_bang-chung
 boot_timeout=${PA_BOOT_TIMEOUT:-300}
 
@@ -91,7 +97,7 @@ save_session() {
 
 launch() {
   local listeners interrupted=0
-  listeners=$(ss -H -ltn 'sport = :5580 or sport = :5581') || die "không kiểm tra được cổng máy ảo"
+  listeners=$(ss -H -ltn "sport = :$port or sport = :$((port + 1))") || die "không kiểm tra được cổng máy ảo"
   [[ -z $listeners ]] || die "$ANDROID_SERIAL đã có máy khác, giữ nguyên máy đó"
   # Khởi động adb khi đã đóng fd 9 để máy chủ không giữ khóa của script.
   timeout 15 adb start-server 9>&- || die "không bật được máy chủ adb"
@@ -99,7 +105,7 @@ launch() {
   trap 'interrupted=129' HUP
   trap 'interrupted=130' INT
   trap 'interrupted=143' TERM
-  setsid emulator -avd Pixel6_API35 -read-only -no-snapshot -port 5580 \
+  setsid emulator -avd Pixel6_API35 -read-only -no-snapshot -port "$port" \
     -no-audio -no-boot-anim -gpu "$gpu" "${options[@]}" \
     >"$state/emulator-$gpu.log" 2>&1 </dev/null 9>&- &
   pid=$!
@@ -228,7 +234,7 @@ if [[ -d $state ]]; then
     read -r pid born current visible phase <"$state/session"
     if running; then
       args=$(tr '\0' ' ' <"/proc/$pid/cmdline")
-      [[ $args == *" -avd Pixel6_API35 "* && $args == *" -read-only "* && $args == *" -port 5580 "* ]] ||
+      [[ $args == *" -avd Pixel6_API35 "* && $args == *" -read-only "* && $args == *" -port $port "* ]] ||
         die "tiến trình lạ, giữ nguyên"
       [[ $phase == ready || $command == bat || $command == tat ]] ||
         die "hồ sơ chưa đặt xong, chạy bat để bật lại hoặc tat để dọn"

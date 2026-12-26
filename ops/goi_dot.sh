@@ -26,8 +26,8 @@ for task in "$@"; do
   de=$(git show "$head:tasks/$task.md")
   grep -q '^write_set:[[:space:]]*\[.*\]' <<<"$de" && grep -q '^nhanh:[[:space:]]*[^[:space:]]' <<<"$de" \
     || fail "đề thiếu write_set hoặc nhanh: $task"
-  grep -qE '^luong_dot:[[:space:]]*["'\'']?(tim|viet|soi|hinh)["'\'']?[[:space:]]*(#.*)?$' <<<"$de" \
-    || fail "đề thiếu luong_dot (tim, viet, soi hoặc hinh): $task"
+  grep -qE '^luong_dot:[[:space:]]*["'\'']?(tim|viet|soi|hinh|phan)["'\'']?[[:space:]]*(#.*)?$' <<<"$de" \
+    || fail "đề thiếu luong_dot (tim, viet, soi, hinh hoặc phan): $task"
   joined+=" $task"
 done
 [[ -z $(git status --porcelain --untracked-files=all) ]] || fail 'cây có thay đổi chưa commit'
