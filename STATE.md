@@ -16,7 +16,7 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 | T-010, T-016 | Nguồn thú nổi, bảng gu | Gemini | Codex | **đạt**, đã gom |
 | T-021 | Sáu hợp đồng chung | Codex | Gemini | **đạt**, đã gom |
 | T-020, T-030 | Khung app, thú nổi | Codex, Sonnet | Gemini | **đạt cả hai**. Còn: hồ sơ máy yếu hỏng kịch bản, đang tìm gốc |
-| T-022 | Danh mục kỹ năng, cổng quyền | Codex | Gemini | đã sửa điểm chặn, 41 test, năm hạt ngẫu nhiên sạch, ở nhánh T-020. **Chờ kiểm lại** |
+| T-022 | Danh mục kỹ năng, cổng quyền | Codex | Gemini, Sonnet | **đạt** |
 | T-038 | Ba con 3D A, B, C | — | Chủ | **chủ loại cả ba**: "nhìn như móc khóa". Giữ xưởng mã và bộ so sánh `art/so-sanh`, đã gộp vào nhánh T-038 |
 | Vẽ rồng | Bộ ảnh rồng con, `art/phac-thao/DUYET.md` | Phiên phụ `ve-rong` | Chủ | **chủ duyệt cả bộ** 13:24, đã ghép vào nhánh T-038 |
 | T-043 | Từ tranh ra khối 3D thô, GPU của PC | Sonnet | Codex | **xong**, `art/khoi-tho/`, đã ghép vào nhánh T-038. Dáng ngồi khớp tranh 91%. Chưa kiểm chéo |
@@ -25,7 +25,8 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 | T-029 | Kho lưu trên máy | Codex | Sonnet | **đạt**, đã ở nhánh T-020. Bốn điểm NÊN trong `tasks/ket-qua/T-029.kiem.md` phải xử **trước khi** nối kho vào cổng quyền |
 | T-041 | Sửa phần nối tiếp của harness | Codex, `task-823917d7` | Gemini | đã nộp, 64 test đạt. Chưa gộp, chưa kiểm chéo |
 | T-042 | Lõi một lượt trò chuyện | Codex | Sonnet | **đạt** ở `506fd1d`, đã ở nhánh T-020 |
-| T-045 | Đường chạy bốn cạnh | Codex | Sonnet | sửa xong, 79 test, 1,2 triệu thao tác ngẫu nhiên sạch. **Đang kiểm lại**, đạt thì thay đường chạy tạm |
+| T-045 | Đường chạy bốn cạnh | Codex | Sonnet | **đạt**, đã gộp vào nhánh T-020. Thay đường chạy tạm trong app sau bản đầu của T-052 |
+| T-044 | Nối kho lưu vào cổng quyền và lõi lượt | Codex `gpt-05` | Gemini hoặc Sonnet | đang làm |
 | **T-052** | Thú thành món trang trí sống trong app thật | Sonnet, nhánh `task/T-052-vat-trang-tri` | Codex | bản đầu cho 22:00, rồi nhận góp ý của T-050 mà lặp |
 | Dot 1 | T-012 (sắp xong) → **T-054** hình nền, tiện ích, màn khóa → T-025 → T-026 | Dot, trực hộp thư | Gemini | chủ đã dán câu trực hộp thư 26/12, khoảng 16:00 |
 | Dot 2 | T-013 (sắp xong) → **T-053** tổ và giao diện app → T-027 → T-028 | Dot, trực hộp thư | Gemini | chủ đã dán, như trên |
