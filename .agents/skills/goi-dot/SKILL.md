@@ -12,30 +12,34 @@ Mỗi Dot là một máy có sáu subagent rất khỏe, hạn mức thoải má
 
 ## Sáu con phải thật sự làm việc với nhau
 
-Bên trong Dot là một phiên chính yếu hơn và sáu subagent rất khỏe. **Subagent không có harness**: không tự nạp `AGENTS.md`, không tự mở skill, không biết năm con kia đang làm gì. Bảo nó "đọc file kia" là trông vào may rủi. Vì vậy mọi luật được **ghép thẳng vào tin nhắn** gửi cho từng con, và một script gác cổng từng vòng.
+Bên trong Dot là một phiên chính yếu hơn và sáu subagent rất khỏe, **hạn mức rất rộng** nên cứ cho nhiều vòng và đào sâu. **Subagent không có harness**: không tự nạp `AGENTS.md`, không tự mở skill, không biết năm con kia đang làm gì. Bảo nó "đọc file kia" là trông vào may rủi. Vì vậy mọi luật được **ghép thẳng vào tin nhắn** gửi cho từng con, và một script gác cổng từng vòng.
 
-| Lớp | File | Ai nhận |
+| Lớp | File trong `references/` | Trả lời câu hỏi |
 |---|---|---|
-| Harness phiên chính | `references/HARNESS_CHINH.md` | Chủ dán cho Dot |
-| Harness subagent | `references/HARNESS_SUB.md`, bản nhắc `HARNESS_NHAC.md` | Từng con, mỗi vòng |
-| Luồng | `references/LUONG_TIM.md`, `LUONG_VIET.md`, `LUONG_SOI.md` | Cắt ra thành thẻ việc cho từng con |
-| Bộ nạp và gác cổng | `ops/dot_harness.py` | Phiên chính của Dot chạy |
+| Phiên chính | `HARNESS_CHINH.md` | Gửi thư cho ai, khi có chuyện thì làm gì. Chủ dán cho Dot |
+| Luật chung của subagent | `HARNESS_SUB.md`, bản ngắn `HARNESS_NHAC.md` | Chạy thế nào, khi nào được dừng, nộp gì |
+| Góc nhìn riêng | `GOC_NHIN.md` | Người này **lo** cái gì, giữ suốt mọi vòng |
+| Cách làm của loại việc | `CACH_TIM.md`, `CACH_VIET.md`, `CACH_SOI.md`, `CACH_HINH.md` | Tìm, viết, soi, dựng hình cho giỏi là thế nào. Quy ước module lõi nằm ở `CACH_VIET.md` |
+| Các vòng | `LUONG_TIM.md`, `LUONG_VIET.md`, `LUONG_SOI.md`, `LUONG_HINH.md` | Vòng này ai **làm** gì, cổng đòi gì |
+| Bộ nạp và gác cổng | `ops/dot_harness.py` | Phiên chính chỉ lặp một lệnh `tiep <mã>` |
 
 **Chọn luồng** ở trường `luong_dot` của đề:
 
 | Luồng | Khi kết quả cần là | Cách sáu con cộng sức |
 |---|---|---|
-| `tim` | Một lựa chọn | Quét sáu mảng → soi chéo vòng tròn → chấm độc lập → bênh và chê → cãi bằng phép thử |
-| `viet` | Mã chạy được | Sáu bản thiết kế bị ép khác hướng → phần khó viết **hai bản rồi thi** → phá theo sáu trục → sửa và nâng |
+| `tim` | Một lựa chọn | Quét sáu mảng → soi chéo → quét lần hai bằng đường khác → chấm độc lập → bênh, chê, rồi đối chất trong điều kiện xấu |
+| `viet` | Mã chạy được | Sáu thiết kế bị ép khác hướng → phần khó viết **hai bản rồi thi** → phá theo sáu trục → sửa, lặp tới khi hết lỗi nặng → một vòng riêng để làm cho hơn hẳn |
 | `soi` | Danh sách lỗi hoặc chỗ thiếu | Săn bằng sáu cách nhìn → người khác phải tái hiện được → săn lần hai ở vùng nóng |
+| `hinh` | Thứ phải **đẹp**: nhân vật, hoạt ảnh | Sáu con khác hẳn nhau → chấm mù, giữ hai → đấu tiếp, còn một → xương → chia động tác → người khác đoán mù, đoán sai là lỗi nặng |
 
-Bốn nguyên tắc giữ cho luồng không rơi về kiểu "một con làm, năm con gật":
+Sáu nguyên tắc giữ cho luồng không rơi về kiểu "một con làm, năm con gật":
 
-1. **Trong một vòng không ai cần bài của người cùng vòng.** Vòng thường luôn đủ sáu việc khác nhau. Việc gộp, ghép, chốt tách ra vòng `c` ngắn cho một người, vì nhét chung thì năm con kia phải đoán bài chưa viết.
-2. **Độc lập trước, trao đổi sau.** Nộp ý mình rồi mới đọc ý người khác. Sáu con cùng model rất dễ hùa theo nhau.
+1. **Trong một vòng không ai cần bài của người cùng vòng.** Việc gộp, ghép, chốt tách ra vòng `c` cho một người.
+2. **Độc lập trước, trao đổi sau.** Sáu con cùng model rất dễ hùa theo nhau.
 3. **Bất đồng được giải bằng phép thử,** không bằng số đông.
-4. **Có cổng đo được.** Thiếu file, thiếu mục, chưa commit, không có lệnh chạy được thì chưa sang vòng sau.
-5. **Cất bản sao sau mỗi vòng.** Máy cloud từng tự dọn thư mục giữa chừng ngày 26/12, sáu con phải dựng lại từ nhật ký.
+4. **Có cổng đo được.** Thiếu mục, thiếu lệnh chạy, thiếu nguồn, chưa commit thì chưa sang vòng sau. Từng con tự chấm bằng `soat` trước khi nộp.
+5. **Có mã ở cuối tin.** Phiên chính lỡ cắt hay tóm tắt tin thì cổng phát hiện, vì mã trong bài nộp không khớp.
+6. **Mỗi con một sổ tay, và cất bản sao sau mỗi vòng.** Con cũ chết thì con mới đọc sổ mà nối tiếp. Máy cloud từng tự dọn thư mục giữa chừng ngày 26/12.
 
 Sửa cách phối hợp thì sửa file `.md`, không sửa script. Mỗi lần nhận bài, xem `TIEN_DO.md` trong gói bằng chứng: vòng nào ít lệnh, ít lời nhắn, bài na ná nhau thì đó là vòng đang yếu, viết lại thẻ việc của vòng đó.
 
@@ -54,7 +58,7 @@ Hai bài Dot từng bị trả về ở dự án trước vì đề không nói 
 
 ## Giao
 
-1. Viết đề theo `giao-viec`. Đặt `provider: dot`, `luong_dot`, `kiem_boi: claude`. Nêu rõ phần nào khó nhất, vì luồng `viet` cho phần đó viết hai bản.
+1. Viết đề theo `giao-viec`. Đặt `provider: dot`, `luong_dot`, `kiem_boi: gemini`. Nêu rõ phần nào khó nhất, vì luồng `viet` cho phần đó viết hai bản. Đề phải tự đủ: chép thẳng số liệu và ví dụ vào đề, vì subagent chỉ chắc chắn đọc cái nằm trong tin.
 2. Rà `.dotbo`: thứ Dot không được thấy đã nằm trong đó chưa. Script chỉ nhận ra thứ giống khóa, **không** biết dữ liệu nào là kín.
 3. Đóng gói một hàng 2–3 việc. Chúng **không được phụ thuộc nhau**, vì mỗi việc là một nhánh riêng từ cùng một gốc. Việc sau cần mã của việc trước thì chờ nhận bài trước rồi gói lượt mới:
 
@@ -77,7 +81,7 @@ Việc chỉ cần tra cứu, không cần repo: dùng skill `nghien-cuu-sau`, c
    Bài vào một worktree riêng, script so danh sách file với `write_set`.
 3. Mở `<mã>-bang-chung.zip`, đọc `TIEN_DO.md` và `THIEU.md`: sáu con có làm thật không, vòng nào bị bỏ qua.
 4. Đưa lên nền mới nhất rồi chạy `check`. Bài của Dot làm trên bản cũ, xanh ở máy Dot chưa chắc xanh ở đây.
-5. Giao kiểm: Sonnet, hoặc Neon. Codex **không** được vì cùng họ GPT.
+5. Giao kiểm: Neon trước, Sonnet khi Neon kín. Codex **không** được vì cùng họ GPT.
 6. Bị trả về: viết đề sửa ngắn, kèm lệnh tái hiện, giao **đúng Dot cũ** nếu chat còn mở, không thì giao Codex.
 
 ## Dot 4

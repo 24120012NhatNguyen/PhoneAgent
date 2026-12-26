@@ -41,6 +41,18 @@ Nhớ nhanh:
 - Việc nặng CPU, tự chứa, không cần máy ảo: ưu tiên Dot để PC còn chỗ.
 - Luôn ghi rõ `model`. Kernel không báo khi gõ sai tên.
 
+## Mỗi nghề một quy trình
+
+Cùng một model, đưa đúng quy trình của nghề thì bài khác hẳn. Nhưng quy trình không thay được công cụ và con mắt: việc phải **đẹp** mà người làm không mở được ảnh ra xem thì giao cho người khác.
+
+| Việc | Người làm phải có | Biết là xong nhờ |
+|---|---|---|
+| Mã lõi | Test chạy được tại chỗ | Lệnh và mã thoát |
+| Chọn công nghệ | Mạng, chỗ chạy thử | Số đo chạy lại được, có người cãi |
+| Màn hình | Chụp ảnh được và xem được ảnh | `giao-dien-dep`, người xem mù |
+| Nhân vật, hoạt ảnh | Blender, kết xuất, xem được ảnh | `dung-thu-3d`, `ve-thu`, đoán mù |
+| Lời thoại | Đọc to lên được, nhiều bản để chọn | Người đọc mù chấm, chủ gật |
+
 ## 5. Viết file đề
 
 Chép `tasks/_MAU.md` thành `tasks/T-NNN.md`, điền đủ. Ba mục hay bị bỏ mà lại cứu bài:

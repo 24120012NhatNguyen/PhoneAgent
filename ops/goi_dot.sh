@@ -14,20 +14,26 @@ root=$(git rev-parse --show-toplevel 2>/dev/null) || fail 'không ở trong repo
 cd "$root"
 head=$(git rev-parse --verify -q 'HEAD^{commit}') || fail 'repo chưa có commit'
 [[ -f .dotbo ]] || fail 'thiếu .dotbo'
+[[ -f ops/dot_harness.py ]] || fail 'thiếu ops/dot_harness.py'
 
 joined=
 for task in "$@"; do
   [[ $task =~ ^T-[0-9]{3}$ ]] || fail "mã task không hợp lệ: $task"
-  [[ ", $joined, " != *", $task, "* ]] || fail "mã task lặp: $task"
+  [[ " $joined " != *" $task "* ]] || fail "mã task lặp: $task"
   git cat-file -e "$head:tasks/$task.md" 2>/dev/null && git diff --quiet HEAD -- "tasks/$task.md" \
     || fail "đề chưa commit: $task"
   # Kiểm sớm: thiếu hai trường này thì tới lúc nhận bài mới vỡ.
   de=$(git show "$head:tasks/$task.md")
   grep -q '^write_set:[[:space:]]*\[.*\]' <<<"$de" && grep -q '^nhanh:[[:space:]]*[^[:space:]]' <<<"$de" \
     || fail "đề thiếu write_set hoặc nhanh: $task"
-  joined+=${joined:+, }$task
+  grep -qE '^luong_dot:[[:space:]]*["'\'']?(tim|viet|soi|hinh)["'\'']?[[:space:]]*(#.*)?$' <<<"$de" \
+    || fail "đề thiếu luong_dot (tim, viet, soi hoặc hinh): $task"
+  joined+=" $task"
 done
 [[ -z $(git status --porcelain --untracked-files=all) ]] || fail 'cây có thay đổi chưa commit'
+
+# In prompt trước khi tạo bất cứ thứ gì: hỏng ở đây thì không để lại gói dở.
+prompt=$(python3 -I ops/dot_harness.py prompt "$dot" "$@") || fail 'không ghép được prompt'
 
 name="${dot}_$(IFS=_; printf '%s' "$*")"
 di="$root/_trao-doi/di"
@@ -44,9 +50,17 @@ import fnmatch, re, subprocess, sys
 head, out = sys.argv[1:]
 KEY = re.compile(
     rb"BEGIN (?:[A-Z]+ )*PRIVATE KEY"
-    rb"|(?i:api[_-]?key|access[_-]?token|secret[_-]?key|password)[\"']?[ \t]*[:=][ \t]*\S"
+    rb"|(?P<ten>(?i:api[_-]?key|access[_-]?token|secret[_-]?key|password)[\"']?[ \t]*(?=[:=][ \t]*\S))"
     rb"|\bAKIA[0-9A-Z]{16}\b|\bgh[pousr]_[A-Za-z0-9]{20,}|\bgithub_pat_\w{22,}"
     rb"|\bAIza[\w-]{35}|\bsk-(?:proj-|ant-|svcacct-)[\w-]{20,}|\bsk-[A-Za-z0-9]{32,}"
+)
+# Sau tên khóa mà chỉ là gán rỗng hay khai báo kiểu Kotlin thì không có gì để lộ.
+RONG = rb"(?:\"\"|''|null\b|None\b)"
+HET = rb"(?=[ \t\r]*(?:[,;)}\]{#\n]|//|$))"
+KIEU = rb"(?:[A-Z]\w*<)?(?:String|CharSequence|CharArray|ByteArray)\??>?\??"
+VO_HAI = re.compile(
+    rb"(?:[:=]|==)[ \t]*" + RONG + HET
+    + rb"|:[ \t]*" + KIEU + rb"(?:[ \t]*=[ \t]*" + RONG + rb")?" + HET
 )
 
 
@@ -83,10 +97,11 @@ for f in shipped:
     size = int(blobs[at:end].split()[2])
     body = blobs[end + 1 : end + 1 + size]
     at = end + 2 + size
-    match = KEY.search(body)
-    if match:
-        # Chỉ in vị trí, không in giá trị.
-        found.append(f"{f}:{body.count(10, 0, match.start()) + 1}")
+    # Xét mọi chỗ khớp: chỗ đầu vô hại không được che chỗ sau.
+    for match in KEY.finditer(body):
+        if match["ten"] is None or not VO_HAI.match(body, match.end()):
+            # Chỉ in vị trí, không in giá trị.
+            found.append(f"{f}:{body.count(10, 0, match.start()) + 1}")
 if found:
     sys.exit("LỖI: cây có thứ giống khóa ở " + ", ".join(found[:10]))
 
@@ -123,7 +138,5 @@ printf '%s\n' "$head" > "$di/$name.goc"
 
 printf 'SHA gốc: %s\n' "$head"
 printf 'File đính kèm: %s\n' "$di/$name.zip"
-printf 'Prompt cho chủ dán là ba dòng cuối:\n\n'
-printf 'Tên Dot: %s\n' "$dot"
-printf 'Mã việc: %s\n' "$joined"
-printf '%s\n' 'Giải nén, rồi đọc `repo/.agents/skills/goi-dot/references/CHUYEN_VIEC.md` và làm đúng theo đó'
+printf 'Prompt cho chủ dán là mọi dòng sau dòng kẻ:\n----------\n'
+printf '%s\n' "$prompt"

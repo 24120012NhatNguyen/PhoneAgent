@@ -14,12 +14,13 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 GOI = ROOT / "ops" / "goi_dot.sh"
 NHAN = ROOT / "ops" / "nhan_dot.sh"
-PROMPT = "Giải nén, rồi đọc `repo/.agents/skills/goi-dot/references/CHUYEN_VIEC.md` và làm đúng theo đó"
+REFS = ".agents/skills/goi-dot/references"
 BRANCH = {"T-012": "task/T-012-test", "T-018": "task/T-018-test"}
 
 
 def de(write_set, branch, check="make check"):
-    return f'---\nwrite_set: {write_set}\nnhanh: {branch}\ncheck: "{check}"\n---\nĐề thử.\n'
+    front = f'---\nluong_dot: viet\nwrite_set: {write_set}\nnhanh: {branch}\ncheck: "{check}"\n---\n'
+    return front + "Đề thử.\n"
 
 
 class Base(unittest.TestCase):
@@ -42,6 +43,9 @@ class Base(unittest.TestCase):
         self.write("protected.txt", "1\n2\n3\n4\n5\n")
         self.write("tasks/T-012.md", de('["allowed.txt", "dir/"]', BRANCH["T-012"]))
         self.write("tasks/T-018.md", de('["dir/"]', BRANCH["T-018"]))
+        (self.repo / "ops").mkdir()
+        shutil.copy(ROOT / "ops" / "dot_harness.py", self.repo / "ops" / "dot_harness.py")
+        shutil.copytree(ROOT / REFS, self.repo / REFS)
         self.commit("nền")
         self.git("branch", "gom/nen")
 
@@ -129,9 +133,12 @@ class GoiTest(Base):
         self.assertNotIn("đã xóa từ lâu".encode(), objects)
         self.assertNotIn("chuyện nội bộ".encode(), objects)
 
-    def test_prompt_dung_ba_dong_va_giu_thu_tu(self):
+    def test_prompt_ghep_tu_harness_va_giu_thu_tu(self):
         out = self.pack("T-018", "T-012", dot="dot-2").stdout
-        self.assertEqual(out.rstrip("\n").split("\n")[-3:], ["Tên Dot: dot-2", "Mã việc: T-018, T-012", PROMPT])
+        prompt = out.split("\n----------\n")[1]
+        self.assertIn("ĐIỀU PHỐI CỦA dot-2", prompt)
+        self.assertLess(prompt.index("T-018 ("), prompt.index("T-012 ("))
+        self.assertNotIn("{{", prompt)
         self.assertTrue((self.repo / "_trao-doi/di/dot-2_T-018_T-012.zip").exists())
 
     def test_cung_dot_goi_lan_hai_duoc_nhung_khong_de_len_goi_cu(self):
@@ -152,6 +159,16 @@ class GoiTest(Base):
         self.assertIn("đề chưa commit", self.pack(check=False).stderr)
         self.write("tasks/T-099.md", de('["x"]', "task/x"))
         self.assertIn("đề chưa commit", self.pack("T-099", check=False).stderr)
+
+    def test_thieu_luong_dot_thi_tu_choi_va_khong_de_lai_gi(self):
+        for text in (de('["x"]', "task/x").replace("luong_dot: viet\n", ""),
+                     de('["x"]', "task/x").replace("luong_dot: viet", "luong_dot: khac")):
+            self.write("tasks/T-012.md", text)
+            self.commit()
+            result = self.pack(check=False)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("thiếu luong_dot", result.stderr)
+            self.assertFalse((self.repo / "_trao-doi").exists())
 
     def test_dotbo_ghi_sai(self):
         self.write(".dotbo", "không-tồn-tại.txt\n")
@@ -204,6 +221,29 @@ class GoiTest(Base):
                 self.assertNotIn(value, result.stdout + result.stderr)
                 self.assertFalse((self.repo / "_trao-doi/di/dot-1_T-012.zip").exists())
 
+    def test_khai_bao_kieu_kotlin_va_gan_rong_khong_bi_chan(self):
+        key, word = "api" + "Key", "pass" + "word"
+        lines = [f"val {key}: String", f"data class A(val {key}: String, val x: Int)",
+                 f"fun f({word}: String?) {{}}", f'val {key}: String = ""', f'{word} = ""', f"{word} = ''",
+                 f"var {word}: CharArray? = null", f"val {key}: Flow<String>", f'if ({word} == "") return',
+                 f'val {key} = ""  // chưa có', f"{word}: String // nhập sau"]
+        self.write("A.kt", "\n".join(lines) + "\n")
+        self.commit()
+        self.pack()
+
+    def test_cho_khop_vo_hai_khong_che_cho_sau(self):
+        key, value = "api" + "Key", "gia-tri-" + "gia-12345"
+        leaks = [f'val x = "s{"k-proj-"}{"A" * 24}"', f'val {key}: String = "{value}"', f'{key} = "{value}"',
+                 f'{key} = "" + "{value}"', f"{key}: StringXyz", f'{key} = """{value}"""']
+        for leak in leaks:
+            with self.subTest(leak[:12]):
+                self.write("Leak.kt", f'val {key}: String\n{key} = ""\n{leak}\n')
+                self.commit(leak)
+                result = self.pack(check=False)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("giống khóa ở Leak.kt:3", result.stderr)
+                self.assertNotIn(value, result.stdout + result.stderr)
+
     def test_ten_class_va_chu_mo_ta_khong_bi_coi_la_khoa(self):
         self.write("web.css", ".sk" + "-circle-fading-dot-loading {}\nkhai báo `secretAccessKey` kiểu String\n")
         self.commit()
@@ -218,7 +258,8 @@ class GoiTest(Base):
     def test_goi_duoc_chinh_repo_nay(self):
         real = self.tmp / "that"
         real.mkdir()
-        for path in filter(None, self.git("ls-files", "-z", cwd=ROOT).split("\0")):
+        listed = self.git("ls-files", "-z", "--cached", "--others", "--exclude-standard", cwd=ROOT)
+        for path in filter(None, listed.split("\0")):
             if not os.path.lexists(ROOT / path):
                 continue
             (real / path).parent.mkdir(parents=True, exist_ok=True)
