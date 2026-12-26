@@ -15,3 +15,5 @@ Vấp chỗ nào thì ghi một dòng. **Cùng một chỗ vấp lần thứ hai
 | 26/12 | Gradle trên Dot báo không tìm thấy plugin | Dot 2, bốn lần thử hỏng | Truyền proxy hiện hành cho Java, dùng kho chứng chỉ hệ thống, cache ngoài thư mục nhà | 1 |
 | 26/12 | Kiểm mãi không xong: mỗi vòng lại có điểm chặn mới, ngày càng hiếm gặp | T-004 vòng hai còn 8 điểm chặn | Luật mới trong `kiem-bai`: CHẶN phải gặp được khi dùng thật, từ vòng hai chỉ xét phần đổi, chặn hai lần thì viết lại đề | 1 |
 | 26/12 | `agy` gõ thẳng trong terminal báo chưa đăng nhập | `agy models` đòi đăng nhập | Gọi qua kernel | 1 |
+| 26/12 | Kernel khởi động lại giữa chừng, hai worker đang chạy chết theo | T-038 bản A và B, `The kernel restarted while this task was live` | File trong worktree của worker còn nguyên: chép ra nhánh, commit, giao người mới "làm nốt". Đề việc dài ghi "lưu file sau mỗi chặng" | 1 |
+| 26/12 | Worker báo xong, `check` xanh, nhưng lệnh mới không chạy được và bài test liên quan bị `skip` | T-009, kernel `task-814be622` | Trước khi nhận: đếm số bài test tăng thêm so với đề, tìm chữ `skip`, tự chạy thử đường chính một lần | 2 |
