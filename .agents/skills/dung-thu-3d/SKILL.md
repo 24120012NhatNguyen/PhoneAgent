@@ -55,7 +55,7 @@ Qua cổng mới đi tiếp. Sửa hình sau khi đã gắn xương tốn gấp 
 | 6 | **Động tác.** Khung chính trước, xem ở dạng bậc thang, đúng dáng rồi mới cho chạy mượt | Bảng chấm ở `ve-thu` mục 5 từ 12/14 |
 | 7 | **Xuất.** `.glb` và dải khung | Mở lại file đã xuất, so từng khung với bản gốc |
 
-Trần khởi đầu, chỉnh lại sau khi đo trên máy: 12.000 tam giác, 48 xương, một ảnh màu 1024, `.glb` 2 MB, động tác ngắn 0,4–3 giây, riêng thở khi đậu lặp 3–4 giây.
+Trần khởi đầu, chỉnh lại sau khi đo trên máy: 25.000 tam giác, 70 xương, ảnh màu, pháp tuyến và độ nhám cỡ 2048, `.glb` 6 MB (nới ngày 26/12 vì bản 12.000 tam giác không có ảnh pháp tuyến nhìn như móc khóa; bản nhỏ ở mép dùng dải khung nên không ảnh hưởng), động tác ngắn 0,4–3 giây, riêng thở khi đậu lặp 3–4 giây.
 
 ## Vòng nhìn và sửa
 
@@ -79,6 +79,9 @@ Tối thiểu 8 vòng cho khối và hình, 5 vòng cho mỗi động tác. Hai 
 - Xem ở tốc độ thật và ở cỡ thật. Đẹp khi quay chậm chưa phải là đẹp.
 
 ## Bẫy
+
+- **Ra móc khóa.** Ghép khối cầu, ống rồi làm mượt thì lần nào cũng ra đồ chơi, dù thêm bao nhiêu chi tiết. Phải có khối cơ, hốc mắt, khe miệng, da có vân. Bảng đối chiếu ở mục "Chất rồng" của `ve-thu`. Kết xuất đất sét xám trước khi tô màu: xám mà đã giống con vật thì mới tô.
+- **Làm động tác quá sớm.** Ba con đầu tốn phần lớn hạn mức vào xương và động tác rồi mới biết chủ không thích dáng. Chủ gật dáng tĩnh và mặt trước, rồi mới gắn đủ xương.
 
 - Hai trục trước sau của Blender và glTF khác nhau. Mở lại `.glb` rồi mới tin.
 - Vật liệu nhiều nút của Blender không sang được glTF. Chỉ dùng màu, ảnh màu, độ nhám, phát sáng.

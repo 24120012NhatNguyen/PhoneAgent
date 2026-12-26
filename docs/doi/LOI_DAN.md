@@ -35,7 +35,7 @@
 | Harness cho Dot | **Càng chi tiết càng tốt.** Subagent của Dot không có giới hạn hạn mức, nên cứ cho nhiều vòng và đào sâu |
 | Việc cho Dot | Soạn đủ hàng việc cho **cả bốn Dot cùng lúc**, không thử một Dot trước |
 | Hình thú | Chủ muốn **nhân vật 3D, hoạt ảnh mượt**, không phải kiểu sticker. Đi tìm skill và vòng lặp để worker dựng được, rồi giao việc luôn. Được phản biện về kỹ thuật |
-| Dáng rồng | Theo chất của phim **Bí kíp luyện rồng**. Lấy tinh thần (dáng mèo lai kỳ nhông, mắt biết nói, cử chỉ như thú cưng), giữ dấu riêng của Rồng mây. **Không dựng lại nhân vật trong phim** vì có bản quyền |
+| Dáng rồng, **bản 26/12 lúc 11:45, thắng mọi mô tả cũ** | Theo hẳn chất con **Răng Sún** trong phim Bí kíp luyện rồng, bản **đen** hoặc bản **trắng**. Biểu cảm cũng học con đó. Ba con A, B, C bị chê **nhìn như móc khóa**: không làm tiếp. Bỏ thân kem, má hồng, chuông, đầu tròn to kiểu thú bông. Vẫn là con rồng riêng của app, không phải bản chép y nguyên: xem mục "Chất rồng" trong skill `ve-thu` |
 | Hình và nhân vật nói chung | **Mượn phim hoạt hình nổi tiếng làm hướng mỹ thuật chính.** Có bản làm sẵn thì lấy về chỉnh, cá nhân hóa, làm đẹp hơn bản gốc. Cách làm hợp pháp: học **phong cách** từ phim nào cũng được, còn lấy **mô hình, xương, hoạt ảnh** thì chỉ từ nguồn CC0 hoặc CC-BY |
 | Quy trình theo nghề | Mỗi loại việc (nhất là thiết kế) có quy trình, skill và harness **riêng của nghề đó** |
 | Dot và Drive | Chủ tải gói lên Drive, Dot **trả bài về Drive**. Agent dùng **kết nối Drive của Claude Code** để đọc và tải trong thư mục PhoneAgent. Chỉ đọc: không sửa, không xóa, không xem chỗ khác |

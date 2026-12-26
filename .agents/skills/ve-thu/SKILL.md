@@ -10,24 +10,35 @@ Thú là lý do người ta giữ app. Mọi tính năng khác có thể ngang a
 
 Rồng mây nhỏ, thích lượm nhặt thứ chủ hay bỏ qua. Tò mò, hơi vụng khi đáp đất, rất nghiêm túc khi giữ lời hẹn. Mỗi động tác phải lộ ra ít nhất một nét đó. Động tác đúng kỹ thuật mà con thú nào làm cũng vậy thì chưa đạt.
 
-Thân kem `#FFFAF0`, sừng xanh ngọc `#146662`, má đào `#FFAE9B`, chuông vàng `#FFCB48`, nét tối `#303344`. Khăn đổi màu theo chủ. Đuôi hình lá và hai tai là dấu nhận diện, giữ rõ ở cỡ nhỏ.
+Hai bộ da: **đen than** `#1B1D24` (lưng) tới `#33363F` (bụng), mắt hổ phách `#E9A23B`; **trắng ngọc trai** `#F2F0EC` tới `#D5D6DA`, mắt xanh ngọc `#2FA79A`. Vân mây và màng cánh ánh ngọc `#146662`. Khăn là đồ mặc thêm, đổi màu theo chủ. Đuôi một chiếc lá, hai tai và cặp sừng nhánh là dấu nhận diện, giữ rõ ở cỡ nhỏ. Màu kem, xanh ngọc, cam của **giao diện app** không đổi.
 
-### Chất rồng: một con thú cưng biết bay, không phải thú bông
+### Chất rồng: một con vật thật, không phải móc khóa
 
-Chủ chọn ngày 26 tháng 12: theo chất của phim Bí kíp luyện rồng. Người ta mê con rồng ở đó vì nó **cư xử như mèo và chó thật**, không phải vì nó tròn trịa.
+Chủ chốt lại ngày 26 tháng 12, 11:45, sau khi xem ba con đầu: theo hẳn chất con Răng Sún trong phim Bí kíp luyện rồng, da **đen** hoặc **trắng**, biểu cảm cũng học con đó. Ba con đầu "nhìn như móc khóa". Mô tả thân kem, má hồng, đeo chuông trong đặc tả **hết hiệu lực**.
 
-| Lấy | Ở Rồng mây thành |
+**Vì sao ba con đầu ra móc khóa, và phải làm ngược lại thế nào:**
+
+| Móc khóa | Con vật thật |
 |---|---|
-| Dáng mèo lai kỳ nhông | Bốn chân, mình thấp và mềm, vai rộng hơn hông, lưng uốn được. Đầu rộng hơi dẹt, mõm ngắn tù, cổ liền vai. Không ngồi thẳng như gấu bông |
-| Mắt là diễn viên chính | Mắt rất to, đặt xa nhau. **Con ngươi co giãn**: khe hẹp khi rình hoặc cảnh giác, tròn to khi thương và tò mò. Mí trên biết ngờ vực |
-| Tai nói thay lời | Hai tai cùng cặp sừng vểnh, cụp, lệch từng bên như tai mèo |
-| Cử chỉ thú cưng | Rình rồi chồm, nghiêng đầu khó hiểu, dụi đầu vào ngón tay, hờn quay lưng, xoay ba vòng rồi mới nằm, bắt chước chủ hụt một nhịp |
-| Sức bay | Đôi cánh nhỏ gập gọn sát lưng, bung ra thì to bất ngờ. Bay có trọng lượng |
-| Da trơn | Mặt mờ, mượt, ít chi tiết. Gai lưng mềm |
+| Đầu tròn to gần bằng thân | Đầu chừng một phần tư chiều dài từ mõm tới gốc đuôi, rộng và dẹt, mõm ngắn tù, có gò mày, gò má, hàm |
+| Thân là quả trứng, chân là ống tròn | Thân dài, thon, ngực sâu, eo thắt. Vai và hông nổi khối, có khuỷu, cổ chân, bàn chân năm ngón bấu được |
+| Các khối cắm vào nhau | Một lớp da liền từ đầu tới đuôi. Cổ chảy vào vai, đuôi thuôn dài chừng bằng thân |
+| Nhựa bóng một màu | Da bò sát lì, vảy mịn nhìn gần mới thấy, lưng đậm hơn bụng, chỗ gấp tối hơn, màng cánh cho sáng xuyên qua |
+| Mắt cúc áo dán lên mặt | Nhãn cầu nằm trong hốc, tròng mắt có vân, con ngươi khe dọc, mí trên mí dưới có bề dày |
+| Miệng là nét vẽ | Khe miệng thật chạy dài tới má, mở ra có lợi, có lưỡi |
+| Đeo chuông, khăn, má hồng để cho dễ thương | Dễ thương nhờ **ánh mắt và cử chỉ**. Trang bị là đồ mặc thêm, mặc định để mình trần |
+| Cánh nhỏ dán sau lưng | Cánh có vai, khuỷu, bốn xương ngón và màng căng. Gập gọn sát sườn, bung ra rộng gấp hai lần rưỡi thân |
 
-**Giữ là của mình:** thân kem ấm, sừng nhánh xanh ngọc, đuôi **một** chiếc lá nguyên, khăn và chuông, má đào, cánh như vạt mây.
+**Mặt biết nói, học cách diễn của phim:** con ngươi khe hẹp khi rình, nở tròn gần kín mắt khi thương hoặc tò mò. Mí trên hạ phẳng khi chán, ngờ vực. Tai và gai sau đầu dựng lên khi nghe, ép sát khi giận hoặc sợ. Nghiêng hẳn đầu khi khó hiểu. Cười gượng bắt chước người, hở lợi. Dụi đầu, hờn quay lưng rồi liếc lại, rình lắc mông rồi chồm, xoay ba vòng mới nằm.
 
-**Không dựng lại nhân vật trong phim.** Không da đen, không mắt xanh lá vàng, không chùm vấu dài sau đầu, không hai vây xòe ở chóp đuôi, không vây đỏ, không dùng tên, hình, tiếng hay mô hình của phim. Người xem mù gọi ra tên một nhân vật có sẵn là lỗi **chặn**: đổi dáng, đừng cãi.
+**Vẫn là con của mình.** App sẽ có lúc đưa cho người khác xem hoặc đưa lên chợ, mà nhân vật trong phim có chủ. Nên học tỉ lệ, chất da, cách diễn, còn hình thì đủ khác để hai con đứng cạnh nhau là thấy hai con:
+- Tai lá có thật như tai mèo rừng, cùng **hai sừng nhánh ngắn** vuốt ra sau. Không phải dãy vấu tròn dài sau đầu.
+- Chóp đuôi là **một** chiếc lá nguyên. Không hai vây xòe, không vây nhân tạo màu đỏ.
+- Mắt **hổ phách** ở con đen, **xanh ngọc** ở con trắng. Không xanh lá vàng.
+- Vân mây chìm màu ngọc chạy dọc sườn và mép cánh, sáng lên khi vui. Đây là dấu riêng của Rồng mây.
+- Không dùng tên, tiếng kêu, ảnh, mô hình rút từ phim hay bản người hâm mộ dựng lại. Không đồ theo ảnh phim.
+
+Người xem mù nói "cùng kiểu với phim đó" là **đạt**. Nói "chính là con đó" thì sửa bốn dấu riêng cho rõ hơn, đừng kéo cả con về lại thú bông.
 
 Trước khi vẽ lần đầu, đọc `docs/san-pham/proposal.md` dòng 97–147 (nhân vật) và 149–185 (giao diện, chuyển động).
 
@@ -45,12 +56,12 @@ Luôn làm **hai hoặc ba phương án khác hẳn nhau** rồi mới chọn. M
 Con thú sống ở cỡ này gần như cả ngày, trên app của người khác.
 
 - **Máy cũ chỉ có 60–80 điểm ảnh thật cho 40 dp.** Đừng thu nhỏ bản lớn. Vẽ riêng bản nhỏ: đầu to hơn (45–55% chiều cao), nét tối từ 1,5 dp, chừa khoảng hở rõ giữa tai, sừng và đuôi để không bết khi xoay.
-- **Tách nền hai lớp.** Thân kem chìm trên trang trắng, nét tối chìm trên video đen. Viền tối khép kín bên trong, thêm một lớp bóng hoặc ánh ấm rất nhẹ bên ngoài.
+- **Tách nền hai lớp.** Con trắng chìm trên trang trắng, con đen chìm trên video đen và nền tối. Viền tối khép kín bên trong, thêm một lớp bóng hoặc ánh ấm rất nhẹ bên ngoài.
 - **Đủ bốn cạnh.** Dựng hai kiểu bám, hé đầu và ôm cả thân, chọn kiểu ít cản tay hơn. Mặt luôn thuận chiều đọc, kể cả cạnh trên. Đừng lật gương máy móc, vì hướng sáng và chuông sẽ nhảy bên.
 - **Hình 40 dp, vùng chạm 48–56 dp**, phần đệm lệch vào trong màn hình để không nuốt cử chỉ Back.
 - **Dịu khi Gọn.** Thở biên độ 1–2 dp, chu kỳ 3–4 giây. Đứng yên rồi thì ngừng vẽ, ngừng lò xo. Người đang đọc báo không được bị kéo mắt sang.
 - **Liếc là kịp.** Báo xong, báo lỗi, đang nghe phải có khung giữ rõ 150–250 ms sau cú bật.
-- **Màu khăn khó.** Khăn do chủ nhặt có thể trùng thân kem hoặc nét tối. Kẹp độ sáng của khăn trên thú, và luôn thử ba khăn: kem nhạt, vàng chanh, đen than.
+- **Màu khăn khó.** Khăn do chủ nhặt có thể trùng da đen hoặc da trắng. Kẹp độ sáng của khăn trên thú, và luôn thử ba khăn: kem nhạt, vàng chanh, đen than.
 - Không đặt chữ lên mặt thú. Chế độ giảm chuyển động thay nhảy, lắc và hạt bằng đổi biểu cảm tĩnh, có nút thay cho giữ và kéo.
 
 ## 2. Chuyển động có trọng lượng
