@@ -2,7 +2,7 @@
 
 Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịch sử nằm trong git.
 
-- **Cập nhật:** 26/12/2026, 17:28
+- **Cập nhật:** 26/12/2026, 20:10. **ĐANG TẠM NGỪNG** theo lời chủ, chờ tái cấu trúc cách làm việc. Không giao việc mới
 - **Mốc đang mở:** A. Đợt nền đã vào `main` ngày 26/12 (PR 1)
 - **Mốc đã duyệt:** A, B, C
 - **Nhánh gom đang mở:** `gom/A-01`
@@ -20,19 +20,19 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 | T-038 | Ba con 3D A, B, C | — | Chủ | **chủ loại cả ba**: "nhìn như móc khóa". Giữ xưởng mã và bộ so sánh `art/so-sanh`, đã gộp vào nhánh T-038 |
 | Vẽ rồng | Bộ ảnh rồng con, `art/phac-thao/DUYET.md` | Phiên phụ `ve-rong` | Chủ | **chủ duyệt cả bộ** 13:24, đã ghép vào nhánh T-038 |
 | T-043 | Từ tranh ra khối 3D thô, GPU của PC | Sonnet | Codex | **xong**, `art/khoi-tho/`, đã ghép vào nhánh T-038. Dáng ngồi khớp tranh 91%. Chưa kiểm chéo |
-| T-046 | Chiếu tranh lên khối: mắt, da, màu | Sonnet, nhánh `task/T-043-tranh-ra-khoi` | Codex | **khối đứng đã sạch, đúng tranh**, đã ghép vào nhánh T-038. Đang sửa nốt mép cánh con đen |
-| T-039 | Lưới sạch, xương, dáng cho rồng con | Codex `gpt-01` | Gemini | giao lượt hai 17:28, nền là `rong-dung-34.glb` |
+| T-046 | Chiếu tranh lên khối: mắt, da, màu | Sonnet | chưa | xong, `task/T-043-tranh-ra-khoi` @ `e31117a`, rất giống tranh. Bản cuối chưa ghép vào nhánh T-038 |
+| T-039 | Lưới sạch, xương, dáng cho rồng con | Codex | chưa | nộp, `betterapp/worker-task-aa47178c` @ `95c8c78`, chưa gộp. 41 xương, 24.086 tam giác, 25 vòng. Cử động được, nhưng da xám hơn tranh, dáng ngồi và bám mép còn lệch |
 | T-029 | Kho lưu trên máy | Codex | Sonnet | **đạt**, đã ở nhánh T-020. Bốn điểm NÊN trong `tasks/ket-qua/T-029.kiem.md` phải xử **trước khi** nối kho vào cổng quyền |
 | T-041 | Sửa phần nối tiếp của harness | Codex, `task-823917d7` | Gemini | đã nộp, 64 test đạt. Chưa gộp, chưa kiểm chéo |
 | T-042 | Lõi một lượt trò chuyện | Codex | Sonnet | **đạt** ở `506fd1d`, đã ở nhánh T-020 |
 | T-045 | Đường chạy bốn cạnh | Codex | Sonnet | **đạt**, đã gộp vào nhánh T-020. Thay đường chạy tạm trong app sau bản đầu của T-052 |
-| T-044 | Nối kho lưu vào cổng quyền và lõi lượt | Codex `gpt-04` | Sonnet | **block** hai điểm: thẻ kẹt "chưa rõ" khi đóng bảng lúc đang đặt lịch, và khi thẻ lệch phiên bản với sổ. Đang trả lại người viết |
-| **T-052** | Thú thành món trang trí sống trong app thật | Sonnet, nhánh `task/T-052-vat-trang-tri` | Codex | màn Tổ mới rất đẹp, thú ngoài màn chính còn một dáng ôm mép. Đang lặp |
-| Dot 1 | T-012 (V5c lượt 3) → **T-054** hình nền, tiện ích, màn khóa → T-025 → T-026 | Dot, trực hộp thư | Gemini | còn làm nốt T-012 |
-| Dot 2 | T-013 (sắp xong) → **T-053** tổ và giao diện app → T-027 → T-028 | Dot, trực hộp thư | Gemini | chủ đã dán, như trên |
-| Dot 3 | **T-050** phản biện trải nghiệm thú → T-014 → T-036 | Dot, trực hộp thư | Gemini | qua V1c lúc 16:46. Đã nhắn xin bản chữ và `T-050-LAM-NGAY.md` |
-| Dot 4 | **T-051** bộ não và sân khấu của thú → T-035 → T-037 | Dot, trực hộp thư | Gemini | **đang chạy**, vòng V1 lúc 16:14 |
-| Dot PC (cloud) | T-034 (V6c, sắp xong) → **T-055** diễn xuất, âm, rung → T-015 | Dot, trực hộp thư | Gemini | đang chạy |
+| T-044 | Nối kho lưu vào cổng quyền và lõi lượt | Codex | chưa kiểm lại | sửa xong hai điểm chặn, `betterapp/worker-task-d9eb83c0` @ `ef2fd84`, `make test` thoát 0, 780 lần giết tiến trình sạch. Chưa gộp |
+| **T-052** | Thú thành món trang trí sống trong app thật | Sonnet | chưa | dừng giữa chừng. Bản chạy được cuối: `0492109` (15/15 ca, bản gọn). Bản dở chưa thử: `8fefd55`. Màn Tổ đẹp; thú ngoài màn chính còn chìm, che nút |
+| Dot 1 | T-012 (V8c, sắp nộp) → T-054 → T-025 → T-026 | Dot, trực hộp thư | — | vẫn tự chạy trên cloud |
+| Dot 2 | T-013 **đã nộp 19:21, chưa nhận** → T-053 (V0c) → T-027 → T-028 | Dot, trực hộp thư | — | vẫn tự chạy |
+| Dot 3 | T-050 (V3, lượt lặp thứ hai) → T-014 → T-036 | Dot, trực hộp thư | — | vẫn tự chạy |
+| Dot 4 | T-051 (V6c) → T-035 → T-037 | Dot, trực hộp thư | — | vẫn tự chạy |
+| Dot PC (cloud) | T-034 (V6, lượt ba) → T-055 → T-015 | Dot, trực hộp thư | — | vẫn tự chạy |
 
 ## Tiếp theo
 

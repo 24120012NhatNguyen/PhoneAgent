@@ -39,6 +39,7 @@
 | **Hình rồng đã duyệt** | 26/12 lúc 13:24 chủ duyệt cả bộ ảnh ở `art/phac-thao/vong-2/`, được dựng 3D. Lời chủ và số đo ở `art/phac-thao/DUYET.md`. Rồng con phải mập, chắc, không "còi xương" |
 | **Trải nghiệm thú trên màn hình** | 26/12, 15:35. Bản hiện tại "quá cũ kỹ, trông giống hộp chat Messenger thời 2015". Phải lột xác: hiện đại, sinh động, mượt, có chiều sâu. Không còn cảm giác bong bóng chat dán ở mép |
 | **Cách điều subagent** | 26/12, 15:35. Cấm chạy một lượt rồi trả bài thô. Mọi việc lớn phải có **harness và vòng lặp**: làm → tự kiểm và soi chéo theo tiêu chí → phản hồi → làm lại, tới khi dùng được thật. Dot có hạn mức vô hạn nên giao thật nặng, không để rảnh. Chủ không muốn nhắc lại điều này |
+| **Tái cấu trúc cách làm việc** | 26/12, 20:05. Chủ cho **tạm ngừng mọi việc**, mở phiên mới để bàn lại cách làm việc. Chưa chốt cách mới thì không giao việc, không bật lại lịch tự động |
 | **Không duyệt giữa chừng** | 26/12, 15:45. Mọi thứ chạy theo **vòng lặp tự động**, chủ chỉ xem bản tối ưu nhất. Có một trình bày, đề xuất hay sản phẩm là máy **tự gửi lên Dot** cho sáu subagent phản biện, góp ý về thì làm lại. Token không phải giới hạn, đừng đặt trần giờ khắt khe |
 | **Đích phải thuyết phục** | Chính **chủ và GenZ**, phải thuyết phục được chủ hết. Không rải ra nhiều lứa tuổi |
 | **Giữ chân khi không có LLM** | Bằng **giao diện đẹp mắt** và con thú **thú vị như một món trang trí, một vật thiết kế**. Trò chơi chỉ là gia vị. So với app, game đẹp nhất đang được mê. Harness và đồ nghề theo chuẩn designer quốc tế |
