@@ -2,7 +2,7 @@
 
 Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịch sử nằm trong git.
 
-- **Cập nhật:** 26/12/2026, 11:25
+- **Cập nhật:** 26/12/2026, 11:55
 - **Mốc đang mở:** A. Đợt nền đã vào `main` ngày 26/12 (PR 1)
 - **Mốc đã duyệt:** A, B, C
 - **Nhánh gom đang mở:** `gom/A-01`
@@ -12,23 +12,29 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 
 | Mã | Việc | Người viết | Người kiểm | Trạng thái |
 |---|---|---|---|---|
-| T-009 | Bộ nạp harness cho Dot, một lệnh `tiep` | Claude | Codex | **đạt** ở `872b7d0`, đã gom. Phần nối tiếp sang máy mới và đề T-037 bản cuối **chưa kiểm chéo** |
+| T-009 | Bộ nạp harness cho Dot | Claude | Codex | đạt ở `872b7d0`. Phần nối tiếp sang máy mới: **block**, hai lỗi, `tasks/ket-qua/T-009-noi-tiep.kiem.md`. Có câu dán để tránh, Dot đang chạy không bị ảnh hưởng. Đề T-037: **đạt** |
 | T-010, T-016 | Nguồn thú nổi, bảng gu | Gemini | Codex | **đạt**, đã gom |
 | T-021 | Sáu hợp đồng chung | Codex | Gemini | **đạt**, đã gom |
-| T-020 | Khung app và khung lõi | Codex `gpt-05` | Gemini, chạy máy ảo | đã nộp lại `task-feb1d5a6`, chờ kiểm, nhánh `task/T-020-khung-app` |
-| T-022 | Danh mục kỹ năng, cổng quyền | Codex `gpt-02` | Gemini | đã nộp `task-810a15cf`, chờ kiểm |
-| T-038 | Dựng thử thú 3D, nhánh `task/T-038-thu-3d` | A, B xong. C (hướng chủ chọn) dở, `gpt-03` hết tín dụng | Người xem mù, chủ | C đã cất ở `b28e36d`, cần người làm nốt động tác |
-| Dot 1 | T-012 → T-025 → T-026 | Dot | Gemini | chủ đã giao, chờ kết quả trên Drive |
+| T-020 | Khung app và khung lõi | Codex | Gemini | đã gộp. Phiên chính cài và mở thử debug, release trên máy ảo: chạy được, không sập. **Chưa có phiếu kiểm chéo**, Gemini cạn tới 15:15 |
+| T-022 | Danh mục kỹ năng, cổng quyền | Codex | Gemini | đã gộp vào nhánh T-020, **chưa kiểm chéo**, chờ 15:15 |
+| T-038 | Ba con 3D A, B, C | — | Chủ | **chủ loại cả ba**: "nhìn như móc khóa". Bản C dừng. Giữ xưởng mã và bộ so sánh `task-2a3fd577` |
+| Vẽ rồng | Tranh rồng đen, trắng cho chủ duyệt, `art/phac-thao/` | Phiên phụ `ve-rong` | Chủ | đang vẽ vòng 1 |
+| T-039 | Dựng 3D con đã duyệt | chưa giao | Gemini | **khóa** tới khi chủ ưng tranh |
+| T-029 | Kho lưu trên máy | Codex `gpt-04`, `task-f75146e6` | Gemini | đang làm |
+| T-030 | Thú nổi, bám mép, hất, bắt | Codex `gpt-01`, `task-833e27aa` | Gemini, chạy máy ảo | đang làm, dùng tạm hình con A |
+| Dot 1 | T-012 → T-025 → T-026 | Dot | Gemini | đang chạy, có bản cất tới 11:40, chưa nộp |
 | Dot 2 | T-013 → T-027 → T-028 | Dot | Gemini | như trên |
 | Dot 3 | T-023 → T-014 → T-036 | Dot | Gemini | như trên |
-| Dot 4 | T-037 (thú 3D) → T-035 | Dot | Gemini | như trên |
+| Dot 4 | T-037 (thú 3D) → T-035 | Dot | Gemini | cần chủ dán câu chuyển sang T-035 trước, vì T-037 đang dựng theo dáng đã bị loại |
 | Dot PC (cloud) | T-034 → T-015 | Dot | Gemini | như trên |
 
 ## Tiếp theo
 
-1. T-038 bản C xong thì gửi chủ xem, rồi giao T-011 (so bốn cách vẽ trên máy ảo) bằng con đó.
-2. T-020 nộp lại thì giao Gemini chạy trên máy ảo, đạt thì gom. T-022 nộp thì giao Gemini kiểm. Rồi viết đề T-030 (thú nổi).
-3. Nhận bài Dot bằng `ops/nhan_dot.sh`, giao Gemini kiểm.
+1. Chủ ưng tranh ở phiên `ve-rong` → viết lại T-039 theo ảnh duyệt, giao hai đường nền và tạc, rồi T-011, rồi Dot 4 làm lại T-037.
+2. 15:19 Gemini có lại hạn mức: kiểm T-020 và T-022, rồi T-029, T-030. Tuần của Gemini còn ít tới 12:02 ngày 27/12, ưu tiên T-022.
+3. T-030 nộp thì phiên chính chạy `ops/tests/test_thu_noi.sh` trên máy ảo và quay clip gửi chủ.
+4. Nhận bài Dot bằng `ops/nhan_dot.sh`, giao Gemini kiểm.
+5. Sửa hai lỗi nối tiếp trong `ops/dot_harness.py` trước khi đóng gói Dot đợt sau.
 
 ## Nợ nhỏ
 
@@ -37,5 +43,6 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 ## Đang chờ chủ
 
 - Trí nhớ Dot: đã xin 3 ngày, cần nhất cho Dot 4.
-- Xem ba phác `docs/gu/huong-1..3.svg` và hai con 3D khi có.
+- Duyệt tranh rồng ở phiên phụ.
+- Dán câu chuyển việc cho Dot 4.
 - Mua máy Android cũ, tốt nhất trước 02/01.
