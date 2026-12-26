@@ -28,7 +28,7 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 | T-030 | Thú nổi, bám mép, hất, bắt | Codex | Gemini | bản sửa đã ở nhánh T-020: hết mất thú sau mở khóa, bám sát mép (thử tay). Kịch bản đo còn chập chờn, Sonnet đang tìm gốc ở nhánh `task/T-030-kich-ban` |
 | Dot 1 | T-012 → T-025 → T-026 | Dot | Gemini | đang chạy, có bản cất tới 11:40, chưa nộp |
 | Dot 2 | T-013 → T-027 → T-028 | Dot | Gemini | như trên |
-| Dot 3 | ~~T-023~~ → T-014 → T-036 | Dot | Gemini | nộp T-023 lúc 13:38 nhưng **chưa từng biên dịch** vì máy đó không tải được Gradle. Chủ cần dán câu chữa. Từ 13:38 chưa thấy bản cất mới |
+| Dot 3 | ~~T-023~~ → T-014 → T-036 | Dot | Gemini | chủ đã dán câu chữa máy (tải Gradle từ GitHub) khoảng 15:00. Thấy bản cất T-014 mới trên Drive thì tìm `BUILD SUCCESSFUL` để chắc nó biên dịch thật |
 | Dot 4 | T-035 → T-037 (thú 3D) | Dot | Gemini | chủ đã dán câu chuyển việc trưa 26/12: cất T-037, làm T-035 trước. T-037 chờ tranh chủ duyệt, **không nhận** bài T-037 theo dáng cũ |
 | Dot PC (cloud) | T-034 → T-015 | Dot | Gemini | như trên |
 
