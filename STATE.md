@@ -20,7 +20,8 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 | T-038 | Ba con 3D A, B, C | — | Chủ | **chủ loại cả ba**: "nhìn như móc khóa". Bản C dừng. Giữ xưởng mã và bộ so sánh `task-2a3fd577` |
 | Vẽ rồng | Tranh rồng đen, trắng cho chủ duyệt, `art/phac-thao/` | Phiên phụ `ve-rong` | Chủ | đang vẽ vòng 1 |
 | T-039 | Dựng 3D con đã duyệt | chưa giao | Gemini | **khóa** tới khi chủ ưng tranh |
-| T-029 | Kho lưu trên máy | Codex `gpt-04`, `task-f75146e6` | Gemini | đang làm |
+| T-029 | Kho lưu trên máy | Codex, `task-f75146e6` | Gemini | đã nộp, 14 test đạt, 909 điểm cắt. Chưa gộp, chưa kiểm chéo |
+| T-041 | Sửa phần nối tiếp của harness | Codex `gpt-02` | Gemini | đang làm |
 | T-030 | Thú nổi, bám mép, hất, bắt | Codex `gpt-01`, `task-833e27aa` | Gemini, chạy máy ảo | đang làm, dùng tạm hình con A |
 | Dot 1 | T-012 → T-025 → T-026 | Dot | Gemini | đang chạy, có bản cất tới 11:40, chưa nộp |
 | Dot 2 | T-013 → T-027 → T-028 | Dot | Gemini | như trên |
