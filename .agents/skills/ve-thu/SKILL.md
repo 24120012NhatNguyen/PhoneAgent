@@ -12,6 +12,23 @@ Rồng mây nhỏ, thích lượm nhặt thứ chủ hay bỏ qua. Tò mò, hơi
 
 Thân kem `#FFFAF0`, sừng xanh ngọc `#146662`, má đào `#FFAE9B`, chuông vàng `#FFCB48`, nét tối `#303344`. Khăn đổi màu theo chủ. Đuôi hình lá và hai tai là dấu nhận diện, giữ rõ ở cỡ nhỏ.
 
+### Chất rồng: một con thú cưng biết bay, không phải thú bông
+
+Chủ chọn ngày 26 tháng 12: theo chất của phim Bí kíp luyện rồng. Người ta mê con rồng ở đó vì nó **cư xử như mèo và chó thật**, không phải vì nó tròn trịa.
+
+| Lấy | Ở Rồng mây thành |
+|---|---|
+| Dáng mèo lai kỳ nhông | Bốn chân, mình thấp và mềm, vai rộng hơn hông, lưng uốn được. Đầu rộng hơi dẹt, mõm ngắn tù, cổ liền vai. Không ngồi thẳng như gấu bông |
+| Mắt là diễn viên chính | Mắt rất to, đặt xa nhau. **Con ngươi co giãn**: khe hẹp khi rình hoặc cảnh giác, tròn to khi thương và tò mò. Mí trên biết ngờ vực |
+| Tai nói thay lời | Hai tai cùng cặp sừng vểnh, cụp, lệch từng bên như tai mèo |
+| Cử chỉ thú cưng | Rình rồi chồm, nghiêng đầu khó hiểu, dụi đầu vào ngón tay, hờn quay lưng, xoay ba vòng rồi mới nằm, bắt chước chủ hụt một nhịp |
+| Sức bay | Đôi cánh nhỏ gập gọn sát lưng, bung ra thì to bất ngờ. Bay có trọng lượng |
+| Da trơn | Mặt mờ, mượt, ít chi tiết. Gai lưng mềm |
+
+**Giữ là của mình:** thân kem ấm, sừng nhánh xanh ngọc, đuôi **một** chiếc lá nguyên, khăn và chuông, má đào, cánh như vạt mây.
+
+**Không dựng lại nhân vật trong phim.** Không da đen, không mắt xanh lá vàng, không chùm vấu dài sau đầu, không hai vây xòe ở chóp đuôi, không vây đỏ, không dùng tên, hình, tiếng hay mô hình của phim. Người xem mù gọi ra tên một nhân vật có sẵn là lỗi **chặn**: đổi dáng, đừng cãi.
+
 Trước khi vẽ lần đầu, đọc `docs/san-pham/proposal.md` dòng 97–147 (nhân vật) và 149–185 (giao diện, chuyển động).
 
 ## 1. Bóng trước, chi tiết sau

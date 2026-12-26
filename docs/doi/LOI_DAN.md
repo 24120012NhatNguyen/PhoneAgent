@@ -35,6 +35,7 @@
 | Harness cho Dot | **Càng chi tiết càng tốt.** Subagent của Dot không có giới hạn hạn mức, nên cứ cho nhiều vòng và đào sâu |
 | Việc cho Dot | Soạn đủ hàng việc cho **cả bốn Dot cùng lúc**, không thử một Dot trước |
 | Hình thú | Chủ muốn **nhân vật 3D, hoạt ảnh mượt**, không phải kiểu sticker. Đi tìm skill và vòng lặp để worker dựng được, rồi giao việc luôn. Được phản biện về kỹ thuật |
+| Dáng rồng | Theo chất của phim **Bí kíp luyện rồng**. Lấy tinh thần (dáng mèo lai kỳ nhông, mắt biết nói, cử chỉ như thú cưng), giữ dấu riêng của Rồng mây. **Không dựng lại nhân vật trong phim** vì có bản quyền |
 | Quy trình theo nghề | Mỗi loại việc (nhất là thiết kế) có quy trình, skill và harness **riêng của nghề đó** |
 | Dot và Drive | Chủ tải gói lên Drive, Dot **trả bài về Drive** |
 | Dot PC | Không dùng ở PC nữa, cho chạy cloud như Dot thường |

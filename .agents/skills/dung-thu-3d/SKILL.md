@@ -6,7 +6,7 @@ description: Dùng khi dựng, sửa, gắn xương, làm hoạt ảnh hay xuấ
 
 Agent viết mã Blender giỏi hơn nhiều so với nặn hình đẹp. Vì vậy cả quy trình xoay quanh một vòng: **dựng → kết xuất → mở ảnh ra nhìn → sửa hai chỗ tệ nhất**. Bỏ bước nhìn thì mười vòng cũng chỉ ra mười con xấu khác nhau.
 
-Đây là cách làm ra hình. Con thú là ai, động tác thế nào, chấm ra sao thì vẫn theo `ve-thu`. **Bản đầu, viết 26/12 trước khi có kết quả thử.** Xong T-037, T-038 thì sửa lại theo điều đã thấy.
+Đây là cách làm ra hình. Con thú là ai, động tác thế nào, chấm ra sao thì vẫn theo `ve-thu`, nhất là mục "Chất rồng". Đã chạy thật một lần ở T-038 bản A: khoảng 35 phút từ con số không tới con rồng có 25 xương, ba động tác, `.glb` 568 KB.
 
 ## Một nguồn, hai đầu ra
 
@@ -38,7 +38,7 @@ Qua cổng mới đi tiếp. Sửa hình sau khi đã gắn xương tốn gấp 
 | 6 | **Động tác.** Khung chính trước, xem ở dạng bậc thang, đúng dáng rồi mới cho chạy mượt | Bảng chấm ở `ve-thu` mục 5 từ 12/14 |
 | 7 | **Xuất.** `.glb` và dải khung | Mở lại file đã xuất, so từng khung với bản gốc |
 
-Trần khởi đầu, chỉnh lại sau khi đo trên máy: 12.000 tam giác, 48 xương, một ảnh màu 1024, `.glb` 2 MB, mỗi động tác 0,4–3 giây.
+Trần khởi đầu, chỉnh lại sau khi đo trên máy: 12.000 tam giác, 48 xương, một ảnh màu 1024, `.glb` 2 MB, động tác ngắn 0,4–3 giây, riêng thở khi đậu lặp 3–4 giây.
 
 ## Vòng nhìn và sửa
 
@@ -54,7 +54,8 @@ Tối thiểu 8 vòng cho khối và hình, 5 vòng cho mỗi động tác. Hai 
 ## Mượt nghĩa là gì, đo thế nào
 
 - **Vòng lặp kín:** khung đầu và khung cuối trùng tư thế **và** trùng vận tốc. Trùng mỗi tư thế thì vẫn khựng.
-- **Không trượt chân:** chân đang bám thì vị trí trong không gian đứng yên. In quãng trượt ra số.
+- **Không trượt chân:** đánh dấu từng khoảng bám, đo cả điểm neo lẫn vành đế của bốn chân trong cùng hệ tọa độ, báo số lớn nhất trước khi xuất và sau khi mở lại.
+- **Thở phải thấy được:** đo độ nâng tâm hai mắt trên ô 40 dp, giữ trong 1–2 dp. Bản đầu chỉ nhích 1 dp nên nhìn như đứng yên.
 - **Trễ theo:** đuôi, tai, khăn đến sau thân, mỗi phần một nhịp. Trong app thì tính bằng lò xo, đừng nướng cứng vào động tác, để bị bắt giữa đường vẫn tự nối.
 - **Cung:** vẽ vết đầu mũi và chóp đuôi qua các khung. Đường gãy là chuyển động cứng.
 - **Lấy đà và nghỉ:** động tác nào cũng có khung chuẩn bị và khung giữ. Mượt mà đều đều thì vẫn vô hồn.
@@ -67,4 +68,6 @@ Tối thiểu 8 vòng cho khối và hình, 5 vòng cho mỗi động tác. Hai 
 - Bộ xử lý hình (khử góc, gộp, chia nhỏ) phải áp vào lưới trước khi xuất, trừ phần xương.
 - Chia nhỏ lưới cho mượt rồi quên trần tam giác.
 - Sinh mô hình từ ảnh bằng AI cho dáng nhanh nhưng lưới bẩn, khó gắn xương, giấy phép model phải xem riêng. Dùng để **tham khảo dáng**, hoặc phải dựng lưới lại.
+- Dải khung bị cắt mất chóp sừng hay chóp lá: chiếu lưới của mọi khung vào ô trước khi kết xuất, chừa lề cho cả viền.
+- Viền gãy góc như đồ chơi rẻ tiền: dồn mặt lưới vào mép cong nhìn thấy, bớt ở chỗ áp thân. Đếm tam giác trong `.glb` sau khi xuất.
 - Nhìn bản lớn thấy đẹp rồi quên bản 40 px. Con thú sống ở 40 px.
