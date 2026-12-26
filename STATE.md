@@ -2,7 +2,7 @@
 
 Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịch sử nằm trong git.
 
-- **Cập nhật:** 26/12/2026, 10:30
+- **Cập nhật:** 26/12/2026, 10:35
 - **Mốc đang mở:** A. Đợt nền đã vào `main` ngày 26/12 (PR 1)
 - **Mốc đã duyệt:** A, B, C
 - **Nhánh gom đang mở:** `gom/A-01`
@@ -14,7 +14,7 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 |---|---|---|---|---|
 | T-009 | Bộ nạp harness cho Dot, một lệnh `tiep` | Claude | Codex | **đạt** ở `872b7d0`, đã gom |
 | T-010, T-016 | Nguồn thú nổi, bảng gu | Gemini | Codex | **đạt**, đã gom |
-| T-021 | Sáu hợp đồng chung | Codex | Gemini | đã sửa bảy điểm, đang kiểm lại `task-a327150a`, nhánh `task/T-021-hop-dong` |
+| T-021 | Sáu hợp đồng chung | Codex | Gemini | **đạt**, đã gom |
 | T-020 | Khung app và khung lõi | Codex `gpt-05` | Gemini | đang làm `task-3f881848`, nhánh `task/T-020-khung-app` |
 | T-038 | Dựng thử thú 3D, hai bản thi nhau, nhánh `task/T-038-thu-3d` | A Codex `task-a63bb0d1`, B Neon `task-a3ea8dba` | Người xem mù, chủ | bản A đã có hình và ba động tác, đang trau chuốt. Bản B ở vòng 5 |
 | Dot 1 | T-012 → T-025 → T-026 | Dot | Gemini | gói sẵn, **chờ chủ dán** |
@@ -25,7 +25,7 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 ## Tiếp theo
 
 1. T-038 xong thì ghép clip hai con cho chủ xem, sửa skill `dung-thu-3d` theo điều rút ra, rồi giao T-011 (so bốn cách vẽ trên máy ảo).
-2. T-020 xong thì chạy trên máy ảo, rồi giao T-030 (thú nổi) và T-022 (danh mục kỹ năng).
+2. T-020 xong thì chạy trên máy ảo, giao **T-022** (đề đã sẵn, Codex `gpt-02`), rồi viết đề T-030 (thú nổi).
 3. Nhận bài Dot bằng `ops/nhan_dot.sh`, giao Gemini kiểm.
 
 ## Nợ nhỏ
