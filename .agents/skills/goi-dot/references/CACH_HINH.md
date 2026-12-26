@@ -25,4 +25,6 @@ Việc này trả ra **thứ người ta nhìn vào là thích**, dựng lại �
 
 **Xuất ra máy.** Trục của Blender và glTF khác nhau: mở lại `.glb` rồi mới tin. Vật liệu nhiều nút không sang được, chỉ dùng màu, ảnh màu, độ nhám, phát sáng. Áp mọi bộ xử lý hình vào lưới trước khi xuất, trừ xương. Kiểm bằng `gltf-validator` của Khronos.
 
-**Quyền.** Không chép dáng của nhân vật có sẵn. Mô hình, chất liệu, chuyển động lấy từ ngoài phải là CC0 hoặc MIT, và chỉ để học cách làm. Sinh mô hình từ ảnh bằng AI thì xem giấy phép của **trọng số**, và phải dựng lưới lại.
+**Lấy nền có sẵn, được khuyến khích.** Mô hình, xương, hoạt ảnh có giấy phép **CC0 hoặc CC-BY** thì lấy về sửa sâu, cá nhân hóa, làm đẹp hơn bản gốc. Tải từ trang gốc, ghi link, SHA-256, đúng câu ghi công tác giả đòi. Kết quả đặt cạnh bản gốc phải thấy là hai con khác nhau.
+
+**Quyền.** Phong cách của phim nổi tiếng thì học thoải mái: tỉ lệ, ánh sáng, nhịp diễn. Nhưng không dựng lại **nhân vật** của phim, không dùng mô hình rút từ phim hay game, không dùng bản người hâm mộ dựng lại nhân vật có bản quyền dù họ gắn nhãn CC. Bỏ nguồn phi thương mại (NC) và cấm sửa (ND). Sinh mô hình từ ảnh bằng AI thì xem giấy phép của **trọng số**, và phải dựng lưới lại.

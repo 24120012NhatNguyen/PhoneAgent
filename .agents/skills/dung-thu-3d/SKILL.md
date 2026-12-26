@@ -24,6 +24,23 @@ Cùng một file Blender sinh ra cả hai nên hai nơi luôn là một con. Có
 - **Mã là nguồn.** Mọi thứ dựng lại được từ các tệp `.py` có tham số ở đầu. File `.blend` chỉ là kết quả, không đưa vào git.
 - Kiểm file: `gltf-validator` của Khronos. Ghép dải khung: `ffmpeg`, Pillow.
 
+## Lấy bản có sẵn về làm nền
+
+Chủ muốn thế, và đỡ rất nhiều công: có nền tốt thì dồn sức vào cái riêng và cái đẹp.
+
+| Được | Không |
+|---|---|
+| Học **phong cách** của phim nổi tiếng: tỉ lệ, cách đánh sáng, nhịp diễn, chất liệu | Dựng lại **nhân vật** của phim đó, hay chỉnh vài nét rồi dùng |
+| Lấy **mô hình, xương, hoạt ảnh** có giấy phép CC0 hoặc CC-BY rồi sửa sâu | Mô hình rút từ phim hay game, bản do người hâm mộ dựng lại nhân vật có bản quyền, kể cả khi họ gắn nhãn CC |
+| Ghi nguồn đúng câu tác giả đòi, để hiện trong màn Giới thiệu của app | Nguồn không ghi giấy phép, chỉ cho phi thương mại (NC), hoặc cấm sửa (ND) |
+
+Chỗ tìm trước, giấy phép tra ngày 26 tháng 12, **mở lại từng trang trước khi tải**:
+- Phim **Sintel** của Blender: có rồng Scales, cả rồng con. Phim và dữ liệu sản xuất gồm nhân vật, hoạt ảnh, chất liệu theo CC-BY 3.0, trừ logo. Trang: `durian.blender.org`, `studio.blender.org/films/sintel`. Vài trang tải đòi thuê bao: không trả tiền, tìm bản đăng công khai.
+- Kho nhân vật của Blender Studio (`studio.blender.org/characters`): nhiều bộ xương CC-BY, hợp để học cách đặt xương mặt và mắt.
+- Rồng CC0 của drummyfish theo hình Cethiel trên OpenGameArt.
+
+Quy trình: chép nguyên bản gốc vào thư mục tạm, ghi SHA-256 và giấy phép → chọn **một** thứ nó giỏi (lưới đầu, bộ xương cánh, nhịp đi) → ghép vào con của mình → đổi tỉ lệ, bóng, mặt, màu cho tới khi đặt cạnh bản gốc **thấy là hai con khác nhau** → ghi `docs/reuse.md`. Hơn bản gốc ở đâu thì nói bằng ảnh đặt cạnh nhau.
+
 ## Bảy chặng, mỗi chặng có cổng
 
 Qua cổng mới đi tiếp. Sửa hình sau khi đã gắn xương tốn gấp nhiều lần.
