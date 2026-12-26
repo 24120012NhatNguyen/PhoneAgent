@@ -2,7 +2,7 @@
 
 Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịch sử nằm trong git.
 
-- **Cập nhật:** 26/12/2026, 15:13
+- **Cập nhật:** 26/12/2026, 15:40
 - **Mốc đang mở:** A. Đợt nền đã vào `main` ngày 26/12 (PR 1)
 - **Mốc đã duyệt:** A, B, C
 - **Nhánh gom đang mở:** `gom/A-01`
@@ -15,16 +15,17 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 | T-009 | Bộ nạp harness cho Dot | Claude | Codex | đạt ở `872b7d0`. Phần nối tiếp sang máy mới: **block**, hai lỗi, `tasks/ket-qua/T-009-noi-tiep.kiem.md`. Có câu dán để tránh, Dot đang chạy không bị ảnh hưởng. Đề T-037: **đạt** |
 | T-010, T-016 | Nguồn thú nổi, bảng gu | Gemini | Codex | **đạt**, đã gom |
 | T-021 | Sáu hợp đồng chung | Codex | Gemini | **đạt**, đã gom |
-| T-020 | Khung app và khung lõi | Codex | Gemini | đã gộp. Phiên chính cài và mở thử debug, release trên máy ảo: chạy được, không sập. **Chưa có phiếu kiểm chéo**, Gemini cạn tới 15:15 |
-| T-022 | Danh mục kỹ năng, cổng quyền | Codex | Gemini | đã gộp vào nhánh T-020, **chưa kiểm chéo**, chờ 15:15 |
+| T-020 | Khung app và khung lõi | Codex | Gemini | đã gộp, chạy được trên máy ảo. Giao kiểm cùng T-030 ngay sau T-022 |
+| T-022 | Danh mục kỹ năng, cổng quyền | Codex | Gemini | **đang kiểm**, `task-f3afd4c6` |
 | T-038 | Ba con 3D A, B, C | — | Chủ | **chủ loại cả ba**: "nhìn như móc khóa". Giữ xưởng mã và bộ so sánh `art/so-sanh`, đã gộp vào nhánh T-038 |
 | Vẽ rồng | Bộ ảnh rồng con, `art/phac-thao/DUYET.md` | Phiên phụ `ve-rong` | Chủ | **chủ duyệt cả bộ** 13:24, đã ghép vào nhánh T-038 |
 | T-043 | Từ tranh ra khối 3D thô, GPU của PC | Sonnet | Codex | **xong**, `art/khoi-tho/`, đã ghép vào nhánh T-038. Dáng ngồi khớp tranh 91%. Chưa kiểm chéo |
-| T-039 | Dựng 3D rồng con đúng ảnh duyệt | Codex `gpt-05`, `task-1a99298a` | Gemini | đang làm từ 14:44, tĩnh trước, chưa động tác |
+| T-046 | Chiếu tranh lên khối: mắt, da, màu | Sonnet, nhánh `task/T-043-tranh-ra-khoi` | Codex | đang làm |
+| T-039 | Lưới sạch, xương, dáng cho rồng con | — | Gemini | **lượt đầu bị trả về** (mắt lệch hốc, da xám). Chờ T-046 và ảnh đứng góc 3/4 từ phiên `ve-rong` |
 | T-029 | Kho lưu trên máy | Codex | Sonnet | **đạt**, đã ở nhánh T-020. Bốn điểm NÊN trong `tasks/ket-qua/T-029.kiem.md` phải xử **trước khi** nối kho vào cổng quyền |
 | T-041 | Sửa phần nối tiếp của harness | Codex, `task-823917d7` | Gemini | đã nộp, 64 test đạt. Chưa gộp, chưa kiểm chéo |
-| T-042 | Lõi một lượt trò chuyện | Codex `gpt-02`, `task-15ecf51b` | Sonnet | bị **block** một điểm, đang sửa |
-| T-045 | Làm nốt đường chạy bốn cạnh của T-023 | Codex `gpt-02`, cây `~/projects/dot-nhan-T-023-dot-3` | Gemini | đang làm. Bài nhận về không biên dịch được |
+| T-042 | Lõi một lượt trò chuyện | Codex | Sonnet | **đạt** ở `506fd1d`, đã ở nhánh T-020 |
+| T-045 | Đường chạy bốn cạnh, làm nốt T-023 | Codex | Sonnet | nộp, 65 test đạt, 12 hình, cây `~/projects/dot-nhan-T-023-dot-3`. **Đang kiểm chéo**, đạt thì thay đường chạy tạm của T-030 |
 | T-030 | Thú nổi, bám mép, hất, bắt | Codex, Sonnet | Gemini | **chạy tốt trên máy ảo**, ba lượt liền 14/14, đã gộp vào nhánh T-020 ở `53272ac`. Chờ kiểm chéo 15:19. Vẫn mượn hình con A |
 | Dot 1 | T-012 → T-025 → T-026 | Dot | Gemini | đang chạy, có bản cất tới 11:40, chưa nộp |
 | Dot 2 | T-013 → T-027 → T-028 | Dot | Gemini | như trên |
