@@ -1,0 +1,11 @@
+id	mutant	test_expected	static_result	gradle_result
+M01	max(system,gesture)->min	S3SafeGeometryTest.bodyAndPaddingStayWithinInsetBounds should red	RED_PREDICTED	INCONCLUSIVE_NETWORK
+M02	keyboard null->0.0	unknownKeyboardIsHiddenRatherThanGuessed should red on reason	RED_PREDICTED	INCONCLUSIVE_NETWORK
+M03	cutout bottom+margin->bottom	cutoutTouchingTopIsConservativelyAvoided should red	RED_PREDICTED	INCONCLUSIVE_NETWORK
+M04	empty cutout loop	cutoutTouchingTopIsConservativelyAvoided should red	RED_PREDICTED	INCONCLUSIVE_NETWORK
+M05	topLeft radius->0.0	no current test checks rounded-corner clearance	SURVIVES_CURRENT_TESTS	INCONCLUSIVE_NETWORK
+M06	normal phaseProgress 0->1	no current test checks phaseProgress continuity	SURVIVES_CURRENT_TESTS	INCONCLUSIVE_NETWORK
+M07	invalid sample leaves velocity nonzero	no current test checks stale velocity after false	SURVIVES_CURRENT_TESTS	INCONCLUSIVE_NETWORK
+M08	remove negative wrap correction	no current test queries negative distance	SURVIVES_CURRENT_TESTS	INCONCLUSIVE_NETWORK
+M09	edgeFraction always 0	locationAndDistanceRoundTripAcrossAllEdges should red	RED_PREDICTED	INCONCLUSIVE_NETWORK
+M10	inwardX always 0	allSamplesHaveUnitTangentAndInward should red	RED_PREDICTED	INCONCLUSIVE_NETWORK
