@@ -23,7 +23,7 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 | T-039 | Dựng 3D rồng con đúng ảnh duyệt | Codex `gpt-05`, giao 14:42 | Gemini | đề xong, chờ hạn mức và khối thô |
 | T-029 | Kho lưu trên máy | Codex | Sonnet | **đạt**, đã ở nhánh T-020. Bốn điểm NÊN trong `tasks/ket-qua/T-029.kiem.md` phải xử **trước khi** nối kho vào cổng quyền |
 | T-041 | Sửa phần nối tiếp của harness | Codex, `task-823917d7` | Gemini | đã nộp, 64 test đạt. Chưa gộp, chưa kiểm chéo |
-| T-042 | Lõi một lượt trò chuyện | Codex | Sonnet | đã gộp vào nhánh T-020, 24 test đạt, **đang kiểm chéo** |
+| T-042 | Lõi một lượt trò chuyện | Codex | Sonnet | **block**, một điểm: đóng bảng rồi mở lại thì nháp sửa lịch bị khóa. Phiếu `tasks/ket-qua/T-042.kiem.md`. Giao sửa 14:42 cho `gpt-02` |
 | T-030 | Thú nổi, bám mép, hất, bắt | Codex `gpt-04`, `task-bd5baf3f` | Gemini | chạy được trên máy ảo. Đang sửa nốt: mất thú sau mở khóa, chưa sát mép. `gpt-01` cạn hạn mức giữa chừng |
 | Dot 1 | T-012 → T-025 → T-026 | Dot | Gemini | đang chạy, có bản cất tới 11:40, chưa nộp |
 | Dot 2 | T-013 → T-027 → T-028 | Dot | Gemini | như trên |
@@ -38,7 +38,7 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 3. T-030 nộp lại thì phiên chính chạy `ops/tests/test_thu_noi.sh` trên máy ảo lần nữa.
 4. Nhận bài Dot bằng `ops/nhan_dot.sh`, giao Gemini kiểm.
 5. T-041 qua kiểm mới đóng gói Dot đợt sau. Lời dặn cần chép vào skill `goi-dot` nằm trong `tasks/ket-qua/T-041.md` của nhánh đó.
-6. Có phiếu T-042 thì viết đề nối kho với cổng quyền và lõi lượt, gộp bốn điểm NÊN của T-029: đối soát lượt dở, cùng ID mà tăng phiên bản, khôi phục khi sổ hỏng, ghi kết quả lỗi thì trả "chưa rõ".
+6. T-044 nối kho với cổng quyền và lõi lượt, đề đã viết. Giao khi T-022 có phiếu và T-042 sửa xong.
 
 ## Nợ nhỏ
 
