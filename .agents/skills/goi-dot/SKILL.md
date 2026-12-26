@@ -111,7 +111,7 @@ Chủ tải gói lên một thư mục Drive riêng của dự án, Dot trả b�
 | `dang-lam/` | Bản cất sau mỗi vòng. Xem ngày giờ mới nhất là biết Dot còn chạy không |
 | `tra/<mã>-<8 ký tự SHA>/` | Bài đã xong, có `XONG.txt` thì mới nhận |
 
-Dot 2 và Dot 4 từng tự ghi được. Dot 1 và Dot 3 chưa.
+**Dot không ghi được Drive là vì chưa cài plugin Google Drive**, không phải do thư mục. Dot 1 kiểm ngày 26/12: plugin có trong danh mục nhưng `not_installed`, chưa nối tài khoản nào. Mỗi Dot có danh sách plugin riêng nên cài con này không có ở con kia. Cách sửa: chủ bảo Dot cài plugin, tự đăng nhập, rồi cho Dot thử `create_folder` và `upload_file`. Plugin có đủ hai hàm này. Dot 2 và Dot 4 từng ghi được.
 
 **Lấy bài về PC** bằng kết nối Drive của Claude, chỉ đọc, chỉ trong thư mục của dự án:
 1. `search_files` với `parentId = '<ID>'` để thấy thư mục `tra/`, rồi file bên trong. Nhớ `excludeContentSnippets: true`. ID nằm trong `.claude/handoff.md` và cuối các file prompt ở `_trao-doi/di/`.
