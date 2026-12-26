@@ -26,7 +26,7 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 | T-041 | Sửa phần nối tiếp của harness | Codex, `task-823917d7` | Gemini | đã nộp, 64 test đạt. Chưa gộp, chưa kiểm chéo |
 | T-042 | Lõi một lượt trò chuyện | Codex | Sonnet | **đạt** ở `506fd1d`, đã ở nhánh T-020 |
 | T-045 | Đường chạy bốn cạnh | Codex | Sonnet | **đạt**, đã gộp vào nhánh T-020. Thay đường chạy tạm trong app sau bản đầu của T-052 |
-| T-044 | Nối kho lưu vào cổng quyền và lõi lượt | Codex | Sonnet | nộp, 222 test, 750 lần giết tiến trình sạch, đã gộp `dd00247`. **Đang kiểm chéo** |
+| T-044 | Nối kho lưu vào cổng quyền và lõi lượt | Codex `gpt-04` | Sonnet | **block** hai điểm: thẻ kẹt "chưa rõ" khi đóng bảng lúc đang đặt lịch, và khi thẻ lệch phiên bản với sổ. Đang trả lại người viết |
 | **T-052** | Thú thành món trang trí sống trong app thật | Sonnet, nhánh `task/T-052-vat-trang-tri` | Codex | màn Tổ mới rất đẹp, thú ngoài màn chính còn một dáng ôm mép. Đang lặp |
 | Dot 1 | T-012 (sắp xong) → **T-054** hình nền, tiện ích, màn khóa → T-025 → T-026 | Dot, trực hộp thư | Gemini | chủ đã dán câu trực hộp thư 26/12, khoảng 16:00 |
 | Dot 2 | T-013 (sắp xong) → **T-053** tổ và giao diện app → T-027 → T-028 | Dot, trực hộp thư | Gemini | chủ đã dán, như trên |
