@@ -77,3 +77,5 @@ Không có quyết định đi kèm thì lần đó phí.
 
 | Ngày | Câu hỏi cần trả lời | Nơi chạy | Số job | Giờ GPU | Kết quả | Quyết định |
 |---|---|---|---|---|---|---|
+| 26/12 | Tranh đã duyệt có ra được khối 3D đúng con không (T-043) | PC, 5060 Ti | 24 lần sinh | khoảng 0,2 | TripoSG ra đúng con (chồng khít tranh ngồi 91%, ngang 93%); TRELLIS nhiều ảnh vỡ hình | Giao `art/khoi-tho/*.glb` cho T-039 nắn |
+| 26/12 | Chiếu tranh lên khối có ra đúng con không, mắt trùng chỗ không (T-046) | PC, 5060 Ti (một đoạn chạy CPU) | khoảng 12 vòng nướng và kết xuất, thêm 10 lần sinh khối đứng | khoảng 1 | Tâm mắt ngồi lệch 0,1–0,2 điểm ảnh; khối đứng đối xứng, kín | Giao `art/rong-da/` cho chủ xem rồi gắn xương bằng `rong-dung-34.glb` |

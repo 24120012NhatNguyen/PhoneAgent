@@ -2,7 +2,8 @@
 
 Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịch sử nằm trong git.
 
-- **Cập nhật:** 26/12/2026, 20:10. **ĐANG TẠM NGỪNG** theo lời chủ, chờ tái cấu trúc cách làm việc. Không giao việc mới
+- **Cập nhật:** 26/12/2026, 23:30. **ĐANG TẠM NGỪNG** theo lời chủ, chủ sẽ refactor, xóa bỏ và làm lại. Không giao việc mới
+- **Phần quan trọng đã gom vào `gom/A-01`:** xem [docs/TIEN_DO.md](docs/TIEN_DO.md). App lấy bản `0492109`, lõi `ef2fd84`, rồng 3D `e31117a` và `95c8c78`. Bảng dưới là trạng thái lúc 20:10, chỗ nào ghi "chưa gộp" thì nay đã gom
 - **Mốc đang mở:** A. Đợt nền đã vào `main` ngày 26/12 (PR 1)
 - **Mốc đã duyệt:** A, B, C
 - **Nhánh gom đang mở:** `gom/A-01`
