@@ -111,4 +111,11 @@ Chủ tải gói lên một thư mục Drive riêng của dự án, Dot trả b�
 | `dang-lam/` | Bản cất sau mỗi vòng. Xem ngày giờ mới nhất là biết Dot còn chạy không |
 | `tra/<mã>-<8 ký tự SHA>/` | Bài đã xong, có `XONG.txt` thì mới nhận |
 
-Dot 2 và Dot 4 từng tự ghi được. Dot 1 và Dot 3 chưa. Tải file bằng kết nối Drive của Claude thì cả file chui vào ngữ cảnh, nên chỉ dùng nó để **xem tên file**. Lấy `.bundle` và `.zip` về PC bằng đường khác.
+Dot 2 và Dot 4 từng tự ghi được. Dot 1 và Dot 3 chưa.
+
+**Lấy bài về PC** bằng kết nối Drive của Claude, chỉ đọc, chỉ trong thư mục của dự án:
+1. `search_files` với `parentId = '<ID>'` để thấy thư mục `tra/`, rồi file bên trong. Nhớ `excludeContentSnippets: true`. ID nằm trong `.claude/handoff.md` và cuối các file prompt ở `_trao-doi/di/`.
+2. Có `XONG.txt` thì `download_file_content` cho `.bundle`, `.zip`, `.tra.txt`. File nhị phân được lưu thẳng ra đĩa, kết quả in sẵn đường dẫn, không vào ngữ cảnh. Đã thử với zip 2 MB, mã băm khớp. File lớn hơn chưa thử.
+3. So SHA-256 với dòng năm của `.tra.txt`, rồi `ops/nhan_dot.sh`.
+
+`rclone` trên PC không dùng được cho việc này: quyền của nó chỉ thấy file do chính nó tải lên.

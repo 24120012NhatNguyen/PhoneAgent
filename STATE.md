@@ -2,7 +2,7 @@
 
 Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịch sử nằm trong git.
 
-- **Cập nhật:** 26/12/2026, 10:52
+- **Cập nhật:** 26/12/2026, 10:55
 - **Mốc đang mở:** A. Đợt nền đã vào `main` ngày 26/12 (PR 1)
 - **Mốc đã duyệt:** A, B, C
 - **Nhánh gom đang mở:** `gom/A-01`
@@ -12,7 +12,7 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 
 | Mã | Việc | Người viết | Người kiểm | Trạng thái |
 |---|---|---|---|---|
-| T-009 | Bộ nạp harness cho Dot, một lệnh `tiep` | Claude | Codex | **đạt** ở `872b7d0`, đã gom |
+| T-009 | Bộ nạp harness cho Dot, một lệnh `tiep` | Claude | Codex | **đạt** ở `872b7d0`, đã gom. Phần nối tiếp sang máy mới và đề T-037 bản cuối **chưa kiểm chéo** |
 | T-010, T-016 | Nguồn thú nổi, bảng gu | Gemini | Codex | **đạt**, đã gom |
 | T-021 | Sáu hợp đồng chung | Codex | Gemini | **đạt**, đã gom |
 | T-020 | Khung app và khung lõi | Codex `gpt-05` | Gemini, chạy máy ảo | đang sửa bản debug `task-feb1d5a6`, nhánh `task/T-020-khung-app` |
@@ -38,6 +38,5 @@ Master sửa file này mỗi khi gom một đợt. Giữ dưới 60 dòng. Lịc
 
 - Đưa gói cho **năm Dot**: `_trao-doi/di/`, mỗi Dot một file zip và một file prompt. Gói tên có `_cu` là bản cũ, giữ để nhận bài nếu Dot đã lỡ chạy.
 - Trí nhớ Dot: đã xin 3 ngày, cần nhất cho Dot 4.
-- Cách lấy bài từ Drive về PC: hỏi chủ cho dùng `rclone` có sẵn.
 - Xem ba phác `docs/gu/huong-1..3.svg` và hai con 3D khi có.
 - Mua máy Android cũ, tốt nhất trước 02/01.

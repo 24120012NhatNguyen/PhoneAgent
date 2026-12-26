@@ -17,3 +17,6 @@ Vấp chỗ nào thì ghi một dòng. **Cùng một chỗ vấp lần thứ hai
 | 26/12 | `agy` gõ thẳng trong terminal báo chưa đăng nhập | `agy models` đòi đăng nhập | Gọi qua kernel | 1 |
 | 26/12 | Kernel khởi động lại giữa chừng, hai worker đang chạy chết theo | T-038 bản A và B, `The kernel restarted while this task was live` | File trong worktree của worker còn nguyên: chép ra nhánh, commit, giao người mới "làm nốt". Đề việc dài ghi "lưu file sau mỗi chặng" | 1 |
 | 26/12 | Worker báo xong, `check` xanh, nhưng lệnh mới không chạy được và bài test liên quan bị `skip` | T-009, kernel `task-814be622` | Trước khi nhận: đếm số bài test tăng thêm so với đề, tìm chữ `skip`, tự chạy thử đường chính một lần | 2 |
+| 26/12 | Gộp bị xung đột mà vẫn commit, dấu `<<<<<<<` lọt vào nhánh, đề không được sửa | T-020, commit `36f13e2`: `git merge … && lệnh` hỏng thì `set -e` không dừng | Gộp và kiểm ở dòng riêng. Sau mỗi lần gộp: `git grep -n '^<<<<<<<'` | 1 |
+| 26/12 | Đề ghi mức 8 MB cho bản debug, người viết tắt luôn gỡ lỗi để đạt số | T-020, `isDebuggable = false` | Đọc phần "phân vân" trong báo cáo trước khi nhận. Trần số phải gắn đúng loại bản build | 1 |
+| 26/12 | Lệnh chờ báo có bài khi chưa có, vì nhìn nhầm phiếu cũ có sẵn trong worktree | Chờ T-021 | Chờ theo nội dung (`reviewed: <SHA mới>`) hoặc `git diff`, không chờ theo giờ của file | 1 |
